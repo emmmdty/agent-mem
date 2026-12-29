@@ -9,9 +9,11 @@ from pathlib import Path
 from runpy import run_path
 
 from minimem import BufferMemory, MemoryItem
+from minimem.graph import GraphMemory
 from minimem.temporal import TemporalGraphMemory
 from minimem.utils.bm25 import tokenize
 from minimem.utils.embedding import get_embedder
+from minimem.utils.entities import RuleExtractor
 from minimem.vector import reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
@@ -95,6 +97,40 @@ def retrieval():
     scores = reciprocal_rank_fusion({"dense": ["A", "B"], "bm25": ["C", "B"]})
     assert scores["A"] == scores["C"] == 1 / 61 < scores["B"] == 2 / 62
     print(f"07 A 与 C 各 {scores['A']:.4f}，B 得 {scores['B']:.4f}")
+
+
+def project_links():
+    rules = RuleExtractor(extra_terms={"小林", "小王"})
+    owner = "小林负责 P7。"
+    reviewer = "小王评审 P7。"
+    for text, person in [(owner, "小林"), (reviewer, "小王")]:
+        (edge,) = rules.extract_triples(text)
+        assert {edge.subject, edge.object} == {person, "p7"} and edge.predicate == "相关"
+    print("08 补入两个人名后，负责和评审抽出的关系都是“相关”")
+
+    for receipt, missing in [("P7 交付对账工具。", 0), ("P7交付对账工具。", 1)]:
+        store = GraphMemory(mode="ppr", extractor=rules)
+        store.add_many([owner, reviewer, receipt], user_id="林")
+        stats = store.stats(user_id="林")
+        assert stats["记忆节点"] == 3 and stats["没抽到实体的记忆"] == missing
+        assert {e.name for e in rules.extract(receipt)} == (set() if missing else {"p7"})
+    print("08 去掉 P7 后的空格，验收单仍在图里，但没有连到任何实体")
+
+
+def names():
+    rules = RuleExtractor(extra_terms={"林青", "小林"})
+    store = GraphMemory(mode="ppr", extractor=rules)
+    # 同一组织、同一时期的三句样本。工号也会成为实体节点。
+    for text, expected, total in [
+        ("林青 E17 负责图标。", {"林青", "e17"}, 2),
+        ("林青 E42 负责报销。", {"林青", "e42"}, 3),
+        ("小林 E17 到场。", {"小林", "e17"}, 4),
+    ]:
+        assert {e.name for e in rules.extract(text)} == expected
+        store.add(text, user_id="林")
+        assert store.stats(user_id="林")["实体节点"] == total
+    assert {e.name for e in rules.extract("小林 到场。")} == {"小林"}
+    print("09 两个工号共用一个林青节点，同一工号的昵称小林另占一个节点。去掉工号只剩昵称")
 
 
 def purge():
@@ -292,6 +328,8 @@ if __name__ == "__main__":
     pickup()
     window()
     retrieval()
+    project_links()
+    names()
     purge()
     provenance()
     preference()

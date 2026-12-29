@@ -7,7 +7,7 @@
 ## 从这三篇开始
 
 1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　换一个聊天窗口，看偏好丢在哪一步。
-2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两笔退款只差一位编号，核对哪一笔真的到账。
+2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两张工单编号相邻，核对哪一笔退款真的到账。
 3. [03 下月才入职，今天在哪上班？](agent-memory-series/03-time.md)　把听到计划的那天和真正入职的那天分开。
 
 ## 按问题找图
@@ -16,6 +16,7 @@
 |---|---|---|
 | 对话变长，先前的要求消失了 | [05 窗口换位](agent-memory-series/05-long-context.md) · [15 摘要截断](agent-memory-series/15-paging.md) | 换两句的顺序，再查原句和编号 |
 | 两次搜索合起来，正确工单反而落榜 | [06 编号分词](agent-memory-series/06-dense-bm25.md) · [07 双榜合并](agent-memory-series/07-rrf-trap.md) | 给两个榜单中的同一条记录分别算分 |
+| 建了图，项目却连不上，或同名同事的职责混在一起 | [08 项目号和角色](agent-memory-series/08-multihop-graph.md) · [09 姓名和工号](agent-memory-series/09-entity-resolution.md) | 去掉项目号后的空格，再看验收单连上了哪个点 |
 | 查不到原话，旧信息还在冒出来 | [10 清理派生事实](agent-memory-series/10-invalidation.md) · [11 回查来源](agent-memory-series/11-provenance.md) | 按消息编号找出从中提取的事实 |
 | 搜到了关键词，答案却缺依据 | [19 手算指标](agent-memory-series/19-metrics.md) · [20 缺少返程](agent-memory-series/20-abstention.md) | 分别记录找到的证据和最后的回复 |
 | 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 用虚构订单检查谁能读、谁能改 |

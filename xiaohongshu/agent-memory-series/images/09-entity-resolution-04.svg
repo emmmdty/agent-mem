@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>哪些信息够用？</title>
-<desc>同名同组 → 只能缩小范围。工号一致 → 核对组织与有效期。信息冲突 → 先分开存，等补证据。不同组织可能各有一个 E17</desc>
+<title>换成昵称，又多出一个点</title>
+<desc>分工表 → 林青 E17 负责图标。 → 工号 E17 连着“林青”。签到表 → 小林 E17 到场。 → 同一个工号又连上“小林”。此时有两个称呼、两个工号，共四个实体</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   09   消歧</text>
@@ -11,19 +11,15 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">哪些信息够用？</text>
-<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">同名同组</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">只能缩小范围</text>
-<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">工号一致</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">核对组织与有效期</text>
-<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">信息冲突</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">先分开存，等补证据</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">换成昵称，又多出一个点</text>
+<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
+<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">分工表</text>
+<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">林青 E17 负责图标。</text>
+<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">工号 E17 连着“林青”</text>
+<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
+<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">签到表</text>
+<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">小林 E17 到场。</text>
+<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">同一个工号又连上“小林”</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">不同组织可能各有一个 E17</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">此时有两个称呼、两个工号，共四个实体</text>
 </svg>

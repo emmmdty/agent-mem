@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>一处误合，两条错边</title>
-<desc>错误合并 → 把两位林青存成同一人。后果 → 查设计师，带出了报销职责。修复 → 按原表拆回两人，重连各自关系。保留合并前的编号和关系来源</desc>
+<title>工号能直接当答案吗？</title>
+<desc>误判 → 工号一样就一定是同一个人。核对 → 两份表属于同一组织、同一时期吗？。处理 → 目录确认后，才把小林记作 E17 的别名。不同组织可能各有一个 E17</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   09   消歧</text>
@@ -11,16 +11,16 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">一处误合，两条错边</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">工号能直接当答案吗？</text>
 <rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">错误合并</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">把两位林青存成同一人</text>
+<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">误判</text>
+<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">工号一样就一定是同一个人</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">后果</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">查设计师，带出了报销职责</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">核对</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两份表属于同一组织、同一时期吗？</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">修复</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">按原表拆回两人，重连各自关系</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">处理</text>
+<text x="115" y="1021" font-size="45" font-weight="700" text-anchor="start" fill="#102849">目录确认后，才把小林记作 E17 的别名</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">保留合并前的编号和关系来源</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">不同组织可能各有一个 E17</text>
 </svg>

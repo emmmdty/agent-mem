@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>找到了邻居就能答？</title>
-<desc>误判 → 同组的小王也被算成负责人。看关系 → 小王只是白鹭项目的评审人。核验 → 沿“负责”这条边回查分工表。图上的距离不能替你判断关系</desc>
+<title>谁负责，谁评审？</title>
+<desc>分工表 → 小林负责 P7。。评审表 → 小王评审 P7。。抽取结果 → 两个人和 P7 的关系都写成了“相关”。词表补了两个人名，角色还得回原表查</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   08   关系图</text>
@@ -11,16 +11,16 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">找到了邻居就能答？</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">谁负责，谁评审？</text>
 <rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">误判</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">同组的小王也被算成负责人</text>
+<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">分工表</text>
+<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">小林负责 P7。</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">看关系</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">小王只是白鹭项目的评审人</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">评审表</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">小王评审 P7。</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">核验</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">沿“负责”这条边回查分工表</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">抽取结果</text>
+<text x="115" y="1021" font-size="47" font-weight="700" text-anchor="start" fill="#102849">两个人和 P7 的关系都写成了“相关”</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">图上的距离不能替你判断关系</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">词表补了两个人名，角色还得回原表查</text>
 </svg>
