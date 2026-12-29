@@ -1,6 +1,7 @@
 """练习库的结构回归，防止新题缺文件或总入口漏题。"""
 
 import ast
+import importlib.util
 import re
 import subprocess
 import sys
@@ -109,6 +110,16 @@ def test_each_readme_run_command_executes():
         assert result.returncode == 0, (
             f"{readme.parent.name} README 命令失败\nstdout={result.stdout}\nstderr={result.stderr}"
         )
+
+
+def test_all_starters_import_in_standard_library_environment():
+    for starter in sorted(ROOT.glob("*/starter.py")):
+        name = f"_exercise_starter_{starter.parent.name}"
+        spec = importlib.util.spec_from_file_location(name, starter)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
 
 
 def test_each_exercise_test_has_standalone_main_guard():
