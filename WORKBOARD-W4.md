@@ -2,6 +2,7 @@
 
 ## 最新交接
 
+- 本次轮换二次确认时间 2026-12-30 06:58:33 +0800（台北）。
 - 监督轮换，台北时间 2026-12-30 06:57 +0800。W4 lead，swarm/xhs，接 b26f553。已暂停新任务。交接前工作树干净，本次只读核对，无其他改稿或代码待提交。本席未创建 schedule 或定时任务，无待取消项。无在跑的本席本地验证，未操作远端实验，未合并、发布或 push。
 - 本次复跑 `PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py`，main 72225f1，90 处跨目录引用的 43 个目标都在，24 篇复算 64 行一致。前次 491 项测试、试读页和发布包验收见下条。
 - 未决 15-paging.md 的“教材曲线”仍指向 docs/images/fig-7-2-summary-decay-light.svg。旧图第 3121 行声称 LLM 退化更慢，离线规则实验没有验证该结论。main 第 7 章 7.4.1 已改引 chapter7/images/summary-limits.svg，本支没有该文件。只查路径存在无法发现此问题。两组五轮实际命中数分别为 5、5、5、5、5 和 5、5、5、3、2。尚未改图和稿件。
