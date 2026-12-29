@@ -1,6 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">02</text><text x="110" y="430" class="title">可以观察哪些信号？</text><text x="110" y="570" class="body">任务成功且可复用</text><text x="110" y="634" class="body">连续失败或重试</text><text x="110" y="698" class="body">用户明确纠正</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">03/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>达到门槛后发生什么</title>
+<desc>检查是否该反思 → 累计分达到或超过设定值。调用反思方法 → 读取最近的普通记录，生成候选。另存反思结果 → 结果本身不再给计数器加分。达到门槛仅说明可以触发</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   17   反思</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">03  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">达到门槛后发生什么</text>
+<path d="M130 464 L130 960" stroke="#3f7ef0" stroke-width="7" stroke-linecap="round"/>
+<circle cx="130" cy="465" r="48" fill="#3f7ef0"/>
+<text x="130" y="480" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">1</text>
+<text x="223" y="457" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">检查是否该反思</text>
+<text x="223" y="541" font-size="46" font-weight="500" text-anchor="start" fill="#102849">累计分达到或超过设定值</text>
+<path d="M112 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<path d="M148 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="130" cy="714" r="48" fill="#3f7ef0"/>
+<text x="130" y="729" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">2</text>
+<text x="223" y="706" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">调用反思方法</text>
+<text x="223" y="790" font-size="46" font-weight="500" text-anchor="start" fill="#102849">读取最近的普通记录，生成候选</text>
+<path d="M112 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<path d="M148 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="130" cy="963" r="48" fill="#3f7ef0"/>
+<text x="130" y="978" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">3</text>
+<text x="223" y="955" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">另存反思结果</text>
+<text x="223" y="1039" font-size="46" font-weight="500" text-anchor="start" fill="#102849">结果本身不再给计数器加分</text>
+<rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">达到门槛仅说明可以触发</text>
+</svg>

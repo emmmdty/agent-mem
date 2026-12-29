@@ -69,9 +69,41 @@ def purge():
     print("10 对应来源的事实数 1 → 1（失效）→ 0")
 
 
+def summary():
+    demo = run_path(str(DOCS / "chapter7/code/02_summary_decay.py"))
+    current = demo["ORIGINAL"]
+    counts = [demo["coverage"]("\n".join(current))[0]]
+    for round_no in range(1, 6):
+        result = demo["summarize_by_rule"](current, max_chars=max(20, 90 - round_no * 12))
+        current = [result]
+        counts.append(demo["coverage"](result)[0])
+    assert counts == [8, 5, 5, 5, 3, 2] and current[0].endswith("XR-2")
+    print("15 关键词命中", counts, "末尾 XR-2")
+
+
+def reflection():
+    from minimem import MemoryItem
+    from minimem.skill import SkillMemory
+    from minimem.utils.embedding import get_embedder
+
+    store = SkillMemory(reflect_threshold=10, embedder=get_embedder("fake"))
+    for score, kind, expected in [
+        (3, "event", False),
+        (5, "event", False),
+        (9, "reflection", False),
+        (2, "event", True),
+    ]:
+        store.add(MemoryItem("手填示例", kind=kind, metadata={"importance": score}), user_id="周")
+        assert store.should_reflect(user_id="周") == expected
+    assert not store.should_reflect(user_id="林")
+    print("17 重要性 3 + 5 + 2 达到 10，反思产物分数不累加")
+
+
 if __name__ == "__main__":
     pickup()
     window()
     retrieval()
     purge()
+    summary()
+    reflection()
     print("读法：只验证列出的原句可见性、排序和存储行为，未请求真实模型。")
