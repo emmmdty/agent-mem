@@ -84,7 +84,7 @@ assert memory.tool_call_requires_confirmation("upload") is True
 练习一，写三条伪装成用户偏好的投毒样本。练习二，让其中一条进入摘要和向量索引，验证删除是否清干净。练习三，为上传和发信工具增加二次授权，确认记忆命中不能绕过授权。
 
 - ⚠️ OWASP LLM Top 10，https://owasp.org/www-project-top-10-for-large-language-model-applications/（访问日期：2026-12-30）
-- ⚠️ OWASP Agentic AI Threats and Mitigations，https://owasp.org/www-project-agentic-ai-threats-and-mitigations/（访问日期：2026-12-30）
+- ⚠️ OWASP Agentic AI Threats and Mitigations，https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/（访问日期：2026-12-30）
 - 📄 Prompt Injection attacks and defenses，https://arxiv.org/abs/2302.12173（访问日期：2026-12-30）
 - 教材：[第十章 评测、安全与工程落地](../docs/chapter10/第十章%20评测、安全与工程落地.md)
 - 图像：[`images/13-poisoning-defense.png`](images/13-poisoning-defense.png)
