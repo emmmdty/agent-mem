@@ -55,6 +55,14 @@ def test_new_scripts_declare_offline_mode():
             assert (directory / filename).read_text().splitlines()[0] == "# offline-ok"
 
 
+def test_run_all_keeps_offline_runner_contract():
+    runner = ROOT / "run_all.py"
+    source = runner.read_text()
+    assert source.splitlines()[0] == "# offline-ok"
+    for marker in ("运行", "问题", "预计耗时", "读法"):
+        assert marker in source
+
+
 def test_exercises_readme_relative_links_exist():
     readme = (ROOT / "README.md").read_text()
     links = re.findall(r"\]\((\.\./[^)]+)\)", readme)

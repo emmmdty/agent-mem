@@ -2,12 +2,12 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 01:44（CST）
-- 时间：2026-12-30 01:44（CST）
-- 正在做什么：复核 W3 练习库交接状态，未发现需要扩展题目的功能缺口。
-- 已完成 + 关键证据：`python3 exercises/run_all.py` 实测 12/12 通过。`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 47 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `python3 tools/check_content.py` 通过，后者报告 Markdown=86、本地引用=153、SVG=154、错误=0。工作树在复核前后均干净。
+- 本次轮换确认时间：2026-12-30 01:47（CST）
+- 时间：2026-12-30 01:47（CST）
+- 正在做什么：补齐练习统一入口的离线运行契约，并为该契约增加结构回归。
+- 已完成 + 关键证据：`exercises/run_all.py` 现包含运行命令、问题、预计耗时和“读法”输出。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 48 passed。`uv run ruff check exercises/run_all.py tests/test_exercises_library.py`、`uv run ruff format --check exercises/run_all.py tests/test_exercises_library.py` 和 `git diff --check` 通过。提交后工作树应保持干净。
 - 未决项：练习范围内无功能未决项。显式设置 `PYTHONPATH=.` 后，全仓测试仅在 `tests/test_base.py`、`tests/test_graph.py`、`tests/test_temporal.py` 收集阶段缺少 `networkx`。直接执行 `uv run pytest` 还会命中全局 pytest 入口，未把仓库根目录放入导入路径，不能作为依赖结论。未创建 schedule/定时任务，也未启动远端实验。
-- 明确下一步：如继续推进，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，先补充明确的题目需求再改代码。当前工作树应保持干净。
+- 明确下一步：继续只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，优先审计题目文档与统一入口的一致性。每个增量复跑练习测试并小步提交。
 
 ## 练习清单
 
