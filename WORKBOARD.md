@@ -5,13 +5,12 @@
 
 ## 最新交接
 
-- **时间**：2026-12-30 00:33 CST（台北）
-- **正在做什么**：监督轮换，lead 已暂停新任务。本轮只继续主工作树 docs/ 教材和本交接区，严禁改其他分支负责的目录。08:30 开始收尾，09:00 前停止，以用户调整后的台北时间为准，优先于 AGENTS.md 旧截止时间。
-- **已完成及证据**：3bdcc1c 完成离线基线，be70c07 修复 fake 标注，3d7a246、c36216d、6156b23 完成十章首轮导读、检查点、练习与实测修正。23 个 offline-ok 脚本及 ch01–10 课程分批通过，pytest 408 通过，ruff check 和 format --check 通过。本批修正首页两条跨目录入口、附录 7 条翻页链接及手机表格横溢。Playwright + Chrome 复查 390px 下 19 个页面，正文无横溢，未发现错指的站内路由或浏览器请求错误。python tools/check_content.py 检查 65 篇、135 处本地引用和 154 份 SVG，错误 0。
-- **未决项与明确下一步**：先核对 git 状态。下一步修 docs/前言.md 与 docs/学习与环境准备.md 的过时前置条件，说明 6–8 章用模拟、9 章有 CPU 玩具演示、10 章可 fake、graph 依赖 networkx 和 scipy。之后核对章节脚本解读与实测，复查桌面与夜间主题、最终离线验收。每 20–30 分钟本地提交并刷新顶部。
-- **关键路径**：本批 docs/index.html、docs/README.md。预览命令 python3 -m http.server 18764 --bind 127.0.0.1 --directory docs。离线测试用 AGENT_MEM_EMBED_MODEL=fake、OPENAI_API_KEY 置空、uv run --no-sync。课程进度另设 AGENT_MEM_LEARN_DIR 到 docs/outputs/lead/learn。
-- **失败/踩坑**：Docsify 不启用 relativePath，附录正文链接需按当前目录转换。站外 GitHub 链接未验证部署。第 9 章只跑 02_why_editing_is_hard.py。预览服务已关闭，本席未创建 schedule，无待取消定时任务，无远端长跑实验。
-- **运行边界**：仅本地 CPU 离线验证，无真实 API 或 GPU 实验，无远端任务。按批查 git 状态，保留并发改动。
+- **时间**：2026-12-30 00:52 CST（台北）
+- **本席范围**：lead 在 main，只编辑 docs/ 和本交接区。台北 08:30 开始收尾，09:00 前停止，优先于监督器和 AGENTS.md 旧截止。其余分支留待统一合并，不 push。
+- **已完成及证据**：接棒起点 8683c4f。本批校准前言、环境准备、学习方法和入门路线，入门断言直接加载 starter，未完成时确实失败，替换为 solution 后三条通过。修复日夜主题标题、字数与代码配色。Playwright + Chrome 复查 19 页 × 1440/390px × 明暗两种主题，正文无横溢，20 处 Mermaid 均能渲染，未发现请求错误。预览和浏览器已关闭。
+- **验证**：23 个 offline-ok 脚本、ch01–10 非交互课程通过，临时屏蔽可选扩展导入后，图与时间两章以外的 18 个脚本也通过。uv run --no-sync python -m pytest -o addopts='' -q 为 408 passed。Ruff check、format --check 通过。tools/check_content.py 为 65 篇、140 本地引用、154 SVG，错误 0。均为本机离线 CPU，未重装依赖、未跑真实模型、API 或 GPU，未验证外链。
+- **未决与下一步**：本席正核对脚本输出。docs/chapter8/code/01_importance.py 已在工作树中改为按当前配置解读，尚未随本批提交。继续核对 02_reflection_and_skills.py 和第 8 章正文。旧模拟器对完整提示词匹配，导致每条都打 9 分。旧窗口只含 m19–m30 却归纳出 m17、m18 的偏好。接着逐章查静态解读，完成离线复验。
+- **关键路径与踩坑**：置 AGENT_MEM_EMBED_MODEL=fake、OPENAI_API_KEY 为空、AGENT_MEM_LEARN_DIR 指向 docs/outputs/lead/learn。用 uv run --no-sync python -m pytest，直接 pytest 入口指向仓库搬迁前的解释器，导入失败。临时结果在 docs/outputs/lead/，勿提交。无待停实验、远端任务或本席创建的 schedule。
 
 ## 总体规划看板
 

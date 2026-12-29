@@ -7,7 +7,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="面向工程实现的中文 Agent 记忆（Agent Memory）开源教程：表征 × 操作 × 载体，贯穿手写记忆系统 MiniMem。">
-  <meta name="theme-color" content="#3f7ef0">
+  <meta name="theme-color" content="#245fb7">
   <!-- 内联 SVG favicon：省掉一个文件，也省掉浏览器那条 favicon.ico 404 -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 
@@ -34,7 +34,7 @@
   <style>
     /* ============ 主题变量 ============ */
     :root {
-      --theme-color: #3f7ef0;
+      --theme-color: #245fb7;
       --sidebar-width: 300px;
 
       --am-font-size: 16px;
@@ -45,9 +45,8 @@
       --am-bg-code: #f6f8fa;
       --am-fg: #34495e;
       --am-fg-strong: #2c3e50;
-      --am-fg-muted: #7f8c9a;
+      --am-fg-muted: #5e6c7c;
       --am-border: #e4e8ee;
-      --am-link: #3f7ef0;
       --am-sidebar-bg: #fafbfc;
       --am-shadow: 0 2px 12px rgba(0, 0, 0, .08);
     }
@@ -62,7 +61,6 @@
       --am-fg-strong: #e8eef6;
       --am-fg-muted: #8794a5;
       --am-border: #2b3340;
-      --am-link: #6ea8ff;
       --am-sidebar-bg: #10141a;
       --am-shadow: 0 2px 12px rgba(0, 0, 0, .45);
     }
@@ -96,6 +94,8 @@
     .markdown-section h4 { font-size: 1.15em; color: var(--am-fg-strong); }
     .markdown-section h5,
     .markdown-section h6 { font-size: 1em; color: var(--am-fg-strong); }
+    /* Docsify 的标题文字在锚点内，主题还会单独给 span 着色。 */
+    .markdown-section .anchor > span { color: var(--am-fg-strong); }
 
     .markdown-section p,
     .markdown-section li,
@@ -105,7 +105,8 @@
       line-height: var(--am-line-height);
     }
 
-    .markdown-section a { color: var(--am-link); }
+    .markdown-section a { color: var(--theme-color); }
+    .markdown-section em { color: inherit; }
     .markdown-section strong { color: var(--am-fg-strong); }
     .markdown-section hr { border-bottom: 1px solid var(--am-border); }
 
@@ -168,11 +169,20 @@
       line-height: 1.6;
     }
 
+    /* Prism 的默认浅色在代码底色上对比度不足。 */
+    .markdown-section .token.comment { color: var(--am-fg-muted); }
+    :root[data-theme="light"] .token.function,
+    :root[data-theme="light"] .token.keyword,
+    :root[data-theme="light"] .token.boolean,
+    :root[data-theme="light"] .token.number { color: #a14908; }
+    :root[data-theme="light"] .token.variable,
+    :root[data-theme="light"] .token.string { color: var(--theme-color); }
+
     /* Prism 在夜间模式下的 token 配色 */
     :root[data-theme="dark"] .token.comment,
     :root[data-theme="dark"] .token.prolog,
     :root[data-theme="dark"] .token.doctype,
-    :root[data-theme="dark"] .token.cdata { color: #6b7a8d; }
+    :root[data-theme="dark"] .token.cdata { color: var(--am-fg-muted); }
 
     :root[data-theme="dark"] .token.punctuation { color: #a9b4c2; }
 
@@ -255,6 +265,7 @@
     .cover-main .anchor span { color: var(--am-fg-strong); }
     section.cover blockquote p { color: var(--am-fg-muted); }
     section.cover .cover-main > p:last-child a { border-color: var(--theme-color); }
+    section.cover .cover-main > p:last-child a:last-child { color: var(--am-bg); }
 
     /* ============ 公式 ============ */
     .katex { font-size: 1.05em; }
@@ -376,6 +387,8 @@
     }
 
     @media screen and (max-width: 768px) {
+      /* 给右上角的 GitHub 图标留出字数显示空间。 */
+      .markdown-section { padding-top: 54px; }
       .am-tools { right: 12px; bottom: 12px; }
     }
   </style>
@@ -491,7 +504,7 @@
       maxLevel: 3,
       auto2top: true,
       notFoundPage: true,
-      themeColor: '#3f7ef0',
+      themeColor: '#245fb7',
       search: {
         paths: 'auto',
         placeholder: '搜索章节内容',
@@ -507,7 +520,7 @@
       count: {
         countable: true,
         fontsize: '0.85em',
-        color: 'rgb(90,90,90)',
+        color: 'var(--am-fg-muted)',
         language: 'chinese'
       },
       copyCode: {
