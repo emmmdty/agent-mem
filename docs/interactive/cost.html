@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一天问二十次，周报偏好要带几次？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html">记忆读写</a>
+<a href="window.html">窗口淘汰</a>
+<a href="retrieval.html">混合检索</a>
+<a href="graph.html">图上寻路</a>
+<a href="time.html">双时间轴</a>
+<a href="cost.html" aria-current="page">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 06 / 06　用量计算</div>
+<h1>一天问二十次，周报偏好要带几次？</h1><p>小明每天问 20 次，其中 2 次和周报有关。把文档格式从“常驻”改成“按需”，再给每次查找加一点开销。什么时候常驻更省？</p>
+</div>
+<section class="lab" aria-label="用量计算演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<div><label class="line" for="calls">一天的请求 <output id="n"></output></label><input type="range" id="calls" min="1" max="100" value="20"></div>
+<div><label class="line" for="weekly">其中，周报请求 <output id="w"></output></label><input type="range" id="weekly" min="0" max="20" value="2"></div>
+<div><label class="line" for="extra">查找一次的额外用量 <output id="e"></output></label><input type="range" id="extra" min="0" max="200" value="20" step="5"><p class="small">单位为输入 token。额外用量是你设定的假设，例如工具调用格式说明。一次查找可以取回两条。</p></div>
+<div class="actions"><button id="few">只问两次周报</button><button id="all">每次都问周报</button></div>
+</div>
+<div class="scene"><div class="line"><h2>这两条放在哪里？</h2><span class="tag">两条原文 · 27 token</span></div>
+<div class="stack">
+<div class="tile"><label for="m18">文档发 Markdown <span class="small">· 15 token</span></label><select id="m18"><option value="hot">常驻 · 每次都带</option><option value="cold">按需 · 问周报才取</option></select></div>
+<div class="tile"><label for="m20">周五下午写周报 <span class="small">· 12 token</span></label><select id="m20"><option value="hot">常驻 · 每次都带</option><option value="cold" selected>按需 · 问周报才取</option></select></div></div>
+<div class="tile">
+<div class="line"><b>全常驻</b><span class="num" id="base"></span></div>
+<div class="track"><i id="barBase"></i></div>
+<div class="line"><b>当前安排</b><span class="num" id="sum"></span></div>
+<div class="track"><i id="barText"></i><i class="alt" id="barTool"></i></div>
+<p id="bill" class="small"></p></div></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>把查找的成本也记上</h2><p>常驻层的文字每次都进上下文。按需层只在相关请求里读回来，但可能需要额外的工具说明。假设周报题需要两条偏好，其他题都不需要，且每次查找都能找齐。实际系统还要检查漏检和等待时间。</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>记一天总请求数为 N，周报请求数为 W。两条记录中常驻部分共 H 个 token，按需部分共 C 个，每次查找另付 E 个输入 token。没有按需记录时，查找次数为零。</p>
+<code class="formula">全常驻 = N × (H + C)<br>有按需记录时 = N × H + W × (C + E)</code>
+<p>这里用完整原文估算，卡片显示短标题。m18「文档麻烦发 Markdown，我不太爱看 Word。」与 m20「周报我习惯周五下午写完。」分别为 15 和 12。数值来自仓库估算函数，与实际模型分词可能不同。</p>
+<p>计算器只比较与这两条记忆相关的输入量。忽略其他提示词、输出、缓存折扣、存储与向量计算费用。没有接入计费服务，也没有模拟自动换页。</p>
+<p class="small">对照教材第 7 章　<code>minimem/layered.py</code> 的常驻层和检索层。原文见 <code>minimem/eval/dataset.py</code>，估算见 <code>minimem/utils/tokens.py</code>。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter7/第七章%20OS%20式分层记忆与调度">回到教材 · 第 7 章</a>
+<a href="lifecycle.html">从头再试 · 记忆读写 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter7/第七章%20OS%20式分层记忆与调度.md';
+  $('chapter').textContent = '本地教材 · 第 7 章原文';
+}
+function render(){
+  const n=+$('calls').value;
+  $('weekly').max=n;
+  const w=+$('weekly').value, e=+$('extra').value;
+  const h=($('m18').value==='hot'?15:0)+($('m20').value==='hot'?12:0), c=27-h;
+  const reads=c?w:0, body=n*h+w*c, overhead=reads*e;
+  const total=body+overhead, base=27*n, max=Math.max(total,base);
+  $('n').textContent=n+' 次';
+  $('w').textContent=w+' 次';
+  $('e').textContent=e+' token';
+  $('base').textContent=base+' token / 天';
+  $('sum').textContent=total+' token / 天';
+  $('barBase').style.width=100*base/max+'%';
+  $('barText').style.width=100*body/max+'%';
+  $('barTool').style.width=100*overhead/max+'%';
+  $('bill').textContent='绿色原文 '+n+' × '+h+' + '+w+' × '+c+' = '+body+'。橙色查找开销 '+reads+' × '+e+' = '+overhead+'。';
+  const diff=base-total;
+  $('note').textContent=!c?'两条都常驻，不需要查找。切换任一条为“按需”，看看每天能少带多少原文。':
+    (diff?'每天比全常驻'+(diff>0?'少':'多')+Math.abs(diff)+' 个输入 token。':'两种放法用量相同。')+
+    '在当前设置下，每天最多 '+Math.floor(n*c/(c+e))+' 次周报请求时，按需方案用量不超过全常驻。';
+}
+for(const id of ['calls','weekly','extra','m18','m20'])$(id).oninput=render;
+$('few').onclick=()=>{$('calls').value=20;$('weekly').max=20;$('weekly').value=2;render()};
+$('all').onclick=()=>{$('weekly').value=$('calls').value;render()};
+$('reset').onclick=()=>{$('m18').value='hot';$('m20').value='cold';$('extra').value=20;$('few').click()};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>7 月 15 日，小明住在哪儿？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#answer{font-size:26px;display:block;margin:4px 0}.ruler{display:flex;position:relative;margin:22px 0 6px;height:24px;gap:0}.ruler i{background:var(--line)}.ruler i.old{background:var(--accent)}.ruler i.new{background:var(--hot)}.ruler em{position:absolute;top:-8px;height:40px;border-left:3px solid var(--ink);box-shadow:0 0 0 1px var(--pane)}.ruler em:before{content:"";position:absolute;top:-3px;left:-6px;border:5px solid transparent;border-top-color:var(--ink)}#events .row{font-size:14px}#events .future{background:var(--paper);border-style:dashed;color:var(--quiet)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html">记忆读写</a>
+<a href="window.html">窗口淘汰</a>
+<a href="retrieval.html">混合检索</a>
+<a href="graph.html">图上寻路</a>
+<a href="time.html" aria-current="page">双时间轴</a>
+<a href="cost.html">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 05 / 06　双时间轴</div>
+<h1>7 月 15 日，小明住在哪儿？</h1><p>小明在 7 月 20 日才说“上周搬家了”。把“只读截至哪天的消息”从 19 日拖到 20 日，先别动要查询的日期。</p>
+</div>
+<section class="lab" aria-label="双时间轴演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<div class="actions"><button id="home">搬家 · 事后补说</button><button id="job">换工作 · 提前通知</button></div>
+<div><label class="line" for="known">只读截至哪天的消息 <output id="kLabel"></output></label><input id="known" type="range" min="1" max="51" value="19"></div>
+<div><label class="line" for="when">要查哪一天 <output id="wLabel"></output></label><input id="when" type="range" min="1" max="51" value="15"></div>
+<div class="actions"><button id="before">新值生效前一天</button><button id="at">新值生效当天</button></div>
+<p class="small">时间范围为 2026 年 7 月 1 日到 8 月 20 日。上方两个按钮只改查询日。</p>
+</div>
+<div class="scene"><div class="line"><h2 id="question"></h2><span class="tag" id="cutoff"></span></div><div class="tile"><h3>按当时已知的消息推算</h3><strong id="answer"></strong>
+<div class="ruler" id="timeline"></div>
+<div class="line small"><span>7/1</span><span>8/1</span><span>8/20</span></div>
+<p class="small" id="span"></p></div>
+<div class="stack" id="events"></div></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>一句话里有两个日期</h2><p><b>记录时间</b>决定我们能读到哪条消息。<b>有效时间</b>决定消息说的是哪段日子。把情景切换到换工作，停在 7 月 30 日。即使已经知道新公司的名字，也要等到入职日才能把它列作当前雇主。</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>旧值在新值生效的那天结束，左端算在区间里，右端不算。离职只结束旧值，不能把未来的工作提前。</p>
+<code class="formula">先保留 记录日 ≤ 截止日 的事件<br>再按生效日重建区间<br>生效日 ≤ 查询日 &lt; 失效日</code>
+<p>日期取自第 5 章的 MiniBench 样例，按脚本把“上周”换成减 7 天，“下个月”换成加 30 天。这里把已通知的安排视为按计划生效，没有验证现实履约。没有有效记录时，只能说库里缺证据。</p>
+<p>仓库的 <code>facts_at</code> 按已写入事实的有效时间查询。页面额外提供“记录截止日”，用事件回放重建当时的视图，避免拿事后得知的变动提前截断旧值。</p>
+<p class="small">对照教材第 5 章　<code>docs/chapter5/code/01_two_timelines.py</code>、<code>minimem/temporal.py</code> 的 <code>Fact.is_valid_at</code>。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter5/第五章%20时间感知与知识演化">回到教材 · 第 5 章</a>
+<a href="cost.html">下一页 · 用量计算 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter5/第五章%20时间感知与知识演化.md';
+  $('chapter').textContent = '本地教材 · 第 5 章原文';
+}
+const samples=[
+  [[-130,-130,'枫林小区','m15 居住在枫林小区'],[20,13,'沿江花园','m16 上周搬到沿江花园']],
+  [[-150,-150,'星辰银行','m02 在星辰银行工作'],[10,17,'','m04 下周离开星辰银行'],[15,45,'长风科技','m05 下个月入职长风科技']]
+];
+function date(i){
+  const d=new Date(Date.UTC(2026,6,i));
+  return (d.getUTCMonth()+1)+'/'+d.getUTCDate();
+}
+let scene=0;
+function atDay(rows,cut,day){
+  return rows.filter(([record,start])=>record<=cut&&start<=day).at(-1);
+}
+function render(){
+  const rows=samples[scene], day=+$('when').value, cut=+$('known').value;
+  const active=atDay(rows,cut,day);
+  $('kLabel').textContent=date(cut);
+  $('wLabel').textContent=date(day);
+  $('home').setAttribute('aria-pressed',scene===0);
+  $('job').setAttribute('aria-pressed',scene===1);
+  $('question').textContent=date(day)+(scene?' 的雇主':' 的住址');
+  $('cutoff').textContent='已读到 '+date(cut);
+  $('answer').textContent=active[2]||'没有有效雇主记录';
+  const visible=rows.filter(r=>r[0]<=cut);
+  const next=visible.find(r=>r[1]>day);
+  $('span').textContent='竖线是查询日。绿色是旧记录，橙色是新记录，灰色表示缺少有效值。';
+  $('timeline').innerHTML=Array.from({length:51},(_,i)=>{
+    const row=atDay(rows,cut,i+1);
+    return '<i style="flex:1" class="'+(!row[2]?'':row===rows[0]?'old':'new')+'"></i>';
+  }).join('')+'<em style="left:calc('+(day-.5)*100/51+'% - 1px)"></em>';
+  $('events').innerHTML=rows.map(([record,start,value,text],i)=>{
+    const unseen=record>cut;
+    const status=unseen?'还未记录':start>day?'尚未生效':rows[i]===active?(value?'查询命中':'结束旧值'):'已过期';
+    return '<div class="row '+(unseen?'future':'')+'"><div>'+text+'<br><span class="small">记录 '+date(record)+'　生效 '+date(start)+'</span></div><span class="tag '+(unseen?'other':'')+'">'+status+'</span></div>';
+  }).join('');
+  $('note').textContent=!scene&&cut<20?'截至 '+date(cut)+'，系统还没看到搬家的消息。把记录截止日推到 7/20，再查同一天。':
+    !scene?'7/20 补记的搬家从 7/13 起生效。'+(day<13?'查询日还在搬家之前。':'查询日已落在新住址的有效期内。'):
+    !active[2]?'7/17 起旧雇主失效。'+(next?'新工作要到 '+date(next[1])+' 才开始。':'截止日前还没记录新雇主。'):
+    '从 '+date(active[1])+' 起有这条雇主记录。'+(next?'下一个已知变化在 '+date(next[1])+'。':'在截止日前读到的消息里，尚无后续变化。');
+}
+function choose(i){
+  scene=i;$('known').value=i?30:19;$('when').value=i?30:15;render();
+}
+$('before').onclick=()=>{$('when').value=scene?44:12;render()};
+$('at').onclick=()=>{$('when').value=scene?45:13;render()};
+$('known').oninput=$('when').oninput=render;
+$('reset').onclick=$('home').onclick=()=>choose(0);
+$('job').onclick=()=>choose(1);
+choose(0);
+</script>
+</body>
+</html>

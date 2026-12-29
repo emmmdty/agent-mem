@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>发到第几条，助手忘了预算？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.msg{display:grid;grid-template-columns:1.3em 1fr auto;transition:margin .34s,background-color .34s,border-color .34s}.msg.out{margin-right:7%;border-style:dashed;color:var(--quiet);background:var(--paper)}.msg.in{border-left:4px solid var(--accent)}.msg .tag{font-size:12px}.msg.out .tag{background:transparent;color:var(--quiet)}.msg[hidden]{display:none}.msg small{font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html">记忆读写</a>
+<a href="window.html" aria-current="page">窗口淘汰</a>
+<a href="retrieval.html">混合检索</a>
+<a href="graph.html">图上寻路</a>
+<a href="time.html">双时间轴</a>
+<a href="cost.html">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 02 / 06　窗口淘汰</div>
+<h1>发到第几条，助手忘了预算？</h1><p>你请助手安排杭州周末游，第二条消息说了预算。点“再发一条”，看它什么时候离开窗口，再试着把预算钉住。</p>
+</div>
+<section class="lab" aria-label="窗口淘汰演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<div class="actions"><button id="next" class="primary">再发一条</button><button id="back">退一条</button><button id="play">自动播放</button></div>
+<label>保留方式<select id="policy"><option value="recent">滑动窗口 · 留最近几条</option><option value="sink">保留开头 · 首条优先</option><option value="pinned">钉住预算 · 首条和第二条优先</option></select></label>
+<div><label class="line" for="budget">可用空间 <output id="limit"></output></label><input type="range" id="budget" min="5" max="70" value="28"><p class="small">滑动调整预算。这里用“估算 token”表示一段文字占的空间。</p></div>
+</div>
+<div class="scene"><div><div class="line"><h2 id="title">对话窗口</h2><span class="tag" id="total"></span></div><div class="track"><i id="bar"></i></div></div>
+<div id="messages" class="stack"></div><p class="small">从上到下按发送时间排列。窗口外的原文仍然存在，放宽预算就有机会回来。</p></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>被挤出去的消息，还在吗？</h2><p>上下文窗口是模型这次能读到的文字。页面保留了完整聊天记录，只把标有“可见”“开头”或“钉住”的消息放进窗口。尝试把预算拉到最大，看看之前消失的限制能否回来。</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>滑动窗口（recent）从最新一条往回装，下一条放不下就停。sink 先尝试装入首条，再装最近消息。pinned 按原顺序尝试首条和被钉住的第二条，再从尾部补齐。同一条只算一次。</p>
+<p>本页每条消息只用汉字，每字估算 1 token。真实分词器的结果会不同。这里的 sink 作用于整条消息，没有模拟模型内部的注意力。</p>
+<p class="small">对照教材第 2 章　<code>minimem/window.py</code> 的 <code>WindowMemory.visible</code>，首条保留数设为 1。计数按 <code>minimem/utils/tokens.py</code> 的 <code>estimate_tokens</code>。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter2/第二章%20上下文与长上下文记忆">回到教材 · 第 2 章</a>
+<a href="retrieval.html">下一页 · 混合检索 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter2/第二章%20上下文与长上下文记忆.md';
+  $('chapter').textContent = '本地教材 · 第 2 章原文';
+}
+const texts=['周末想去杭州','总预算是六百元','我从上海出发','周六上午出门','不想去热门景点','请找一家茶馆','周日傍晚回家','帮我排个行程'];
+let n=3, timer;
+$('messages').innerHTML=texts.map((s,i)=>'<div class="row msg" hidden><small>'+(i+1)+'</small><div>'+s+' <small>· '+s.length+'</small></div><span class="tag"></span></div>').join('');
+function render(){
+  const budget=+$('budget').value, mode=$('policy').value;
+  const must=mode==='recent'?[]:mode==='sink'?[0]:[0,1];
+  const keep=new Set();
+  let used=0;
+  function add(i){
+    if(used+texts[i].length>budget)return false;
+    keep.add(i);
+    used+=texts[i].length;
+    return true;
+  }
+  for(const i of must)if(i<n)add(i);
+  for(let i=n-1;i>=0;i--)if(!keep.has(i)&&!add(i))break;
+  $('limit').textContent=budget+' token';
+  $('title').textContent='对话 · '+n+' / '+texts.length;
+  $('total').textContent='已用 '+used+' / '+budget;
+  $('bar').style.width=100*used/budget+'%';
+  [...$('messages').children].forEach((row,i)=>{
+    const before=row.hidden;
+    row.hidden=i>=n;
+    row.className='row msg '+(keep.has(i)?'in':'out')+(before&&!row.hidden?' fresh':'');
+    row.lastChild.textContent=!keep.has(i)?'窗外':!must.includes(i)?'可见':i===0?'开头':'钉住';
+  });
+  $('next').disabled=n===texts.length;
+  $('back').disabled=n<=2;
+  const first=keep.has(1)?'还能看到“六百元”。':(mode==='pinned'?'预算消息虽已钉住，但剩余空间放不下它。':'助手读不到预算了。试试“钉住预算”。');
+  $('note').textContent=first+(!keep.has(n-1)?' 最新一条也没装进来。放宽空间，或减少优先项。':
+    keep.size===n?' 目前所有消息都能读到。':' 当前有 '+(n-keep.size)+' 条在窗口外。');
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=n===texts.length?'重新播放':'自动播放'}
+$('play').onclick=()=>{
+  if(timer){stop();return}
+  if(n===texts.length)n=2;
+  render();
+  $('play').textContent='暂停';
+  timer=setInterval(()=>{n++;render();if(n===texts.length)stop()},1200);
+};
+$('next').onclick=()=>{n++;stop();render()};
+$('back').onclick=()=>{n--;stop();render()};
+$('policy').onchange=$('budget').oninput=render;
+$('reset').onclick=()=>{n=3;stop();$('budget').value=28;$('policy').value='recent';render()};
+render();
+</script>
+</body>
+</html>

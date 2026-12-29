@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>为什么正确编号排在第二？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#hits .tile{padding:10px 14px}#hits .gold{border-left:5px solid var(--accent)}#hits .line{font-size:14px}#hits b{font-variant-numeric:tabular-nums}#hits .small{font-size:13px}.result{margin-top:2px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html">记忆读写</a>
+<a href="window.html">窗口淘汰</a>
+<a href="retrieval.html" aria-current="page">混合检索</a>
+<a href="graph.html">图上寻路</a>
+<a href="time.html">双时间轴</a>
+<a href="cost.html">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 03 / 06　混合检索</div>
+<h1>为什么正确编号排在第二？</h1><p>XR-2049 做什么？先只看向量，再换成两路融合。留意 m06 和 m07 谁排第一。把问题里的连字符去掉，再比一次。</p>
+</div>
+<section class="lab" aria-label="混合检索演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<label>选一道题<select id="query"><option value="0">XR-2049 是什么项目？</option><option value="1">XR2049 是什么项目？</option><option value="2">我平时业余时间干什么？</option><option value="3">XR-2050 归谁管？</option><option value="4">我负责的那个项目带来了什么效果？</option></select></label>
+<div class="actions" id="modes"><button>向量</button><button>BM25</button><button>融合</button></div>
+<div><label class="line" for="floor">关键词相对门槛 <output id="ratio"></output></label><input id="floor" type="range" min="0" max="1" step=".1" value=".5"><p class="small" id="floorHint"></p></div>
+<div class="tile"><h3>本题的检索工作量</h3><p class="small" id="work"></p></div>
+</div>
+<div class="scene"><div class="line"><h2>返回前五条</h2><span class="tag" id="target"></span></div><div class="stack" id="hits"></div>
+<p id="legend" class="small"></p></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>先认编号，再看两路各投了几票</h2><p>向量这一路用相邻字符片段的哈希向量算相似度。BM25 看查询词在消息里出现几次、在整个库里有多罕见。融合时每路按名次投票。把问题换成“我平时业余时间干什么？”，试试门槛 0 和 0.5，爬山记录 m12 还在吗？</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>向量归一化后用点积。BM25 用中文单字与相邻字对、英文和编号整词；词频饱和参数 1.5，长度校正参数 0.75。同一查询词只算一次。只保留正分且达到本路最高分乘以门槛的项。</p>
+<code class="formula">单路票数 = 1 ÷ (60 + 本路名次)<br>融合分 = 向量票 + 关键词票</code>
+<p>每路最多取 20 名。灰色横线表示没有投票。单用向量时会过滤负分，融合时按候选名次计票。单路分差小于 0.0000001 时，用本机 NumPy 在同题的候选顺序打破并列。</p>
+<p>本页内置 MiniBench 30 条原文和 FakeEmbedder 归一化后的非零向量分量。四道原题加一道去连字符的变体。浏览器重算点积、词频、排序和票数。工作量只数算法要用的文档和查询词，未计写入与索引构建，不能换算成毫秒。</p>
+<p class="small">对照教材第 3 章　<code>minimem/eval/dataset.py</code>、<code>minimem/utils/bm25.py</code>、<code>minimem/vector.py</code>。复跑 <code>docs/chapter3/code/02_hybrid_search.py</code> 时指定 <code>AGENT_MEM_EMBED_MODEL=fake</code>。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter3/第三章%20检索增强记忆基础">回到教材 · 第 3 章</a>
+<a href="graph.html">下一页 · 图上寻路 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter3/第三章%20检索增强记忆基础.md';
+  $('chapter').textContent = '本地教材 · 第 3 章原文';
+}
+// [编号, 消息, [维度, 归一化分量][]]。问题按 [文本, 标注编号, 向量] 存放。
+const docs=[
+["m01","你好，我叫小明。",[[0,-0.377964497],[76,0.377964497],[119,0.377964497],[125,-0.377964497],[126,-0.377964497],[129,0.377964497],[188,-0.377964497]]],
+["m02","我在星辰银行工作，是一名信贷风控工程师。",[[13,-0.22941573],[28,0.22941573],[34,0.22941573],[48,0.22941573],[55,0.22941573],[83,-0.22941573],[98,0.22941573],[143,0.22941573],[154,-0.22941573],[155,0.22941573],[156,-0.22941573],[182,0.22941573],[183,0.22941573],[189,0.22941573],[198,-0.22941573],[235,-0.22941573],[240,0.22941573],[241,0.22941573],[255,-0.22941573]]],
+["m03","我们团队主要负责对公业务的授信审批模型。",[[0,-0.22941573],[2,-0.22941573],[13,0.22941573],[24,0.22941573],[43,-0.22941573],[55,-0.22941573],[70,0.22941573],[74,0.22941573],[87,0.22941573],[91,0.22941573],[97,-0.22941573],[115,0.22941573],[128,-0.22941573],[152,-0.22941573],[155,-0.22941573],[171,0.22941573],[188,0.22941573],[227,0.22941573],[231,0.22941573]]],
+["m04","我下周就要从星辰银行离职了，交接已经开始。",[[9,0.223606795],[10,-0.223606795],[13,-0.223606795],[23,-0.223606795],[53,-0.223606795],[57,-0.223606795],[77,0.223606795],[85,-0.223606795],[88,-0.223606795],[98,-0.223606795],[128,0.223606795],[140,0.223606795],[142,0.223606795],[156,-0.223606795],[163,-0.223606795],[191,0.223606795],[200,-0.223606795],[210,-0.223606795],[238,0.223606795],[241,0.223606795]]],
+["m05","新工作定了，我下个月入职长风科技，做风控算法。",[[4,-0.213200718],[16,0.213200718],[22,-0.213200718],[23,0.213200718],[39,-0.213200718],[61,0.213200718],[92,-0.213200718],[104,-0.213200718],[105,-0.213200718],[108,-0.213200718],[122,0.213200718],[125,-0.213200718],[140,-0.213200718],[142,0.213200718],[154,-0.213200718],[186,0.213200718],[204,-0.213200718],[226,-0.213200718],[229,0.213200718],[238,0.213200718],[240,0.213200718],[248,-0.213200718]]],
+["m06","我负责的项目代号是 XR-2049，是个反欺诈模型。",[[5,-0.21821788],[19,-0.21821788],[34,0.21821788],[55,-0.21821788],[56,0.21821788],[62,0.21821788],[63,-0.21821788],[78,0.21821788],[90,-0.21821788],[93,0.21821788],[125,0.21821788],[129,0.21821788],[136,0.21821788],[143,0.21821788],[152,-0.21821788],[153,0.21821788],[155,-0.21821788],[185,-0.21821788],[236,0.21821788],[244,-0.21821788],[246,0.21821788]]],
+["m07","XR-2049 上线后，人工复核量下降了大概四成。",[[30,0.204124138],[41,0.204124138],[47,-0.204124138],[48,0.204124138],[53,-0.204124138],[71,-0.204124138],[78,0.204124138],[93,0.204124138],[112,0.204124138],[119,0.204124138],[125,0.204124138],[129,0.204124138],[135,-0.204124138],[143,-0.204124138],[152,-0.204124138],[169,-0.204124138],[175,0.204124138],[176,0.204124138],[222,0.204124138],[224,-0.204124138],[244,-0.204124138],[245,0.204124138],[246,-0.204124138],[254,0.204124138]]],
+["m08","另一个项目 XR-2050 是做小微企业评分的，不归我管。",[[1,-0.196116135],[4,-0.196116135],[8,-0.196116135],[13,-0.196116135],[16,0.196116135],[42,-0.196116135],[46,-0.196116135],[47,-0.196116135],[56,-0.196116135],[62,-0.196116135],[68,-0.196116135],[78,0.196116135],[87,-0.196116135],[93,0.196116135],[117,-0.196116135],[123,0.196116135],[129,0.196116135],[139,0.196116135],[152,-0.196116135],[192,0.196116135],[194,-0.196116135],[200,0.196116135],[211,-0.196116135],[221,-0.196116135],[225,-0.196116135],[246,0.196116135]]],
+["m09","我们用的特征平台叫 FeatBase，是自研的。",[[7,0.208514407],[29,0.208514407],[41,0.208514407],[45,0.208514407],[63,-0.208514407],[73,-0.208514407],[91,0.208514407],[125,-0.208514407],[128,-0.208514407],[143,0.208514407],[157,0.208514407],[161,-0.208514407],[170,0.208514407],[171,0.208514407],[189,-0.208514407],[209,-0.208514407],[210,0.208514407],[226,0.208514407],[228,0.208514407],[231,0.208514407],[238,-0.208514407],[239,0.208514407],[249,-0.208514407]]],
+["m10","FeatBase 的实时特征延迟大概在 80 毫秒左右。",[[7,0.185695335],[12,0.185695335],[24,-0.185695335],[25,-0.371390671],[29,0.185695335],[30,0.185695335],[33,0.185695335],[36,0.185695335],[40,0.185695335],[45,0.185695335],[46,-0.185695335],[53,-0.185695335],[91,0.185695335],[125,-0.185695335],[165,0.185695335],[170,-0.185695335],[174,0.185695335],[187,-0.185695335],[197,-0.185695335],[219,0.185695335],[222,0.185695335],[228,0.185695335],[239,0.185695335],[240,-0.185695335],[249,-0.185695335],[253,0.185695335]]],
+["m11","我对花生过敏，点餐要特别注意。",[[19,-0.267261237],[21,0.267261237],[45,-0.267261237],[50,0.267261237],[60,-0.267261237],[93,0.267261237],[117,0.267261237],[122,0.267261237],[140,0.267261237],[144,-0.267261237],[174,-0.267261237],[217,0.267261237],[219,-0.267261237],[221,0.267261237]]],
+["m12","我喜欢周末去爬山，最近去了趟灵山。",[[4,0.25],[38,0.25],[50,-0.25],[60,0.25],[61,0.25],[62,0.25],[122,0.25],[150,0.25],[155,-0.25],[159,0.25],[193,-0.25],[204,0.25],[205,-0.25],[235,0.25],[236,-0.25],[247,0.25]]],
+["m13","我们家的猫叫毛毛，今年三岁了。",[[0,0.267261237],[4,0.267261237],[7,0.267261237],[12,0.267261237],[17,-0.267261237],[46,-0.267261237],[87,0.267261237],[153,-0.267261237],[154,-0.267261237],[169,-0.267261237],[171,0.267261237],[174,-0.267261237],[211,-0.267261237],[212,0.267261237]]],
+["m14","毛毛最近有点掉毛，带去医院看了一次。",[[0,0.22941573],[4,0.22941573],[6,-0.22941573],[7,0.458831459],[30,-0.22941573],[35,0.22941573],[36,0.22941573],[65,0.22941573],[78,0.22941573],[91,0.22941573],[130,0.22941573],[149,0.22941573],[154,0.22941573],[224,-0.22941573],[233,0.22941573],[237,-0.22941573]]],
+["m15","我住在城西的枫林小区。",[[11,0.316227764],[34,-0.316227764],[39,0.316227764],[58,0.316227764],[59,-0.316227764],[120,-0.316227764],[136,0.316227764],[203,-0.316227764],[228,0.316227764],[242,0.316227764]]],
+["m16","上周搬家了，现在住城东的沿江花园。",[[11,0.235702276],[22,-0.235702276],[44,-0.235702276],[80,0.471404552],[102,0.235702276],[105,0.235702276],[121,0.235702276],[125,0.235702276],[126,-0.235702276],[128,-0.235702276],[159,0.235702276],[175,0.235702276],[196,-0.235702276],[223,0.235702276],[238,0.235702276]]],
+["m17","开会尽量安排在下午，我上午效率低。",[[25,-0.25],[50,0.25],[67,0.25],[73,-0.25],[118,-0.25],[125,-0.25],[153,-0.25],[165,-0.25],[171,0.25],[185,0.25],[210,0.25],[213,-0.25],[214,0.25],[226,-0.25],[235,-0.25],[248,0.25]]],
+["m18","文档麻烦发 Markdown，我不太爱看 Word。",[[40,0.200000003],[50,0.200000003],[61,0.200000003],[78,0.200000003],[82,0.200000003],[97,-0.200000003],[116,-0.200000003],[123,-0.200000003],[125,-0.200000003],[135,-0.200000003],[152,-0.200000003],[165,-0.200000003],[166,-0.400000006],[183,-0.200000003],[197,-0.200000003],[208,-0.200000003],[212,0.200000003],[231,0.200000003],[232,-0.200000003],[238,0.200000003],[250,0.200000003],[251,0.200000003]]],
+["m19","邮件我基本不看，有事直接发消息。",[[53,-0.242535636],[61,-0.242535636],[64,-0.242535636],[86,-0.242535636],[101,0.242535636],[160,-0.242535636],[173,0.242535636],[190,-0.242535636],[200,0.242535636],[210,-0.242535636],[227,0.485071272],[233,-0.242535636],[247,-0.242535636],[255,0.242535636]]],
+["m20","周报我习惯周五下午写完。",[[36,-0.301511347],[44,0.301511347],[52,0.301511347],[116,0.301511347],[119,0.301511347],[144,-0.301511347],[161,0.301511347],[175,-0.301511347],[226,-0.301511347],[235,0.301511347],[249,0.301511347]]],
+["m21","最近在读《证券分析》，进度大概三分之一。",[[4,0.242535636],[6,-0.242535636],[11,-0.242535636],[32,0.242535636],[33,-0.242535636],[39,-0.242535636],[53,-0.242535636],[68,0.242535636],[114,-0.242535636],[122,-0.242535636],[129,-0.242535636],[181,0.242535636],[199,-0.242535636],[209,0.242535636],[212,-0.242535636],[221,0.242535636],[222,0.242535636]]],
+["m22","我想系统学一下因果推断，在找教材。",[[17,-0.267261237],[25,-0.267261237],[43,-0.267261237],[45,-0.267261237],[46,0.267261237],[71,0.267261237],[83,-0.267261237],[136,0.267261237],[138,0.267261237],[148,-0.267261237],[153,-0.267261237],[211,0.267261237],[228,0.267261237],[242,-0.267261237]]],
+["m23","报了个在线课程，讲双重差分和断点回归的。",[[42,0.258198887],[54,-0.258198887],[85,-0.258198887],[88,-0.258198887],[93,-0.258198887],[104,-0.258198887],[107,-0.258198887],[112,-0.258198887],[122,0.258198887],[160,-0.258198887],[162,0.258198887],[190,-0.258198887],[219,-0.258198887],[227,0.258198887],[238,-0.258198887]]],
+["m24","我的直属领导是李姐，她带我三年了。",[[7,0.25],[11,-0.25],[12,0.25],[42,0.25],[46,0.25],[54,-0.25],[61,-0.25],[66,0.25],[87,-0.25],[96,0.25],[110,0.25],[114,-0.25],[137,0.25],[146,-0.25],[169,0.25],[223,-0.25]]],
+["m25","小赵是我们组新来的实习生，负责数据标注。",[[5,0.208514407],[13,0.208514407],[25,-0.208514407],[36,0.208514407],[40,0.208514407],[44,-0.208514407],[55,-0.208514407],[59,-0.208514407],[61,-0.208514407],[103,-0.208514407],[109,0.417028815],[114,-0.208514407],[153,0.208514407],[159,0.208514407],[161,0.417028815],[171,0.208514407],[249,0.208514407]]],
+["m26","李姐下个季度要调去总行了。",[[12,0.288675129],[40,-0.288675129],[60,-0.288675129],[85,0.288675129],[104,-0.288675129],[105,0.288675129],[106,0.288675129],[114,-0.288675129],[152,-0.288675129],[163,-0.288675129],[164,-0.288675129],[239,0.288675129]]],
+["m27","今天天气不错，中午在楼下吃的面。",[[0,-0.258198887],[30,-0.258198887],[37,-0.258198887],[38,-0.258198887],[43,0.258198887],[63,0.258198887],[109,-0.258198887],[120,0.258198887],[128,0.258198887],[160,0.258198887],[170,0.258198887],[195,-0.258198887],[196,0.258198887],[216,-0.258198887],[234,0.258198887]]],
+["m28","开了一下午的会，讨论明年的预算。",[[18,0.277350098],[19,-0.277350098],[56,-0.277350098],[64,0.277350098],[69,0.277350098],[72,-0.277350098],[78,0.277350098],[136,0.277350098],[177,0.277350098],[210,-0.277350098],[217,-0.277350098],[218,-0.277350098],[224,-0.277350098]]],
+["m29","帮同事看了一段 SQL，有个 join 写错了。",[[7,-0.208514407],[12,0.208514407],[19,-0.208514407],[20,0.208514407],[34,-0.208514407],[35,-0.208514407],[58,-0.208514407],[61,-0.208514407],[75,-0.208514407],[102,0.208514407],[103,0.208514407],[111,-0.208514407],[122,-0.208514407],[144,0.208514407],[153,-0.208514407],[154,0.208514407],[162,0.208514407],[174,-0.208514407],[183,-0.208514407],[206,-0.208514407],[224,-0.208514407],[229,0.208514407],[232,0.208514407]]],
+["m30","周末想去看场电影，还没定片子。",[[2,-0.267261237],[10,-0.267261237],[47,0.267261237],[78,-0.267261237],[79,-0.267261237],[81,-0.267261237],[109,0.267261237],[112,0.267261237],[123,0.267261237],[152,-0.267261237],[159,0.267261237],[173,-0.267261237],[193,-0.267261237],[247,0.267261237]]]
+];
+const questions=[
+["XR-2049 是什么项目？",["m06"],[[49,-0.277350098],[56,-0.277350098],[78,0.277350098],[93,0.277350098],[111,-0.277350098],[115,0.277350098],[125,0.277350098],[129,0.277350098],[152,-0.277350098],[182,0.277350098],[202,-0.277350098],[224,-0.277350098],[244,-0.277350098]]],
+["XR2049 是什么项目？",["m06"],[[49,-0.288675129],[56,-0.288675129],[111,-0.288675129],[115,0.288675129],[125,0.288675129],[129,0.288675129],[152,-0.288675129],[182,0.288675129],[202,-0.288675129],[210,0.288675129],[224,-0.288675129],[244,-0.288675129]]],
+["我平时业余时间干什么？",["m12"],[[15,0.316227764],[25,-0.316227764],[89,-0.316227764],[97,0.316227764],[109,0.316227764],[115,0.316227764],[121,-0.316227764],[149,0.316227764],[159,0.316227764],[211,-0.316227764]]],
+["XR-2050 归谁管？",["m08"],[[46,-0.301511347],[78,0.301511347],[91,-0.301511347],[93,0.301511347],[102,-0.301511347],[115,0.301511347],[117,-0.301511347],[129,0.301511347],[145,-0.301511347],[152,-0.301511347],[192,0.301511347]]],
+["我负责的那个项目带来了什么效果？",["m06","m07"],[[4,0.277350098],[5,-0.277350098],[39,0.277350098],[55,-0.277350098],[115,0.277350098],[126,0.277350098],[144,0.277350098],[164,-0.277350098],[195,-0.277350098],[207,-0.277350098],[219,0.277350098],[225,-0.277350098],[240,0.277350098]]]
+];
+// 只用来打破并列，顺序来自 VectorMemory._top_k_indices。
+const tieOrder=[[[6, 5, 7, 27, 13, 2, 28, 25, 10, 15, 1, 17, 12, 3, 0, 11, 26, 29, 24, 14], [5, 7, 6, 8, 23, 1, 24, 3, 4, 9, 10, 11, 12, 13, 0, 2, 15, 14, 18, 16]], [[6, 5, 7, 2, 28, 25, 27, 29, 15, 1, 13, 10, 12, 11, 8, 0, 26, 24, 22, 14], [5, 7, 8, 23, 24, 1, 3, 2, 6, 9, 10, 11, 12, 13, 4, 0, 15, 14, 18, 16]], [[24, 29, 9, 12, 11, 16, 13, 7, 6, 5, 4, 3, 10, 0, 2, 1, 15, 14, 8, 18], [8, 9, 7, 2, 23, 0, 14, 17, 19, 10, 12, 18, 11, 16, 21, 5, 24, 1, 3, 4]], [[7, 5, 6, 17, 0, 25, 27, 12, 2, 10, 4, 9, 14, 3, 11, 1, 29, 24, 13, 16], [7, 22, 2, 0, 3, 4, 5, 1, 8, 9, 10, 11, 12, 13, 14, 6, 15, 16, 18, 17]], [[2, 5, 14, 25, 12, 26, 11, 13, 28, 8, 6, 7, 16, 9, 3, 1, 27, 29, 21, 24], [5, 7, 24, 2, 23, 21, 16, 13, 28, 22, 25, 4, 12, 27, 15, 8, 14, 11, 3, 6]]];
+function tokens(s){
+  const words=s.toLowerCase().match(/[a-z0-9][a-z0-9_.-]*/g)||[];
+  const c=s.match(/[一-鿿]/g)||[];
+  return words.concat(c,c.slice(1).map((v,i)=>c[i]+v));
+}
+const corpus=docs.map(([rid,text,vec])=>({rid,text,vec,t:tokens(text)}));
+const N=docs.length, avg=corpus.reduce((sum,d)=>sum+d.t.length,0)/N;
+let mode=0;
+function compute(idx,ratio,method){
+  const [question,gold,vector]=questions[idx], qv=new Map(vector);
+  const terms=[...new Set(tokens(question))].filter(w=>corpus.some(d=>d.t.includes(w)));
+  const weights=terms.map(w=>{
+    const df=corpus.filter(d=>d.t.includes(w)).length;
+    return Math.log(1+(N-df+.5)/(df+.5));
+  });
+  const rows=corpus.map(({rid,text,vec,t})=>{
+    const d=method===1?0:vec.reduce((sum,[i,x])=>sum+x*(qv.get(i)||0),0);
+    const b=method===0?0:terms.reduce((sum,w,j)=>{
+      const f=t.filter(x=>x===w).length;
+      return sum+weights[j]*f*2.5/(f+1.5*(.25+.75*t.length/avg));
+    },0);
+    return {rid,text,d,b};
+  });
+  function compare(key,channel){
+    const order=tieOrder[idx][channel];
+    const tie=x=>{const rank=order.indexOf(rows.indexOf(x));return rank<0?N:rank};
+    return (x,y)=>Math.abs(y[key]-x[key])<1e-7?tie(x)-tie(y):y[key]-x[key];
+  }
+  const dense=method===1?[]:[...rows].sort(compare("d",0)).slice(0,20);
+  const byWord=method===0?[]:[...rows].sort(compare("b",1)).slice(0,20);
+  const bm=byWord.filter(x=>x.b>0&&x.b>=byWord[0].b*ratio);
+  dense.forEach((x,i)=>x.dr=i+1);
+  bm.forEach((x,i)=>x.br=i+1);
+  const all=[...new Set([...dense,...bm])];
+  for(const x of all){
+    x.score=method===0?x.d:method===1?x.b:(x.dr?1/(60+x.dr):0)+(x.br?1/(60+x.br):0);
+  }
+  const top=all.filter(x=>x.score>=0).sort((x,y)=>y.score-x.score).slice(0,5);
+  return {gold,top,terms:terms.length,threshold:(byWord[0]?.b||0)*ratio,votes:dense.length+bm.length};
+}
+function render(){
+  const ratio=+$('floor').value;
+  const {gold,top,terms,threshold,votes}=compute(+$('query').value,ratio,mode);
+  [...$('modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));
+  $('ratio').textContent=ratio.toFixed(1);
+  $('floor').disabled=mode===0;
+  $('floorHint').textContent=mode===0?'切到 BM25 或融合后可调门槛。':'BM25 必须大于零，且至少达到 '+threshold.toFixed(3)+'（近似值）。';
+  $('target').textContent='目标 '+gold.join(' + ');
+  $('work').textContent=[mode!==1?'30 次向量点积':'',mode!==0?terms+' 个命中词 × 30 条词频检查':'',mode===2?votes+' 次名次投票':''].filter(Boolean).join('，')+'。';
+  $('hits').innerHTML=top.map((x,i)=>{
+    const sub=mode===2?'向量 '+(x.dr||'—')+' 名　BM25 '+(x.br||'—')+' 名':mode===1?'BM25 分数':'余弦相似度';
+    return '<div class="tile fresh '+(gold.includes(x.rid)?'gold':'')+'"><div class="line"><b>'+(i+1)+'　'+x.rid+'</b><span class="small">'+sub+'</span><b class="num">'+x.score.toFixed(mode===2?5:3)+'</b></div><p class="result">'+x.text+'</p></div>';
+  }).join('')||'本路没有候选。';
+  $('legend').textContent='绿色竖线标出目标证据。'+(mode===2?'末列是融合后的票数。':'末列只用于本路排序。');
+  const found=top.filter(x=>gold.includes(x.rid));
+  const pos=found.map(x=>x.rid+' 排第 '+(top.indexOf(x)+1)).join('，');
+  const missing=gold.filter(r=>!found.some(x=>x.rid===r));
+  $('note').textContent=[pos,missing.length?missing.join('、')+' 没进入结果':''].filter(Boolean).join('，')+'。'+
+    (mode===2&&top[0]?'第一名的票数来自 '+[top[0].dr?'1/'+(60+top[0].dr):'',top[0].br?'1/'+(60+top[0].br):''].filter(Boolean).join(' + ')+'。':
+    mode===1?'关键词得分受编号写法影响。':'注意看排在前面的原文能否回答问题。');
+}
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+$('query').onchange=$('floor').oninput=render;
+$('reset').onclick=()=>{mode=0;$('floor').value=.5;$('query').selectedIndex=0;render()};
+render();
+</script>
+</body>
+</html>

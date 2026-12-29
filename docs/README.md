@@ -1,8 +1,21 @@
 # agent-mem · 从零开始学 Agent 记忆
 
-> 把「记忆」当成一个可实现、可评测、可攻击的工程系统。
+上次说过“周报发 PDF”，换个对话，助手还能记得吗？这本书带你写一个小型记忆系统 **MiniMem**，从存下一句话开始，逐步学会找证据、改过期记录和检查回答。
 
-这是一本面向工程实现的中文 **Agent 记忆（Agent Memory）** 教程。全书围绕一条主线：从零手写一个名为 **MiniMem** 的记忆系统，从最朴素的对话缓冲，一路长成带向量检索、图结构、双时间轴、自组织链接、分层调度、技能库和评测 harness 的完整体。
+## 先试一下，不用装 Python
+
+<a href="interactive/lifecycle.html">打开互动教室，记下一条周报偏好 →</a>
+
+每页都能独立操作。离线时，双击仓库里 `docs/interactive/` 下对应的 HTML 文件即可。刷新页面会重置实验。
+
+| 想弄清的问题 | 可以动手做的事 |
+| :--- | :--- |
+| <a href="interactive/lifecycle.html">换个对话，还记得吗？</a> | 写入、查询、修改和删除，换个用户再问 |
+| <a href="interactive/window.html">聊天变长，哪句话会消失？</a> | 调小窗口，看旅行预算能否留下 |
+| <a href="interactive/retrieval.html">搜到项目号就找对了吗？</a> | 切换关键词和向量检索，核对融合排名 |
+| <a href="interactive/graph.html">只知道人名，怎样查到项目效果？</a> | 走两步，再故意连错一条边 |
+| <a href="interactive/time.html">上周搬家，今天才说，怎么算？</a> | 分开调整消息截止日和查询日 |
+| <a href="interactive/cost.html">周报偏好每次都带吗？</a> | 算出按需查找多花多少、能省多少 |
 
 ## 从哪里开始
 

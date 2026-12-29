@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>只知道项目负责人，怎么找到上线效果？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#map{display:block;width:100%;max-height:314px;overflow:visible}#map text{fill:var(--ink);font:600 13px system-ui;text-anchor:middle}#map .val{font:12px ui-monospace,monospace}#map .edge{stroke:var(--quiet);stroke-width:1.6}#map .wrong{stroke:var(--hot);stroke-width:3;stroke-dasharray:5 4}#ranked .row{font-size:14px}#ranked .num{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html">记忆读写</a>
+<a href="window.html">窗口淘汰</a>
+<a href="retrieval.html">混合检索</a>
+<a href="graph.html" aria-current="page">图上寻路</a>
+<a href="time.html">双时间轴</a>
+<a href="cost.html">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 04 / 06　图上寻路</div>
+<h1>只知道项目负责人，怎么找到上线效果？</h1><p>从“小明”出发，点两次“走一步”。沿着 XR-2049，哪条记录会亮起来？再故意把两个项目连错，看看另一条记录分走多少权重。</p>
+</div>
+<section class="lab" aria-label="图上寻路演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<label>从谁出发？<select id="seed"><option value="0">小明 · 只知道人名</option><option value="1">XR-2049 · 已知编号</option><option value="4">XR-2050 · 另一个项目</option></select></label>
+<div class="actions"><button class="primary" id="step">走一步</button><button id="solve">算到稳定</button></div>
+<label><input type="checkbox" id="bridge">错连两个项目</label>
+<div><label class="line" for="alpha">沿边走的比例 <output id="a"></output></label><input id="alpha" type="range" min="0" max="95" step="5" value="85"><p class="small" id="restart"></p></div>
+</div>
+<div class="scene"><div class="line"><h2>关系图</h2><span id="round" class="tag"></span></div>
+<svg id="map" viewBox="0 0 340 236" role="img" aria-label="小明连接项目 XR-2049 和记录 m06，项目连接 m06 与 m07。XR-2050 连接 m08。虚线表示可选的错误关系。"></svg>
+<div class="stack" id="ranked"></div>
+<p class="small">圆角框表示人或项目，直角框表示原始消息。节点下方是这一步的权重，列表只排消息。</p></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>多走一步，为什么能找到新证据？</h2><p>记录 m07 没写小明的名字，却和小明负责的项目相连。把起点的 1 份权重分给邻居，邻居下一步再往外分。每一步都有一部分回到起点，离问题近的记录更容易积累权重。这就是个性化 PageRank（PPR）的直观做法。</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>这是按第 3 章三条消息手工画的教学子图，使用等权无向边。小明到 XR-2049 有一条直接关系，两者也都连接 m06。“错连”模拟把不同项目误认成有关联的实体。</p>
+<code class="formula">下一轮 = α × 邻居按度数平分后传来的权重之和<br>　　　+ (1 − α) × 起点指示值</code>
+<p>从起点独占全部权重开始迭代。所有节点的变化绝对值之和小于百万分之一时停止，最多 1000 步。改图或改参数后按当前步数重算，若已算到稳定则重新求稳。未连接的分量保持零分。</p>
+<p>只演示图上的传播。仓库还会从文本抽实体、过滤低分项，并可和向量通道融合。连错一条边也能产生很高的相关分，回答前仍要读原文。</p>
+<p class="small">对照教材第 4 章　<code>minimem/graph.py</code> 的 <code>GraphMemory._add</code>、<code>_ppr_rank</code>。实现使用 NetworkX，起始分布和停止条件与逐步演示有差别。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter4/第四章%20结构化与图记忆">回到教材 · 第 4 章</a>
+<a href="time.html">下一页 · 双时间轴 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter4/第四章%20结构化与图记忆.md';
+  $('chapter').textContent = '本地教材 · 第 4 章原文';
+}
+const nodes=[['小明',52,33],['XR-2049',169,90],['m06',52,146],['m07',169,204],['XR-2050',288,90],['m08',288,204]];
+const links=[[0,1],[0,2],[1,2],[1,3],[4,5]];
+const messages={2:'小明负责 XR-2049',3:'上线后人工复核量降约四成',5:'XR-2050 做小微企业评分'};
+let count=0,solve=false;
+function walk(seed,alpha,edges,steps){
+  const adj=nodes.map(()=>[]);
+  for(const [i,j] of edges){adj[i].push(j);adj[j].push(i)}
+  let p=nodes.map((_,i)=>Number(i===seed)),stable=false,t=0;
+  while(t<steps&&!stable){
+    const next=nodes.map(()=>0);
+    next[seed]=1-alpha;
+    adj.forEach((to,i)=>to.forEach(j=>next[j]+=alpha*p[i]/to.length));
+    stable=next.reduce((s,x,i)=>s+Math.abs(x-p[i]),0)<1e-6;
+    p=next;t++;
+  }
+  return {p,t,stable};
+}
+function render(){
+  const seed=+$('seed').value,alpha=+$('alpha').value/100,bad=$('bridge').checked;
+  const edges=bad?[...links,[1,4]]:links;
+  const {p,t,stable}=walk(seed,alpha,edges,solve?1000:count);
+  count=t;
+  $('round').textContent='第 '+t+' 步'+(stable?' · 已稳定':'');
+  $('step').disabled=$('solve').disabled=stable;
+  $('a').textContent=Math.round(alpha*100)+'%';
+  $('restart').textContent='每一步有 '+Math.round((1-alpha)*100)+'% 回到起点。所有节点权重加起来是 1。';
+  let svg=edges.map(([i,j],k)=>'<line class="'+(k===links.length?'wrong':'edge')+'" x1="'+nodes[i][1]+'" y1="'+nodes[i][2]+'" x2="'+nodes[j][1]+'" y2="'+nodes[j][2]+'"/>').join('');
+  svg+=nodes.map(([name,x,y],i)=>{
+    const color=i===seed?'var(--hot)':p[i]?'var(--accent)':'var(--line)';
+    const fill=i===seed?'var(--peach)':p[i]?'var(--tint)':'var(--pane)';
+    return '<g transform="translate('+x+' '+y+')"><rect x="-44" y="-25" width="88" height="50" rx="'+(messages[i]?1:20)+'" stroke="'+color+'" stroke-width="'+(1+p[i]*4)+'" fill="'+fill+'"/><text y="-3">'+name+'</text><text class="val" y="14">'+p[i].toFixed(4)+'</text></g>';
+  }).join('');
+  $('map').innerHTML=svg;
+  $('ranked').innerHTML=[2,3,5].sort((i,j)=>p[j]-p[i]).map(i=>'<div class="row"><span>'+nodes[i][0]+'　'+messages[i]+'</span><span class="num">'+p[i].toFixed(4)+'</span></div>').join('');
+  $('note').textContent=!t?'权重都在起点。沿线走一步，看看首先到达哪里。':!alpha?'沿边比例为零，权重全部回到起点，消息拿不到分。':
+    bad?'两个项目之间多了一条虚线。'+(seed===4?'m07 的权重是 '+p[3].toFixed(4):'m08 的权重是 '+p[5].toFixed(4))+'。切掉错边，再比较同一进度。':
+    seed===4?'这部分图只连着 m08。没有通向另一个项目的路径。':
+    p[3]?'权重已沿 XR-2049 到达 m07。m06 说明项目归属，m07 才说明上线效果。':'还差一步才能走到 m07。只取眼前的邻居会漏掉效果。';
+}
+$('step').onclick=()=>{solve=false;count++;render()};
+$('solve').onclick=()=>{solve=true;render()};
+$('seed').onchange=$('bridge').onchange=$('alpha').oninput=render;
+$('reset').onclick=()=>{count=0;solve=false;$('alpha').value=85;$('seed').value=0;$('bridge').checked=false;render()};
+render();
+</script>
+</body>
+</html>

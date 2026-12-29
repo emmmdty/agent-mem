@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>换了个对话，它还记得吗？ · agent-mem</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3eee9;--quiet:#aac3c2;--line:#425954;--paper:#102021;--pane:#192d2f;--soft:#243b3d;--accent:#79dfba;--tint:#13473c;--hot:#ffc095;--peach:#523729;--grid:#fafafa06;--shadow:#0002}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:var(--pane);border-bottom:1px solid var(--line)}
+header .wrap,.brand,nav,.line,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header .wrap{padding:14px 0}
+.brand{font:700 18px/1.4 ui-monospace,monospace;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;color:var(--accent)}
+nav{gap:4px}
+nav a{font-size:14px;text-decoration:none;padding:9px 10px;color:var(--quiet);border-radius:8px;white-space:nowrap}
+nav a:hover,nav [aria-current]{background:var(--tint);color:var(--accent);font-weight:700}
+.intro{padding:32px 0 22px}
+.kicker,h3,.tag{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.kicker{display:flex;gap:10px;align-items:center}
+.kicker:before{content:"";width:24px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.3;letter-spacing:-.035em;margin:8px 0}
+.intro p{color:var(--quiet);max-width:48em;font-size:17px}
+h2{font-size:20px;line-height:1.5}
+.lab{background:var(--pane);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+.pair{display:grid;grid-template-columns:37% minmax(0,1fr)}
+.controls,.scene{min-width:0;padding:clamp(18px,2.7vw,30px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.scene{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--soft);display:flex;flex-direction:column;gap:16px}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+button,select{background:var(--pane);border:1px solid var(--line);min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;line-height:1.45}
+button:hover,select:hover{border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+button.primary,button[aria-pressed=true]{background:var(--accent);color:var(--pane);border-color:var(--accent)}
+button.plain{font-size:14px;color:var(--quiet);border:none;padding:4px 6px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+button.warn,.warn{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+label{font-weight:600;display:block}
+select{width:100%;margin-top:6px}
+input{accent-color:var(--accent)}
+input[type=range]{display:block;margin:2px 0 0;width:100%;height:32px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 8px 2px 0}
+output,.num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.actions>*{flex:1 1 auto}
+.tile,.row{background:var(--pane);border:1px solid var(--line);padding:14px;border-radius:12px}
+.row{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:8px}
+.tag{background:var(--tint);border-radius:6px;display:inline-block;padding:2px 8px;white-space:nowrap;font-size:13px}
+.tag.other{background:var(--peach);color:var(--hot)}
+.small,small{font-size:14px;color:var(--quiet);line-height:1.65}
+.track{height:10px;overflow:hidden;background:var(--line);border-radius:5px;display:flex;margin:6px 0}
+.track i{display:block;height:100%;background:var(--accent);transition:width .28s}
+.track i.alt{background:var(--hot)}
+.finding{background:var(--tint);padding:18px clamp(18px,2.7vw,30px);display:flex;gap:12px;align-items:baseline}
+.finding b{white-space:nowrap;color:var(--accent)}
+.study{margin:28px auto}
+.study h2{margin-bottom:6px}
+details{padding:14px 0;border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,details .small{margin-top:10px}
+code,.formula{font-family:ui-monospace,monospace;font-size:.94em}
+.formula{display:block;padding:12px 16px;background:var(--soft);border-radius:8px;margin:10px 0}
+footer{padding:18px 0 32px;border-top:1px solid var(--line)}
+footer a{font-weight:600;display:inline-block;padding:9px 0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}}
+.fresh{animation:enter .28s ease-out}
+@media(max-width:900px){header .wrap{gap:6px}nav{width:100%;justify-content:space-between}.pair{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#record .tile{border-left:5px solid var(--accent)}#record strong{font-size:26px}#chat{border-radius:4px 16px 16px;min-height:90px}#chat p{margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="lifecycle.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7z" fill="currentColor"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg>agent-mem <span class="small">互动教室</span></a>
+<nav aria-label="六个互动实验"><a href="lifecycle.html" aria-current="page">记忆读写</a>
+<a href="window.html">窗口淘汰</a>
+<a href="retrieval.html">混合检索</a>
+<a href="graph.html">图上寻路</a>
+<a href="time.html">双时间轴</a>
+<a href="cost.html">用量计算</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">实验 01 / 06　记忆读写</div>
+<h1>换了个对话，它还记得吗？</h1><p>小林希望周报发 PDF。先记下偏好，再换个对话问一次。试试改成网页链接，或者站在同事小周的角度问。</p>
+</div>
+<section class="lab" aria-label="记忆读写演示">
+<div class="pair">
+<div class="controls">
+<div class="line"><h2>动手试试</h2><button class="plain" id="reset">重新开始</button></div>
+<div class="actions" aria-label="切换用户"><button id="lin">小林</button><button id="zhou">小周</button></div>
+<label>周报发什么格式？<select id="format"><option>PDF</option><option>网页链接</option><option>纯文本</option></select></label>
+<div class="actions"><button class="primary" id="write">写入偏好</button><button id="forget" class="warn">删除记录</button></div>
+<div class="actions"><button id="newChat">新开对话</button><button id="read">查询偏好</button></div>
+</div>
+<div class="scene"><div class="line"><h2 id="owner"></h2><span class="tag" id="count"></span></div>
+<div id="record"></div>
+<div class="line"><h3 id="session"></h3><span class="small">仅显示最近一次操作</span></div>
+<div class="tile" id="chat" aria-live="polite"></div></div>
+</div>
+<div class="finding"><b>看结果</b><span id="note" role="status"></span></div>
+</section>
+<noscript>在浏览器里打开 JavaScript，就能操作上面的实验。所有计算都在本页完成。</noscript>
+<section class="study">
+<h2>新对话清掉了什么？</h2><p>这页有两块地方。对话区只放当前交流，偏好表按用户分别保存。每次查询都先看当前用户，再找“周报格式”这一项。小周没有写过，就该回答“不知道”。</p>
+<details><summary>继续深挖 · 计算方法与出处</summary>
+<p>写入产生一条带编号的记录，更新保留编号，删除移除这一项。再写入会获得新编号。如果删完仍看得到上一句对话，试着重新查询，检查存储和聊天历史有没有混淆。</p>
+<code class="formula">偏好表[用户][周报格式] → 记录编号、格式</code>
+<p>这里用浏览器内存模拟单个字段的精确读取，回答由规则生成。刷新后清空，未写入磁盘。产品还需在服务端核验身份，处理缓存、副本和日志中的删除。</p>
+<p class="small">对照教材第 1 章　<code>minimem/base.py</code> 的 <code>MemoryStore</code> 定义读写接口，<code>minimem/buffer.py</code> 演示按用户隔离。</p>
+</details></section>
+</main>
+<footer class="wrap"><a id="chapter" href="../#/chapter1/第一章%20为什么%20Agent%20需要记忆">回到教材 · 第 1 章</a>
+<a href="window.html">下一页 · 窗口淘汰 →</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+if (location.protocol === 'file:') {
+  $('chapter').href = '../chapter1/第一章%20为什么%20Agent%20需要记忆.md';
+  $('chapter').textContent = '本地教材 · 第 1 章原文';
+}
+let people, owner, sequence;
+const choices = ['小林','小周'];
+function render(message, reason) {
+  const user = people[owner], row = user.row;
+  $('owner').textContent = choices[owner] + '的偏好表';
+  $('count').textContent = row ? '1 条记录' : '空表';
+  $('record').innerHTML = '<div class="tile fresh"><div class="line"><span class="small">周报格式</span><span class="num">' +
+    (row ? 'M' + row.id : '—') + '</span></div><strong>' + (row ? row.value : '未记录') + '</strong></div>';
+  $('write').textContent = row ? '更新偏好' : '写入偏好';
+  $('forget').disabled = !row;
+  $('session').textContent = choices[owner] + ' · 对话 ' + user.session;
+  $('chat').textContent = message;
+  $('note').textContent = reason;
+  ['lin','zhou'].forEach((id,i) => $(id).setAttribute('aria-pressed',i===owner));
+}
+function reset() {
+  people = choices.map(()=>({session:1,row:null}));
+  owner = sequence = 0;
+  $('format').selectedIndex = 0;
+  render('小林说：“以后给我发 PDF 周报。”','这句话还只在对话里。点“写入偏好”，观察上面的空表。');
+}
+['lin','zhou'].forEach((id,i)=>$(id).onclick=()=>{
+  owner=i;
+  $('format').selectedIndex=0;
+  render('现在以'+choices[i]+'的身份操作。','每个人都有自己的表。查询只读这张表，选择框里的值要写入后才算数。');
+});
+$('write').onclick=()=>{
+  const user=people[owner], old=user.row, value=$('format').value;
+  user.row={id:old ? old.id : ++sequence,value};
+  render('已记录：周报发'+value+'。',old ? (old.value===value ? '格式没变，仍然只有一条记录。' :
+    'M'+old.id+' 从'+old.value+'改成了'+value+'。再查一次，看看旧值还在不在。') :
+    '现在开一个新对话，再点“查询偏好”。记下记录编号，更新后再比较。');
+};
+$('read').onclick=()=>{
+  const row=people[owner].row;
+  render('周报发什么格式？　'+(row ? '发'+row.value+'。' : '还不知道，请告诉我。'),
+    row ? '从'+choices[owner]+'的记录 M'+row.id+' 读到'+row.value+'。试试换个人再问。' :
+    '当前用户没有记录。即使选择框里有格式，也不能用它猜答案。');
+};
+$('newChat').onclick=()=>{
+  people[owner].session++;
+  render('新对话，暂时没有消息。','对话编号变了，偏好表没动。现在查询一次。');
+};
+$('forget').onclick=()=>{
+  people[owner].row=null;
+  render('已删除当前用户的周报偏好。','再次查询应得到“还不知道”。另一位用户的记录不受影响。');
+};
+$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@
 - [学习方法](学习方法.md)
 - [学习与环境准备](学习与环境准备.md)
 
+- **互动教室 · 可以离线打开**
+  - <a href="interactive/lifecycle.html">01　记忆的读写与删除</a>
+  - <a href="interactive/window.html">02　窗口满了留哪条</a>
+  - <a href="interactive/retrieval.html">03　两路检索如何投票</a>
+  - <a href="interactive/graph.html">04　沿图寻找证据</a>
+  - <a href="interactive/time.html">05　消息日期与生效日期</a>
+  - <a href="interactive/cost.html">06　算一算常驻成本</a>
+
 - **第一部分 · 基础**
   - [第一章 为什么 Agent 需要记忆](chapter1/第一章%20为什么%20Agent%20需要记忆.md)
   - [第二章 上下文与长上下文记忆](chapter2/第二章%20上下文与长上下文记忆.md)
