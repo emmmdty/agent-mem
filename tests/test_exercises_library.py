@@ -2,6 +2,7 @@
 
 import ast
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -91,6 +92,23 @@ def test_each_readme_run_command_targets_its_local_test():
         target = ROOT.parent / match.group(1)
         assert target.is_file(), f"{readme.parent.name} 运行目标不存在：{target}"
         assert target.parent == readme.parent
+
+
+def test_each_readme_run_command_executes():
+    for readme in sorted(ROOT.glob("*/README.md")):
+        match = re.search(r"运行：`python(?:3)? ([^`]+)`", readme.read_text())
+        assert match
+        target = ROOT.parent / match.group(1)
+        result = subprocess.run(
+            [sys.executable, target.name],
+            cwd=readme.parent,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, (
+            f"{readme.parent.name} README 命令失败\nstdout={result.stdout}\nstderr={result.stderr}"
+        )
 
 
 def test_each_exercise_test_has_standalone_main_guard():
