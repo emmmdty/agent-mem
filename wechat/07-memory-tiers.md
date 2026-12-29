@@ -89,7 +89,7 @@ class TieredMemory:
 分层的验收不能只看平均 token。还要测试关键事实是否被降级、归档回捞是否成功、删除是否覆盖三层、跨用户是否隔离、p95 延迟是否变差。
 
 ```bash
-python docs/chapter7/code/01_tiered_memory.py
+python docs/chapter7/code/01_paging.py
 python docs/chapter7/code/02_summary_decay.py
 python -m pytest -q
 ```

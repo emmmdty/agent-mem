@@ -102,7 +102,7 @@ A 删除自己的记录 → 原文、向量、图边、缓存都不可检索
 
 ```bash
 python docs/chapter10/code/01_harness.py
-python docs/chapter10/code/02_poisoning.py
+python docs/chapter10/code/02_memory_poisoning.py
 python -m pytest -q
 ```
 

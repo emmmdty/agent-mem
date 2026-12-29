@@ -79,7 +79,7 @@ def should_reflect(run):
 
 ```bash
 python docs/chapter8/code/01_importance.py
-python docs/chapter8/code/02_reflection.py
+python docs/chapter8/code/02_reflection_and_skills.py
 python -m pytest -q
 ```
 
