@@ -1,15 +1,12 @@
-# 第 6 章：agentic memory 与自组织
+# 第 6 章 · 已安装 minimem 核心包即可。在仓库根目录运行，CPU 各需几秒。
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter6/code/01_extract_update.py
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter6/code/02_cost_and_failure.py
 #
-#   pip install -e ".[vector]"
-#   python -m minimem.utils.fetch_model
+# 未指定编码器时默认使用哈希向量。01 检查自动更新后实际读出的住址，
+# 02 分别统计原文和摘要用量，再按固定间隔模拟加工失败。
+# ScriptedLLM 只按预设规则回复，不会请求 API。示例金额按输入价估算。
 #
-#   python docs/chapter6/code/01_extract_update.py     # ADD/UPDATE/NOOP 决策
-#   python docs/chapter6/code/02_cost_and_failure.py   # 账单与失败模式
-#
-# 两个脚本各几秒，全部离线：LLM 用 ScriptedLLM 模拟。
-# **模拟的是流程与用量，不是判断力**——决策质量与失败模式换真模型会变，
-# 但成本结构（每条 1~2 次调用）不变。
-#
-# 想用真模型跑：pip install -e ".[llm]"，配好 .env，
-# 把脚本里的 make_llm(meter) 换成 get_llm(meter=meter)。
-# 注意：30 条记忆约 60 次调用，跑之前先看一眼你的配额。
+# 如需比较真实向量，按 docs/学习与环境准备.md 第 3 节设置模型路径。
+# 另接真实 LLM 时，在实验副本中准备 .[llm]、加载服务配置，导入
+# minimem.utils.llm.get_llm 并替换模拟客户端。先核对发送内容和预算。
+# 02 的失败间隔由模拟客户端控制，换成真实服务后不能沿用这些组名。

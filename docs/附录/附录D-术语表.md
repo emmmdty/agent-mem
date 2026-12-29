@@ -109,7 +109,7 @@
 | 中文 | 英文 | 一句话定义 | 首次出现 |
 | :--- | :--- | :--- | :--- |
 | 抽取-更新 | extract-update | 抽出候选事实，与已有记忆比对，决定 ADD/UPDATE/DELETE/NOOP | 第 6 章 6.2 |
-| 打平点 | breakeven point | **写入侧额外 token ÷ 每次检索省下的 token**，即需要多少次检索才回本 | 第 6 章 6.4.1 |
+| 打平点 | breakeven point | 同价且每次确有节省时，写入多用的 token 除以每次少传的 token，向上取整 | 第 6 章 6.4.1 |
 | 读写比 | read-write ratio | 记忆被检索的次数与写入次数之比。**判断任何「更聪明」方案值不值的核心依据** | 第 2 章起反复出现 |
 | 自编辑记忆块 | self-editing memory block | 让 agent 用工具调用改自己的常驻记忆（`core_memory_replace` 等） | 第 7 章 7.5 |
 | 记忆立方 | MemCube | MemOS 提出的抽象，把明文/激活/参数三类记忆统一封装 | 第 7 章 7.2 |

@@ -1,25 +1,15 @@
 # offline-ok
-"""第 6 章实验一：让记忆自己决定该不该存。
+"""第 6 章实验一。搬家后，检索到的笔记与送入上下文的住址一致吗？
 
-    python docs/chapter6/code/01_extract_update.py
+    AGENT_MEM_EMBED_MODEL=fake python docs/chapter6/code/01_extract_update.py
 
-前五章的写入都是无脑的：给什么存什么。于是「我在星辰银行工作」和
-「我下个月入职长风科技」会并排躺在库里，等着检索时一起被捞出来。
-
-本章让 LLM 在写入时先判断一次：这条新信息和已有记忆是什么关系？
-
-    ADD    —— 无冲突，作为新记忆加入
-    UPDATE —— 修正了某条已有记忆
-    NOOP   —— 只是重复，不必存
-    DELETE —— 表明某条已有记忆该被删掉
-
-本脚本用 ScriptedLLM 模拟这些判断（离线可跑）。**它模拟的是流程和用量，
-不是 LLM 的判断力**——真实模型在这里的表现差异很大，正文有专门说明。
+预计几秒。ScriptedLLM 按预设规则选择动作，不能用来评估真实模型的判断力。
 """
 
 from __future__ import annotations
 
 import json
+import os
 
 from minimem.agentic import AgenticMemory, format_decisions
 from minimem.base import MemoryItem
@@ -46,10 +36,10 @@ def make_llm(meter: Meter) -> ScriptedLLM:
     def note(prompt: str) -> str:
         text = prompt.split("消息：", 1)[-1].strip()
         table = {
+            "离职": (["离职", "星辰银行"], ["工作"]),
             "星辰银行": (["工作", "星辰银行", "风控"], ["工作", "身份"]),
             "枫林小区": (["住址", "枫林小区"], ["生活"]),
             "花生": (["过敏", "花生"], ["健康"]),
-            "离职": (["离职", "星辰银行"], ["工作"]),
             "沿江花园": (["搬家", "沿江花园"], ["生活"]),
         }
         keywords, tags = ["记忆"], ["临时"]
@@ -103,8 +93,7 @@ def demonstrate(embedder: Embedder, threshold: float) -> None:
     print(
         f"\n  编码器 {embedder.name}，候选阈值 {threshold:.2f}，依次写入 {len(TIMELINE)} 条消息：\n"
     )
-    for text in TIMELINE:
-        store.add(MemoryItem(text), user_id=USER)
+    returned = [store.add(MemoryItem(text), user_id=USER) for text in TIMELINE]
 
     print(format_decisions(store.decisions))
 
@@ -121,33 +110,28 @@ def demonstrate(embedder: Embedder, threshold: float) -> None:
     print(f"\n  {stats}")
     print(f"  共保留 {stats['记忆数']} 条，决策调用 {stats['LLM 调用'] - len(TIMELINE)} 次。")
 
+    stored = {item.id for item in store.all(user_id=USER)}
+    print(f"  第四次返回的 ID 在库里吗？{returned[3] in stored}")
+    print(f"  搬家消息和原住址是否返回同一 ID？{returned[5] == returned[1]}")
+    query = "沿江花园"
+    hit = store.search(query, user_id=USER, k=1)[0]
+    print(f"  查「{query}」，第一名的摘要：{hit.debug['summary']}")
+    print(f"  同一条的原文：{hit.content}")
+    print(f"  as_context 实际拼入：{store.as_context(query, user_id=USER, k=1)}")
+
 
 def main() -> None:
     print("\n第 6 章实验一：先找候选，再决定是否更新")
-    embedder = get_embedder()
+    embedder = get_embedder(os.getenv("AGENT_MEM_EMBED_MODEL") or "fake")
     demonstrate(embedder, 0.40)
     print("\n  对照：放开相似度门槛，仍只取前三条，用同样的模拟规则判断。")
     demonstrate(embedder, -1.0)
     print(
         """
-  读法：
-
-  · 没有候选时直接 ADD，决策规则根本看不到旧记录。比较两组的决策调用数。
-    第二组只为演示 NOOP 和 UPDATE。放开阈值也会引入无关记录，增加误改风险。
-
-  · UPDATE 就地覆盖旧值。若要回答「我三个月前住哪」，还需要保留历史版本。
-    这里把离职计划当成状态更新，不能据此断言今天已离职。
-
-    两种设计解决的是不同的问题：
-      extract-update  → 让**当前状态**保持唯一和干净
-      bi-temporal     → 让**历史**可查
-
-    真实系统往往两个都要：用 extract-update 维护一份「当前视图」，
-    同时用双时间轴保留完整历史。代价是两套机制都要维护。
-
-  · 决策失败时默认 **ADD**，不是 UPDATE。这个默认值的选择很关键——
-    默认 UPDATE 会让一次 JSON 解析失败**覆盖掉一条正确的记忆**。
-    宁可多存一条，不可错删或错更。
+  读法：先看决策调用次数。没有候选时直接新增，注册的重复判断不会执行。
+  再对照第四次写入返回的 ID 和记录表。NOOP 也会返回 ID，但不会保存新记录。
+  搬家触发 UPDATE 时，旧 ID 的笔记和向量变了，原文还在。as_context 拼的是原文。
+  这段模拟没有验证离职日期，也不能证明降低门槛会让更新更准确。
 """
     )
 
