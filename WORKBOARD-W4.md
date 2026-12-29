@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 02:05 +0800，swarm/xhs，接 d35d8b3。更新第 01、04、20、24 篇稿件与 8 张 SVG、发布稿、scripts/check_examples.py。
+- 实验 BufferMemory 存偏好后再存牛肉面，搜“照旧，来碗面。”只返牛肉面。换账号为空，换“不加芫荽”和撤回偏好后搜“香菜”仅返牛肉面，取消时间加分后为空。新增或更新西柜后同删原编号，分别剩西柜或空。去返程调换两地，关闭时间加分均得 6/11，评测脚本在空库下两题均为空，未生成回答。
+- 验证 根 python3 -B -m pytest -p no:cacheprovider tests/test_buffer.py tests/test_eval.py 通过 37 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 8 张缩图。根 python3 -B tools/check_content.py 为 69 篇 603 引用 154 SVG 0 错。
+- 下一步 已试第 9 章 ToyModel 的 ripple 开关，旧东楼仍指向白鹭组。第 22 篇虚构的商家建议与误写摘要通过 WriteFilter，删原句仍有摘要。第 23 篇“拖延”搜不到“迟迟不肯开始”。补齐这三篇离线对照。无遗留实验。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 02:04 +0800，swarm/xhs，接 d63a660。第 12、17 篇稿件、11 张 SVG、发布稿和 scripts/check_examples.py 已更新。
 - 实验 白鹭 P7 评审搭配 P7 或 P8 试用，向量相似度均固定为 0.6。门槛 0.4 都双向链接，直接 update 试用内容后仅评审指向试用，删除试用后链接清空。门槛 0.61 都没连。关闭决策，未测论文模型。第 17 篇累计 10 分，窗口 2 条时无产出且仍为 10，窗口 3 条时生成按分数排序的摘录并归零。未改 minimem。
 - 验证 根 python3 -B -m pytest -p no:cacheprovider tests/test_agentic.py tests/test_skill.py 通过 45 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 12、17 缩图。根 python3 -B tools/check_content.py 为 69 篇 600 引用 154 SVG 0 错。
 - 下一步 已试 01、24 两条点餐记录，默认搜“不加芫荽”只返牛肉面，关闭时间加分后为空。20 去返程只交换两地，字集合相同。补入脚本和图卡。无遗留实验或远端操作。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 本次轮换确认时间 2026-12-30 02:00:23 +0800。
 - 时间 2026-12-30 01:58 +0800，swarm/xhs，接 c37cbc0。更新 16-skill-memory 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。

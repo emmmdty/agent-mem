@@ -22,6 +22,29 @@ from minimem.vector import VectorMemory, reciprocal_rank_fusion
 DOCS = Path(__file__).resolve().parents[3] / "docs"
 
 
+def noodles():
+    preference, order = "以后别放香菜。", "上次点了牛肉面。"
+    question = "照旧，来碗面。"
+    for weight in (0.1, 0):
+        store = BufferMemory(recency_weight=weight)
+        rid = store.add(preference, user_id="周")
+
+        def find(query, user="周", store=store):
+            return [h.content for h in store.search(query, user_id=user, k=2)]
+
+        assert find(question) == ([preference] if weight else [])
+        store.add(order, user_id="周")
+        assert find(question) == [order]
+        assert find("香菜")[0] == preference
+        assert find("不加芫荽") == ([order] if weight else [])
+        assert not find("香菜", "林")
+        store.delete(rid, user_id="周")
+        assert find("香菜") == ([order] if weight else [])
+        assert [i.content for i in store.all(user_id="周")] == [order]
+    print("01 默认设置下，搜“照旧，来碗面。”从只返偏好变为只返牛肉面。搜“香菜”偏好第一")
+    print("24 换账号为空。本人搜“不加芫荽”和撤回后搜“香菜”，默认只返牛肉面，关闭时间加分后为空")
+
+
 def ticket_store(tickets, **options):
     # 写入需要编码器。检索只开 BM25，哈希向量不参与排名。
     store = VectorMemory(mode="bm25", embedder=get_embedder("fake"), **options)
@@ -96,13 +119,26 @@ def employment():
 
 
 def pickup():
-    store = BufferMemory()
-    rid = store.add("东柜", user_id="林")
-    store.update(rid, {"content": "西柜"}, user_id="林")
-    assert [i.content for i in store.all(user_id="林")] == ["西柜"]
-    store.delete(rid, user_id="林")
-    assert not store.all(user_id="林")
-    print("04 默认点从东柜改为西柜，删除后本人列表为空")
+    east, west = "默认取件点是东柜", "默认取件点是西柜"
+    for action in ("add", "update"):
+        store = BufferMemory()
+        rid = store.add(east, user_id="林")
+
+        def lookup(store=store):
+            return {h.item.id: h.content for h in store.search("取件点", user_id="林", k=2)}
+
+        assert lookup() == {rid: east}
+        if action == "add":
+            new = store.add(west, user_id="林")
+            assert new != rid and lookup() == {rid: east, new: west}
+        else:
+            store.update(rid, {"content": west}, user_id="林")
+            assert lookup() == {rid: west}
+        store.delete(rid, user_id="林")
+        remaining = [i.content for i in store.all(user_id="林")]
+        assert remaining == ([west] if action == "add" else [])
+        assert list(lookup().values()) == remaining
+        print(f"04 {action} 后删除原编号，本人清单和检索都剩 {remaining}")
 
 
 def window():
@@ -496,12 +532,19 @@ def evaluation():
     assert score("XB", [q, other]).mrr == 0.25
     print("19 两题都返回 XB，MRR 0.25")
     flight = MemoryRecord("T", "周一上海到成都，早上九点")
-    question = Query("3", "成都回上海几点", "拒答")
-    assert question.should_abstain
-    for records, rate in [([flight], 0), ([], 1)]:
-        result = EvalHarness(records, [question], k=1).run(lambda m: BufferMemory(meter=m), "去程")
-        assert result.abstain_rate == rate
-    print("20 只有去程时返回非空，空库时返回空，未测生成回复")
+    outbound = Query("3", "上海到成都几点", "直接检索", ["T"], ["九点"])
+    inbound = Query("4", "成都到上海几点", "拒答")
+    assert not outbound.should_abstain and inbound.should_abstain
+    store = BufferMemory(recency_weight=0)
+    store.add(flight.text, user_id="周")
+    for query in (outbound, inbound):
+        (hit,) = store.search(query.text, user_id="周", k=1)
+        assert hit.content == flight.text and hit.score == 6 / 11
+    for records, expected in [([flight], (1, 0)), ([], (0, 1))]:
+        harness = EvalHarness(records, [outbound, inbound], k=1)
+        result = harness.run(lambda m: BufferMemory(meter=m, recency_weight=0), "行程")
+        assert (result.answerable, result.abstain_rate) == expected
+    print("20 只比字，去返程都命中去程，得分均为 6/11。空库两题均为空，未测生成回复")
 
 
 def isolation():
@@ -524,6 +567,7 @@ def isolation():
 
 
 if __name__ == "__main__":
+    noodles()
     refunds()
     employment()
     pickup()

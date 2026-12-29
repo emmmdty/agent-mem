@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>空结果和拒答差在哪？</title>
-<desc>检索层 → 搜回了去程，结果非空。回答层 → 助手仍能识别方向不对，停止猜测。教材指标 → 拒答题只检查检索是否返回空。查到干扰项，也有可能正确拒答</desc>
+<title>两题都返回空就好吗？</title>
+<desc>只存去程票 → 两题都搜到票，回程题没返回空。换成空库 → 回程题返回空，去程题也找不到票。核对指标 → 回程题只检查空结果，去程另算。两道题都没让模型生成回复</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   20   拒答</text>
@@ -11,16 +11,16 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">空结果和拒答差在哪？</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">两题都返回空就好吗？</text>
 <rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">检索层</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">搜回了去程，结果非空</text>
+<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">只存去程票</text>
+<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两题都搜到票，回程题没返回空</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">回答层</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">助手仍能识别方向不对，停止猜测</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">换成空库</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">回程题返回空，去程题也找不到票</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">教材指标</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">拒答题只检查检索是否返回空</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">核对指标</text>
+<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">回程题只检查空结果，去程另算</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">查到干扰项，也有可能正确拒答</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">两道题都没让模型生成回复</text>
 </svg>
