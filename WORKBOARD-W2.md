@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:49（Asia/Taipei）
+- 当前进展：核对发布 manifest 的内容快照与当前分支，确认正文和图片资源没有漂移，当前 manifest 无需重锁。
+- 关键证据：`git diff --name-only 1bc41af..HEAD -- wechat xiaohongshu` 只列出 `wechat/PUBLISH_MANIFEST.md` 自身，排除 manifest 后 `content_drift_after_snapshot=0`；当前 manifest 33 项仍为 `hash_errors=0`，工作树干净。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录和评论反馈仍需人工环境；第 9 章 GPU 编辑实验和在线 API 仍未运行。
+- 明确下一步：人工上传时直接使用当前 manifest 和 `wechat/PUBLISH_CHECKLIST.md`，若后台或读者反馈没有新问题，仓库侧保持冻结。
+
 - 本次轮换确认时间：2026-12-30 05:47（Asia/Taipei）
 - 当前进展：完成发布候选最终闭合检查，仓库侧质量门槛全部通过，未发现需要修改的内容或资源。
 - 关键证据：`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过；`uv run python exercises/run_all.py` 的 4 个练习全部 PASS；章节 6 离线实验再次得到 30 次调用、4,744 个写入 token、约 1,105 次检索打平；章节 9 概念演示成功；manifest 33 项校验为 `hash_errors=0`；`git diff --check` 通过。
