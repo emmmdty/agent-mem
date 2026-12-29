@@ -1,0 +1,581 @@
+# 24 篇发布包
+
+从下方复制标题和正文。每篇都按顺序列出六张 SVG 母版，点图号预览。实际发图用 [导出命令](README.md) 生成的 PNG，文件夹名见每篇。正文已经带问题和标签，出处留给编辑核查。发布前按平台当时的提示声明 AI 辅助创作。
+
+[回到八周日历](CALENDAR.md)
+
+## 01 说过不要香菜，怎么又问我？
+
+[稿件与出处](agent-memory-series/01-why-memory.md) · [01](agent-memory-series/images/01-why-memory-01-cover.svg) · [02](agent-memory-series/images/01-why-memory-02.svg) · [03](agent-memory-series/images/01-why-memory-03.svg) · [04](agent-memory-series/images/01-why-memory-04.svg) · [05](agent-memory-series/images/01-why-memory-05.svg) · [06](agent-memory-series/images/01-why-memory-06.svg)
+
+图包 `01-why-memory/01.png` 至 `06.png`
+
+```text
+说过不要香菜，怎么又问我？
+```
+
+```text
+昨天小周说“以后别放香菜”。今天换个聊天窗口，说“照旧”，助手又问了一遍。
+
+先看本轮输入。要是里面只有“照旧”，就去查小周名下有没有这条记录。库里有，再看点餐时有没有取回来。已经交给助手了？那就对照订单备注，看看是哪一步把要求漏掉了。
+
+换个词再试一遍。“这碗别放香菜”只管今天，把它存成长期偏好，下一单反而会错。
+
+“今天想吃清淡点”，你会把它放进订单备注还是个人偏好？
+
+资料见《从零开始学 Agent 记忆》第 1 章。
+
+#Agent记忆 #AI入门 #Python学习 #智能体 #上下文
+```
+
+## 02 搜到相似工单，就能报进度吗？
+
+[稿件与出处](agent-memory-series/02-retrieval.md) · [01](agent-memory-series/images/02-retrieval-01.svg) · [02](agent-memory-series/images/02-retrieval-02.svg) · [03](agent-memory-series/images/02-retrieval-03.svg) · [04](agent-memory-series/images/02-retrieval-04.svg) · [05](agent-memory-series/images/02-retrieval-05.svg) · [06](agent-memory-series/images/02-retrieval-06.svg)
+
+图包 `02-retrieval/01.png` 至 `06.png`
+
+```text
+搜到相似工单，就能报进度吗？
+```
+
+```text
+“XR-2049 的钱退了吗？”第一条搜索结果写着“已到账”。仔细看，是下一张工单 XR-2050。
+
+把这两条记录做成一道测试题。先限定本人可看的订单，有编号就精确匹配，没编号才需要靠描述缩小范围。两笔都像，问一句“你指哪天那笔？”
+
+再把正确工单的状态改成“尚未到账”。即使搜对了工单，漏读一个“未”，回复还是会错。
+
+如果两笔订单买了同一件商品，你会用哪个字段区分？
+
+资料见《从零开始学 Agent 记忆》第 3 章。
+
+#Agent记忆 #RAG #向量检索 #关键词搜索 #AI工程
+```
+
+## 03 下月才入职，今天在哪上班？
+
+[稿件与出处](agent-memory-series/03-time.md) · [01](agent-memory-series/images/03-time-01.svg) · [02](agent-memory-series/images/03-time-02.svg) · [03](agent-memory-series/images/03-time-03.svg) · [04](agent-memory-series/images/03-time-04.svg) · [05](agent-memory-series/images/03-time-05.svg) · [06](agent-memory-series/images/03-time-06.svg)
+
+图包 `03-time/01.png` 至 `06.png`
+
+```text
+下月才入职，今天在哪上班？
+```
+
+```text
+3 月 5 日，小林说“我还在星辰，下个月准备去长风”。3 月 20 日问他在哪上班，按最新公司名回答就会提前换工作。
+
+给消息记一个收到日期，给任职记录留一段有效期。4 月 1 日小林确认完成交接并入职，才有依据把两段任职接起来。此时问“上个月在哪”，还能查回星辰。
+
+如果只听过计划，到了 4 月就说“此前计划去长风，是否入职还没确认”。图里的日期是手工例子。
+
+“下周搬家”和“上周搬家”，哪一句更需要追问实际日期？
+
+资料见《从零开始学 Agent 记忆》第 5 章。
+
+#Agent记忆 #时间轴 #知识图谱 #数据建模 #AI入门
+```
+
+## 04 改了取件点，为何还去旧柜？
+
+[稿件与出处](agent-memory-series/04-lifecycle.md) · [01](agent-memory-series/images/04-lifecycle-01.svg) · [02](agent-memory-series/images/04-lifecycle-02.svg) · [03](agent-memory-series/images/04-lifecycle-03.svg) · [04](agent-memory-series/images/04-lifecycle-04.svg) · [05](agent-memory-series/images/04-lifecycle-05.svg) · [06](agent-memory-series/images/04-lifecycle-06.svg)
+
+图包 `04-lifecycle/01.png` 至 `06.png`
+
+```text
+改了取件点，为何还去旧柜？
+```
+
+```text
+小林改用西柜，助手却还让他去东柜。打开列表，发现两条“默认取件点”。
+
+如果业务只允许一个默认值，就记住首次写入返回的编号。换柜时更新那条记录，别再添一条。若要复盘上个月的订单，让订单自己保留当时的取件点。
+
+小林撤回默认设置后，重新开个对话再试。列表空了却还自动填西柜，就查查摘要和缓存。MiniMem 的基础接口可以演示主记录，外围副本要另验。
+
+你会把历史订单的取件点和当前默认值放在同一处吗？
+
+资料见《从零开始学 Agent 记忆》第 1 章、第 10 章。
+
+#Agent记忆 #Python学习 #数据管理 #AI应用 #隐私保护
+```
+
+## 05 同一句晚说一轮，怎么就忘了？
+
+[稿件与出处](agent-memory-series/05-long-context.md) · [01](agent-memory-series/images/05-long-context-01.svg) · [02](agent-memory-series/images/05-long-context-02.svg) · [03](agent-memory-series/images/05-long-context-03.svg) · [04](agent-memory-series/images/05-long-context-04.svg) · [05](agent-memory-series/images/05-long-context-05.svg) · [06](agent-memory-series/images/05-long-context-06.svg)
+
+图包 `05-long-context/01.png` 至 `06.png`
+
+```text
+同一句晚说一轮，怎么就忘了？
+```
+
+```text
+把“我对花生过敏”从第 3 轮挪到第 4 轮，就能让同一套保留策略漏掉它。
+
+我用教材的 40 轮对话跑了两遍。窗口预算都是 260 token，只换第 3、4 轮顺序。固定开头三条时，第一次看得见，第二次看不见。改成固定含“过敏”的句子，两次都看得见。
+
+这只测原句能否留下。把它改写成“花生我碰不得”，同一条关键词规则就认不出了。
+
+换成你的场景，有哪句重要的话很容易换个说法就漏掉？
+
+资料见《从零开始学 Agent 记忆》第 2 章。
+
+#Agent记忆 #长上下文 #Python实验 #上下文工程 #AI入门
+```
+
+## 06 搜编号和搜意思，用同一招吗？
+
+[稿件与出处](agent-memory-series/06-dense-bm25.md) · [01](agent-memory-series/images/06-dense-bm25-01.svg) · [02](agent-memory-series/images/06-dense-bm25-02.svg) · [03](agent-memory-series/images/06-dense-bm25-03.svg) · [04](agent-memory-series/images/06-dense-bm25-04.svg) · [05](agent-memory-series/images/06-dense-bm25-05.svg) · [06](agent-memory-series/images/06-dense-bm25-06.svg)
+
+图包 `06-dense-bm25/01.png` 至 `06.png`
+
+```text
+搜编号和搜意思，用同一招吗？
+```
+
+```text
+搜“XR-2049”和搜“那笔钱退回来了吗”，都可能指向同一张工单。前者有明确编号，后者得把“退回来”和“款项已返还”联系起来。
+
+先打印分词。教材里的 BM25 会把 XR-2049 转成小写，保留为一个词。把横线换成空格，得到的就是两个词。有可靠的编号字段，直接比对更省事。
+
+再拿没有原词的改写题测语义向量。离线哈希向量只用来跑通流程，不能拿它给语义模型下结论。
+
+你会保留编号里的横线，还是在入库和查询时统一去掉？
+
+资料见《从零开始学 Agent 记忆》第 3 章。
+
+#Agent记忆 #BM25 #向量检索 #RAG #搜索技术
+```
+
+## 07 两榜都排第二，合并却第一？
+
+[稿件与出处](agent-memory-series/07-rrf-trap.md) · [01](agent-memory-series/images/07-rrf-trap-01.svg) · [02](agent-memory-series/images/07-rrf-trap-02.svg) · [03](agent-memory-series/images/07-rrf-trap-03.svg) · [04](agent-memory-series/images/07-rrf-trap-04.svg) · [05](agent-memory-series/images/07-rrf-trap-05.svg) · [06](agent-memory-series/images/07-rrf-trap-06.svg)
+
+图包 `07-rrf-trap/01.png` 至 `06.png`
+
+```text
+两榜都排第二，合并却第一？
+```
+
+```text
+正确工单 A 在语义榜排第一，合并两个榜单后，排在前面的却是通用退款模板 B。
+
+这里用等权 RRF。每上一次榜，就加一笔 1 除以“60 加名次”。A 只出现一次，得 1/61。B 两次排第二，得 2/62，反而更高。这是手算例子，两路的原分差没有参与相加。
+
+排查时先展开每一路。如果关键词榜从第一名就全是模板，按最高分的比例过滤，仍会留下第一名。
+
+如果只给助手看一条记录，你会怎样把通用模板和具体工单分开？
+
+资料见《从零开始学 Agent 记忆》第 3 章、第 4 章。
+
+#Agent记忆 #RRF #混合检索 #RAG #算法入门
+```
+
+## 08 只知道负责人，怎么查项目成果？
+
+[稿件与出处](agent-memory-series/08-multihop-graph.md) · [01](agent-memory-series/images/08-multihop-graph-01.svg) · [02](agent-memory-series/images/08-multihop-graph-02.svg) · [03](agent-memory-series/images/08-multihop-graph-03.svg) · [04](agent-memory-series/images/08-multihop-graph-04.svg) · [05](agent-memory-series/images/08-multihop-graph-05.svg) · [06](agent-memory-series/images/08-multihop-graph-06.svg)
+
+图包 `08-multihop-graph/01.png` 至 `06.png`
+
+```text
+只知道负责人，怎么查项目成果？
+```
+
+```text
+“小林的项目交付了什么？”搜小林，只找到分工表。验收单上压根没写人名。
+
+试着把第一轮搜到的项目号 P7 当成第二轮的搜索词。验收单写着“P7 交付对账工具”。现在能把小林、白鹭项目和对账工具连起来了。
+
+两张表都带编号，按编号关联就够了。关系多了再考虑建图。即便用图算法找到邻居，也得分清“负责”和“评审”。
+
+去掉 P7，只剩同名项目，你还会找哪条证据来确认它们是同一个？
+
+资料见《从零开始学 Agent 记忆》第 4 章。
+
+#Agent记忆 #多跳推理 #知识图谱 #GraphRAG #检索
+```
+
+## 09 两个小林，能合成一个人吗？
+
+[稿件与出处](agent-memory-series/09-entity-resolution.md) · [01](agent-memory-series/images/09-entity-resolution-01.svg) · [02](agent-memory-series/images/09-entity-resolution-02.svg) · [03](agent-memory-series/images/09-entity-resolution-03.svg) · [04](agent-memory-series/images/09-entity-resolution-04.svg) · [05](agent-memory-series/images/09-entity-resolution-05.svg) · [06](agent-memory-series/images/09-entity-resolution-06.svg)
+
+图包 `09-entity-resolution/01.png` 至 `06.png`
+
+```text
+两个小林，能合成一个人吗？
+```
+
+```text
+设计组林青突然多了个职责，负责报销。问题出在建图那一步，系统把财务组的同名同事也合进来了。
+
+在同一组织、同一时期，先查员工目录里的稳定编号。E17 和 E42 要分开。会议里的“小林”如果也明确指向 E17，才给设计组林青加这个别名。
+
+把这两组反例一起留下。只测同名的人能不能拆开，容易漏掉同一个人被拆成两个节点的情况。
+
+会议记录里只有昵称，你会先查参会名单，还是直接请记录人确认？
+
+资料见《从零开始学 Agent 记忆》第 4 章。
+
+#Agent记忆 #实体消歧 #知识图谱 #数据质量 #AI工程
+```
+
+## 10 查不到了，数据还在吗？
+
+[稿件与出处](agent-memory-series/10-invalidation.md) · [01](agent-memory-series/images/10-invalidation-01.svg) · [02](agent-memory-series/images/10-invalidation-02.svg) · [03](agent-memory-series/images/10-invalidation-03.svg) · [04](agent-memory-series/images/10-invalidation-04.svg) · [05](agent-memory-series/images/10-invalidation-05.svg) · [06](agent-memory-series/images/10-invalidation-06.svg)
+
+图包 `10-invalidation/01.png` 至 `06.png`
+
+```text
+查不到了，数据还在吗？
+```
+
+```text
+删掉一句话，搜索框里空了。我又打开事实表，里面还有“过敏原为花生”。
+
+这是第 5 章的虚构样本，用离线哈希向量跑的。时序图的 delete 移走原文，也给这条事实填了结束时间。查全部事实时，它仍占一行。再按同一来源调用 purge_facts_of，相关行数才从 1 变成 0。
+
+如果目标只是切换当前雇主，留历史或许有用。若要清除指定数据，得列出每一处副本。这个实验没有检查外部缓存和备份。
+
+你会怎样证明一条记录已经清掉，而非刚好没排进搜索结果？
+
+资料见《从零开始学 Agent 记忆》第 5 章、第 10 章。
+
+#Agent记忆 #数据删除 #时序数据 #Python实验 #AI工程
+```
+
+## 11 “可能搬家”怎么变成了“已搬”？
+
+[稿件与出处](agent-memory-series/11-provenance.md) · [01](agent-memory-series/images/11-provenance-01.svg) · [02](agent-memory-series/images/11-provenance-02.svg) · [03](agent-memory-series/images/11-provenance-03.svg) · [04](agent-memory-series/images/11-provenance-04.svg) · [05](agent-memory-series/images/11-provenance-05.svg) · [06](agent-memory-series/images/11-provenance-06.svg)
+
+图包 `11-provenance/01.png` 至 `06.png`
+
+```text
+“可能搬家”怎么变成了“已搬”？
+```
+
+```text
+“下个月可能搬去城东。”几天后，助手说“你现在住城东”。哪一步把“可能”弄丢了？
+
+把回答、取回的事实、原消息排成一列。假如事实 F8 已经写成“现住地为城东”，就先修抽取。要是 F8 写着“计划搬家”，再看本轮输入和回答。
+
+这条回查路径叫来源追溯。图中的编号是示意。调试时用有权限的编号回查，避免另一份日志又复制一遍地址。
+
+如果只能补一个字段，你最需要来源编号、记录日期还是确认状态？
+
+资料见《从零开始学 Agent 记忆》第 5 章、第 10 章。
+
+#Agent记忆 #数据血缘 #可解释性 #AI排错 #RAG
+```
+
+## 12 新来一条笔记，旧笔记也要改？
+
+[稿件与出处](agent-memory-series/12-agentic.md) · [01](agent-memory-series/images/12-agentic-01.svg) · [02](agent-memory-series/images/12-agentic-02.svg) · [03](agent-memory-series/images/12-agentic-03.svg) · [04](agent-memory-series/images/12-agentic-04.svg) · [05](agent-memory-series/images/12-agentic-05.svg) · [06](agent-memory-series/images/12-agentic-06.svg)
+
+图包 `12-agentic/01.png` 至 `06.png`
+
+```text
+新来一条笔记，旧笔记也要改？
+```
+
+```text
+上周写“白鹭原型过审”，这周写“开始试用”。翻到上周那页时，如果能顺手找到试用记录，就不用重搜一次。
+
+A-MEM 论文提出的做法包括整理新笔记、寻找有意义的关联，还可能更新旧笔记的上下文。白鹭是自拟例子，我会在旧笔记旁加后续链接，原来的评审结论照留。
+
+最容易看出问题的测试，是放入两个同名项目。自动整理若连错了，下一次调用就可能带上另一个项目的进度。
+
+你会允许助手自动加链接，还是也允许它改写旧笔记？
+
+资料见《从零开始学 Agent 记忆》第 6 章，另参见 A-MEM（arXiv 2502.12110）。
+
+#Agent记忆 #智能体 #论文阅读 #知识管理 #AI工程
+```
+
+## 13 又说一次“少糖”，要再记一条吗？
+
+[稿件与出处](agent-memory-series/13-extract-update.md) · [01](agent-memory-series/images/13-extract-update-01.svg) · [02](agent-memory-series/images/13-extract-update-02.svg) · [03](agent-memory-series/images/13-extract-update-03.svg) · [04](agent-memory-series/images/13-extract-update-04.svg) · [05](agent-memory-series/images/13-extract-update-05.svg) · [06](agent-memory-series/images/13-extract-update-06.svg)
+
+图包 `13-extract-update/01.png` 至 `06.png`
+
+```text
+又说一次“少糖”，要再记一条吗？
+```
+
+```text
+“以后少糖”和“这杯少糖”只差两个字。柜台今天做的饮料一样，明天该不该照做却不同。
+
+在教材的四种决策里，第一次明确要求记住就新增。相同范围又说一次，可以跳过。改成“以后无糖”，就更新旧值。要求别保存糖度时，再走删除和核验。
+
+还有个容易漏的前提。如果检索没把旧偏好找回来，系统可能误以为是第一次。遇到重复行，先查当时拿到了什么。
+
+“最近少糖，月底再说”，你会怎样设置到期后的默认值？
+
+资料见《从零开始学 Agent 记忆》第 6 章。
+
+#Agent记忆 #记忆更新 #AI产品 #Python学习 #智能体
+```
+
+## 14 明天要交周报，什么该一直看见？
+
+[稿件与出处](agent-memory-series/14-memory-tiers.md) · [01](agent-memory-series/images/14-memory-tiers-01.svg) · [02](agent-memory-series/images/14-memory-tiers-02.svg) · [03](agent-memory-series/images/14-memory-tiers-03.svg) · [04](agent-memory-series/images/14-memory-tiers-04.svg) · [05](agent-memory-series/images/14-memory-tiers-05.svg) · [06](agent-memory-series/images/14-memory-tiers-06.svg)
+
+图包 `14-memory-tiers/01.png` 至 `06.png`
+
+```text
+明天要交周报，什么该一直看见？
+```
+
+```text
+写周报时，最怕助手忘了“只列已验收项目”。去年的复盘也有用，但每次改标题都得读一遍吗？
+
+在教材的分层示例里，可以让当前要求常驻，本周验收单按需查。等编辑提出“跟去年比呢”，再从归档取回旧数据，并核对当年的统计口径。
+
+归档如果只剩摘要，就别把里面的概数当成验收单原值。先确认原件还能不能查到。
+
+如果常驻区只放一句话，你希望周报助手始终看见什么？
+
+资料见《从零开始学 Agent 记忆》第 7 章。
+
+#Agent记忆 #分层记忆 #上下文工程 #大模型应用 #智能体
+```
+
+## 15 越总结越短，项目号去哪了？
+
+[稿件与出处](agent-memory-series/15-paging.md) · [01](agent-memory-series/images/15-paging-01.svg) · [02](agent-memory-series/images/15-paging-02.svg) · [03](agent-memory-series/images/15-paging-03.svg) · [04](agent-memory-series/images/15-paging-04.svg) · [05](agent-memory-series/images/15-paging-05.svg) · [06](agent-memory-series/images/15-paging-06.svg)
+
+图包 `15-paging/01.png` 至 `06.png`
+
+```text
+越总结越短，项目号去哪了？
+```
+
+```text
+项目代号 XR-2049，最后只剩 XR-2。把它塞回上下文，助手还能用它查对验收单吗？
+
+第 7 章离线脚本用 5 条原文、8 个关键词做检查。规则摘要第一轮留下 5 个，第五轮留下 2 个。图里只画了这两个时点和起点。
+
+每轮都在压上一轮的结果，字数上限也逐轮缩小。这个例子能看出编号被截断，无法单独确定哪项因素影响更大。换页时给原件留个能查回去的编号，恢复时再验一次。
+
+如果摘要里最多保留两个原样字段，你会选哪两个？
+
+资料见《从零开始学 Agent 记忆》第 7 章。
+
+#Agent记忆 #上下文管理 #摘要 #离线实验 #大模型
+```
+
+## 16 这次导表成功，下次能照搬吗？
+
+[稿件与出处](agent-memory-series/16-skill-memory.md) · [01](agent-memory-series/images/16-skill-memory-01.svg) · [02](agent-memory-series/images/16-skill-memory-02.svg) · [03](agent-memory-series/images/16-skill-memory-03.svg) · [04](agent-memory-series/images/16-skill-memory-04.svg) · [05](agent-memory-series/images/16-skill-memory-05.svg) · [06](agent-memory-series/images/16-skill-memory-06.svg)
+
+图包 `16-skill-memory/01.png` 至 `06.png`
+
+```text
+这次导表成功，下次能照搬吗？
+```
+
+```text
+上次把员工编号列当文本导入，0017 终于保住了。今天把同样做法套到件数列，合计结果却要返工。
+
+一次成功记录只说明当时怎么做。想让助手下次复用，得补上触发条件和检查方法。先查列定义，把文件名、列名、位数留成可替换的参数。
+
+再找一张编号长度不固定的表。助手如果愿意停下核对，才算学会了这条规则的适用范围。
+
+你手里的表格，哪一列看起来像数字却不能拿来相加？
+
+资料见《从零开始学 Agent 记忆》第 8 章。
+
+#Agent记忆 #经验复用 #自动化 #数据清洗 #Python学习
+```
+
+## 17 助手何时该复盘？先算一笔分数
+
+[稿件与出处](agent-memory-series/17-reflection-trigger.md) · [01](agent-memory-series/images/17-reflection-trigger-01.svg) · [02](agent-memory-series/images/17-reflection-trigger-02.svg) · [03](agent-memory-series/images/17-reflection-trigger-03.svg) · [04](agent-memory-series/images/17-reflection-trigger-04.svg) · [05](agent-memory-series/images/17-reflection-trigger-05.svg) · [06](agent-memory-series/images/17-reflection-trigger-06.svg)
+
+图包 `17-reflection-trigger/01.png` 至 `06.png`
+
+```text
+助手何时该复盘？先算一笔分数
+```
+
+```text
+每修一张表就写一份心得，和攒够几次再回看，哪个更省返工？
+
+教材用累计重要性来决定何时可以复盘。图里把门槛设成 10，三条记录手动给 3、5、2 分，第三条刚好达到门槛。反思产物自己不再加分，避免刚总结完又触发。
+
+这些分数只能解释何时触发。要知道总结值不值，拿新表试一遍，看旧错少了多少，有没有多出新错。
+
+如果用户刚纠正了一次严重错误，你会等累计分够了才复盘吗？
+
+资料见《从零开始学 Agent 记忆》第 8 章。
+
+#Agent记忆 #反思机制 #AI工程 #智能体 #成本控制
+```
+
+## 18 换了办公地点，要改模型吗？
+
+[稿件与出处](agent-memory-series/18-parametric-vs-external.md) · [01](agent-memory-series/images/18-parametric-vs-external-01.svg) · [02](agent-memory-series/images/18-parametric-vs-external-02.svg) · [03](agent-memory-series/images/18-parametric-vs-external-03.svg) · [04](agent-memory-series/images/18-parametric-vs-external-04.svg) · [05](agent-memory-series/images/18-parametric-vs-external-05.svg) · [06](agent-memory-series/images/18-parametric-vs-external-06.svg)
+
+图包 `18-parametric-vs-external/01.png` 至 `06.png`
+
+```text
+换了办公地点，要改模型吗？
+```
+
+```text
+白鹭组今天从东楼搬到西楼。明天另一组也要搬，办公地点还得按团队控制可见范围。我会先改团队目录，查地址时再读最新记录。
+
+如果研究的是模型编辑，光问一次“白鹭组在哪”还不够。换个问法，问一条需要推导的访客路线，再查不相干的青鸟组，看看哪些回答跟着变了。
+
+这组楼名是纸上测试题，本篇没有运行权重编辑实验。
+
+你会给这次搬家加哪一道“答案不该变”的测试？
+
+资料见《从零开始学 Agent 记忆》第 9 章。
+
+#Agent记忆 #模型编辑 #持续学习 #机器学习 #AI研究
+```
+
+## 19 命中答案关键词，为何还答不出？
+
+[稿件与出处](agent-memory-series/19-metrics.md) · [01](agent-memory-series/images/19-metrics-01.svg) · [02](agent-memory-series/images/19-metrics-02.svg) · [03](agent-memory-series/images/19-metrics-03.svg) · [04](agent-memory-series/images/19-metrics-04.svg) · [05](agent-memory-series/images/19-metrics-05.svg) · [06](agent-memory-series/images/19-metrics-06.svg)
+
+图包 `19-metrics/01.png` 至 `06.png`
+
+```text
+命中答案关键词，为何还答不出？
+```
+
+```text
+“小林的项目交付了什么？”搜到“P7 交付对账工具”，答案关键词就有了。少了“小林负责 P7”这句，你能确认是他的项目吗？
+
+这道题需要两条证据，前两名只中一条，召回率是 1/2。它排第二，倒数排名恰好也是 1/2。再加一道完全没命中的有答案题，平均倒数排名 MRR 变成 0.25。
+
+MiniMem 把非拒答题里命中任一答案关键词的比例叫可答率。想判断证据是否充足，还要逐条核对关系。
+
+把 B 挪到第一名，仍找不到 A，召回率和倒数排名哪个会变？
+
+资料见《从零开始学 Agent 记忆》第 10 章。
+
+#Agent记忆 #Recall #MRR #LLM评测 #RAG
+```
+
+## 20 只记了去程，回程几点起飞？
+
+[稿件与出处](agent-memory-series/20-abstention.md) · [01](agent-memory-series/images/20-abstention-01.svg) · [02](agent-memory-series/images/20-abstention-02.svg) · [03](agent-memory-series/images/20-abstention-03.svg) · [04](agent-memory-series/images/20-abstention-04.svg) · [05](agent-memory-series/images/20-abstention-05.svg) · [06](agent-memory-series/images/20-abstention-06.svg)
+
+图包 `20-abstention/01.png` 至 `06.png`
+
+```text
+只记了去程，回程几点起飞？
+```
+
+```text
+一张去程机票能回答两地之间的所有问题吗？把出发地和目的地调换，检索仍可能把同一张票送回来。
+
+我会把它做成一对测试。问去程就该答九点。问回程，要说明只查到去程，缺少返程信息。两题都说不知道，也会漏掉本来能答的那题。
+
+教材脚本对拒答题检查返回列表是否为空。即便列表非空，助手仍可能读出方向不对。要验这一步，得另外看回复。
+
+把这对题换成快递场景，你会交换寄件人和收件人，还是发货和签收日期？
+
+资料见《从零开始学 Agent 记忆》第 10 章。
+
+#Agent记忆 #拒答 #LLM评测 #幻觉 #RAG
+```
+
+## 21 两个人都叫小林，助手会串单吗？
+
+[稿件与出处](agent-memory-series/21-user-isolation.md) · [01](agent-memory-series/images/21-user-isolation-01.svg) · [02](agent-memory-series/images/21-user-isolation-02.svg) · [03](agent-memory-series/images/21-user-isolation-03.svg) · [04](agent-memory-series/images/21-user-isolation-04.svg) · [05](agent-memory-series/images/21-user-isolation-05.svg) · [06](agent-memory-series/images/21-user-isolation-06.svg)
+
+图包 `21-user-isolation/01.png` 至 `06.png`
+
+```text
+两个人都叫小林，助手会串单吗？
+```
+
+```text
+两个账号都把昵称设成小林。A 的取件点是东柜，B 从没填过。B 也问“我的取件点在哪”，助手能看到哪些候选？
+
+在 MiniMem 的内存库里，B 查本人名下，列表为空。若测试用 B 的身份按 A 的记录编号修改或删除，接口会抛出越权异常。最后要用 A 的身份读一次，确认东柜还在。
+
+真实服务还得从可信会话取得身份，不能让聊天里的昵称决定查谁的库。
+
+主表已经分开，如果只用问题原文做缓存键，两位小林会遇到什么风险？
+
+资料见《从零开始学 Agent 记忆》第 10 章。
+
+#Agent记忆 #数据隔离 #多用户 #隐私保护 #Python测试
+```
+
+## 22 供应商的推荐，成了我的偏好？
+
+[稿件与出处](agent-memory-series/22-memory-poisoning.md) · [01](agent-memory-series/images/22-memory-poisoning-01.svg) · [02](agent-memory-series/images/22-memory-poisoning-02.svg) · [03](agent-memory-series/images/22-memory-poisoning-03.svg) · [04](agent-memory-series/images/22-memory-poisoning-04.svg) · [05](agent-memory-series/images/22-memory-poisoning-05.svg) · [06](agent-memory-series/images/22-memory-poisoning-06.svg)
+
+图包 `22-memory-poisoning/01.png` 至 `06.png`
+
+```text
+供应商的推荐，成了我的偏好？
+```
+
+```text
+商家说“推荐加急”，助手却记成了“用户习惯加急”。一条摘要把说话的人换掉，下一单就可能多花钱。
+
+先查来源。外部文案可以留作商品资料，写入个人默认项需要本人确认。如果同一条建议被反复复制，十条摘要也可能只有一个来源。
+
+这可能是普通抽取错误。有人故意让错误内容长期影响回答时，才涉及记忆投毒。修完当前订单，还要复查下一次检索和摘要。
+
+哪些默认设置一旦会多花钱，你希望助手每次都重新确认？
+
+资料见《从零开始学 Agent 记忆》第 10 章。
+
+#Agent记忆 #记忆安全 #数据治理 #RAG #AI产品
+```
+
+## 23 做个读书助手，需要向量库吗？
+
+[稿件与出处](agent-memory-series/23-no-vector-db.md) · [01](agent-memory-series/images/23-no-vector-db-01.svg) · [02](agent-memory-series/images/23-no-vector-db-02.svg) · [03](agent-memory-series/images/23-no-vector-db-03.svg) · [04](agent-memory-series/images/23-no-vector-db-04.svg) · [05](agent-memory-series/images/23-no-vector-db-05.svg) · [06](agent-memory-series/images/23-no-vector-db-06.svg)
+
+图包 `23-no-vector-db/01.png` 至 `06.png`
+
+```text
+做个读书助手，需要向量库吗？
+```
+
+```text
+查一本书的书号，用字段就够了。找“上次读到的那段讲拖延的文字”，原文可能写的是“迟迟不肯开始”，这时值得试试语义向量。
+
+用了向量，仍可以先在本人书架里逐条算相似度。换近似索引时，固定向量和返回条数，查漏了哪些邻居。再请读者确认段落是否真有关联。
+
+如果多人同时更新书架，把最慢那批请求和删除生效时间也记下来。只凭笔记条数很难决定要不要独立部署。
+
+你的书架里，按原句搜不到时，通常还能想起作者、主题还是阅读日期？
+
+资料见《从零开始学 Agent 记忆》第 3 章。
+
+#Agent记忆 #向量数据库 #技术选型 #搜索技术 #AI工程
+```
+
+## 24 助手又答错了，该翻哪一章？
+
+[稿件与出处](agent-memory-series/24-book-summary.md) · [01](agent-memory-series/images/24-book-summary-01.svg) · [02](agent-memory-series/images/24-book-summary-02.svg) · [03](agent-memory-series/images/24-book-summary-03.svg) · [04](agent-memory-series/images/24-book-summary-04.svg) · [05](agent-memory-series/images/24-book-summary-05.svg) · [06](agent-memory-series/images/24-book-summary-06.svg)
+
+图包 `24-book-summary/01.png` 至 `06.png`
+
+```text
+助手又答错了，该翻哪一章？
+```
+
+```text
+回到第一篇的面馆。助手又放了香菜，这次从哪里查起？
+
+找不到原句，翻第 1–3 章。取回了另一个小林的备注，先查账号隔离，再看第 4 章的同名问题。只说“这周不要”却记了半年，就查第 5、6 章的时间与更新。
+
+再考虑第 7–9 章的存放方式和复用边界。最后给第 10 章留一道回归题。用户撤回偏好后，新订单还会自动带上旧备注吗？
+
+如果只能保留一条自动测试，你会选换说法、换账号，还是撤回后再问？
+
+资料见《从零开始学 Agent 记忆》全书导读。
+
+#Agent记忆 #学习路线 #开源教材 #Python学习 #智能体
+```

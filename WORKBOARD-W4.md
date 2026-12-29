@@ -2,12 +2,18 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:26 +08，swarm/xhs。
+- 正在做与已完成 收到监督交接，W4 已暂停。基于 3d7a246，24 篇正文与 144 张 SVG 已重写，图片由稿件生成。已提交索引 PNG、VISUAL.md 提示词、离线复算和全系列迁移（7f1413f）。本批新增 PUBLISH.md、八周 CALENDAR.md 和 scripts/publish.py。未设 schedule 或定时任务，无远端或本地在跑实验，未 push。
+- 验证 在 xiaohongshu/agent-memory-series 下运行 python3 scripts/publish.py --png 和 python3 scripts/publish.py --png --check，都通过。outputs/agent-memory-series.zip 约 15 MB，216 文件，含 144 张 1080×1440 PNG 和每篇三份文本。outputs 被忽略，重新执行命令即可导出。ruff check scripts、ruff format --check scripts 通过，根目录 python3 tools/check_content.py 得 68 篇、553 本地引用、154 SVG、0 错。复算用 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py，已通过。
+- 未决与下一步 先改 xiaohongshu/README.md，补 PUBLISH.md 入口和导出命令，更新前三篇旧标题及封面底图说明（新封面为纯 SVG）。全量缩图查版，已抽看 01/03/05/10/19/24。research 尚未改，继续 agentctl search 和原文复核 2025–2026 论文、框架、评测审计及小红书写法，逐条记 URL 和访问日。已核对 A-MEM 原文，其他搜索结果不能直接当证据。仅允许修改 xiaohongshu、research、根 WORKBOARD-W4.md。
+
+## 前次记录
+
 - 时间 2026-12-30 01:25 +08，swarm/xhs。
 - 正在做与已完成 19–24 已迁移，24 篇 144 图现在全部从稿件读取。新增关键词命中但漏一条证据、去程与返程、跨用户改删的离线复算。
 - 验证 make_cards.py、make_remaining.py、make_cards.py --check 依次为 144、126、144 图。check_examples.py 全部通过，链接检查 357 项、154 SVG、0 错，已复看 19、24 手机缩图。
 - 未决与下一步 导出发布包与日历，实测渲染边界；补 2025–2026 研究及外链复核。
 
-## 前次记录
 
 - 时间 2026-12-30 01:22 +08，swarm/xhs。
 - 正在做与已完成 14–18 以周报、截断编号、导表和办公地点讲分层、技能与权重边界，补充摘要的两个变量。
