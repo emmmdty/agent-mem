@@ -79,6 +79,11 @@ def test_exercises_readme_relative_links_exist():
     assert all((ROOT / link).resolve().exists() for link in links)
 
 
+def test_exercises_readme_runs_cross_exercise_regression():
+    readme = (ROOT / "README.md").read_text()
+    assert "tests/test_exercises_invariants.py" in readme
+
+
 def test_each_readme_run_command_targets_its_local_test():
     for readme in sorted(ROOT.glob("*/README.md")):
         match = re.search(r"运行：`python(?:3)? ([^`]+)`", readme.read_text())

@@ -6,10 +6,12 @@
 
 ```bash
 python3 exercises/run_all.py
-python3 -m pytest exercises tests/test_exercises_library.py -q
+python3 -m pytest exercises tests/test_exercises_library.py tests/test_exercises_invariants.py -q
 ```
 
 `run_all.py` 只执行每题自己的 `test_ex*.py`，不会偷偷调用网络服务。测试输出里的 `PASS` 是本机脚本断言通过，不代表生产系统已经具备同样的性能或安全性。
+
+第二条命令还会运行跨题不变式回归，检查用户隔离、预算、时间轴、分层容量和安全指标等边界。
 
 ## 学习顺序与难度地图
 
