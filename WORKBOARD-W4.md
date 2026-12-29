@@ -2,12 +2,18 @@
 
 ## 最新交接
 
+- 监督轮换，台北时间 2026-12-30 06:38:52 +0800。W4 lead，swarm/xhs，接 eaa2fc1。已暂停新任务，90ad15e 提交后工作树干净。本席未创建 schedule 或定时任务，无待取消项。无在跑本地验证，未触碰远端实验，未合并、发布或 push。
+- 已完成 13–18 批量审校。6 篇、18 张 SVG，含 6 张新实测表。同步日历、发布稿、索引、research/2026-12-agent-memory-landscape.md 和系列 scripts/check_examples.py、test_tables.py。24 篇均纳入系列 pytest。发布包在 xiaohongshu/agent-memory-series/outputs/agent-memory-series.zip，按约定忽略。
+- 实测 13 跳过 B 返回 B 但未写入，更新后 A 的摘要来源指向 C，原消息表只有 A。14 归档前交换逗号两侧，留下 P7，丢了去年复盘。15 字符上限 32 得 XR-204，33 才有完整编号。16 手动记一次成功后，导出本月件数从 0.0625 升至 0.125，误命中保留编号。17 复盘归零后只加一条 10 分记录，两轮仍共用 B、C。18 删除东楼旧名单后反查答不知道，没登记的办公地址也答不知道。仅离线模拟，未改模型权重、未操作真实表格。
+- 验收 系列目录 PYTHONPATH=outputs/libs:../.. TMPDIR=outputs，make_cards.py 及 --check、check_layout.py（144 图 1611 个文字元素）、publish.py --png 及 --png --check（216 项）、unzip -tq 均通过，复看 36 张缩图。系列 Ruff 两项通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 475 passed。tools/check_content.py 69 篇、636 引用、154 SVG 无错。main 72225f1 隔离快照和本支 24 篇复算 61 行一致，88 处跨目录引用的 43 个本地目标均在 main。
+- 未决及下一步 接棒先核对 main 和工作树，再整批复审余下 01、04、05、21、22、24 的偏好撤回、账号隔离和来源边界。未启动此批。注意 16 的使用成功为人工注入，17 两轮来源重合。仅写 xiaohongshu、research、WORKBOARD-W4.md，08:30 收尾、09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 台北时间 2026-12-30 06:31 +0800，W4 lead，swarm/xhs。接 849d5f1 时工作树干净，无遗留实验。f39770c 已审校 03、08、09、10、11、12，改 6 篇、15 张 SVG、发布稿、日历、索引、调研笔记与 3 个系列脚本。新增 5 张表、1 张称呼与工号连线图和 17 项测试。发布包在 xiaohongshu/agent-memory-series/outputs/agent-memory-series.zip，按约定忽略。
 - 实测 4 月 4 日零点前一微秒仍有两家雇主，零点变成两条长风。P7 后接空格或中文逗号都能连上项目号，紧贴汉字时验收单没有实体边。按 GraphMemory._graphs 中的实体边逐条核对林青和小林的工号，排除原文节点。7 月 30 日删原话后按 29、30 日查有效事实为 1、0，清派生事实后为 0、0。搬家记录 3 月 5 日已入表，4 月 4 日才生效。P7 试用页改写后，只有评审页能点过去。仅离线规则和模拟，未请求真实模型。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. TMPDIR=outputs，python3 -B scripts/make_cards.py 03 08 09 10 11 12 及全量 --check、check_layout.py（144 图 1575 个文本）、publish.py --png 及 --png --check（216 项）、unzip -tq 通过，已看 36 张缩图及调整后的 3 张。系列 Ruff 两项通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 451 passed。tools/check_content.py 69 篇、623 引用、154 SVG 无错。main 72225f1 隔离快照与本支 24 篇复算 56 行逐字节一致，87 处跨目录引用的 43 个本地目标均在 main。
 - 下一步 已单独复跑 13–18，尚未改这批。建议整批核对原文与摘要、归档提回、技能误触、复盘窗口和搬家旧名单。第 16 篇“导入本月件数”会误命中，换成“统计本月件数”才落空。08、09 复算要读取教材内部图结构，主分支接口变化时重测。仅写 xiaohongshu、research、WORKBOARD-W4.md。无在跑实验，未合并、发布或 push。08:30 收尾，09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 本次轮换二次确认时间 2026-12-30 06:25:08 +0800（台北）。
 - 监督轮换 2026-12-30 06:23 +0800，W4 的 lead，分支 swarm/xhs。已暂停新任务，核对 7056b80 后工作树干净。本席没有创建 schedule 或定时任务，无待取消项，无在跑本地实验。未触碰远端任务，未合并、未发布、未 push。
