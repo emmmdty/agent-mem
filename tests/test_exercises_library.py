@@ -87,6 +87,23 @@ def test_each_readme_run_command_targets_its_local_test():
         assert target.parent == readme.parent
 
 
+def test_each_exercise_test_has_standalone_main_guard():
+    for test_file in sorted(ROOT.glob("*/test_ex*.py")):
+        tree = ast.parse(test_file.read_text())
+        has_main_guard = any(
+            isinstance(node, ast.If)
+            and isinstance(node.test, ast.Compare)
+            and isinstance(node.test.left, ast.Name)
+            and node.test.left.id == "__name__"
+            and any(
+                isinstance(comparator, ast.Constant) and comparator.value == "__main__"
+                for comparator in node.test.comparators
+            )
+            for node in tree.body
+        )
+        assert has_main_guard, f"{test_file} 缺少可独立运行的 __main__ 入口"
+
+
 def _public_api(source: str) -> dict[str, set[str]]:
     tree = ast.parse(source)
     api: dict[str, set[str]] = {
