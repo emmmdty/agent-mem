@@ -35,6 +35,7 @@ python3 scripts/publish.py --png --check
 ```
 
 - 改稿只改对应的编号 Markdown 文件，再运行上面三条 Python 命令。只核对 SVG、日历和发布稿时可用 `python3 scripts/publish.py --check`。
+- 本机有 Chrome 或 Chromium 时，可另跑 `python3 scripts/check_layout.py`。它按稿件重新排版，测量各行宽度、画布边界和文字重叠。换字体后请重测，发布前仍需查看 PNG 缩图。
 - 解压 `outputs/agent-memory-series.zip`，按篇名打开文件夹。按 01 到 06 顺序发六张 1080 × 1440 PNG，复制 `标题.txt` 和 `正文.txt`。`图文对照.txt` 用于校对。导出目录和压缩包均不入库。
 - [图卡母版](agent-memory-series/images/) 共 144 张，封面图标和文字均由 SVG 绘制。[索引插画与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
 - 在装好教材基础和 graph 依赖的 Python 环境中，仍在上述目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py`。只验证所列离线例子，不能据此推断真实模型的回答质量。

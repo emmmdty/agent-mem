@@ -23,7 +23,7 @@
 <rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
 <text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">第 3 章</text>
-<text x="390" y="990" font-size="44" font-weight="600" text-anchor="start" fill="#102849">换成“不加芫荽”还能搜到吗？</text>
+<text x="390" y="990" font-size="42" font-weight="600" text-anchor="start" fill="#102849">换成“不加芫荽”还能搜到吗？</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
 <text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">先看记录，再看本轮输入</text>
 </svg>

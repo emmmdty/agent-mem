@@ -17,7 +17,7 @@
 <text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">写出更多规则就算进步</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
 <text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">反例</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">规则“所有列转文本”让件数无法加总</text>
+<text x="115" y="778" font-size="49" font-weight="700" text-anchor="start" fill="#102849">规则“所有列转文本”让件数无法加总</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
 <text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">验证</text>
 <text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">给新表换一列，统计重复出错次数</text>

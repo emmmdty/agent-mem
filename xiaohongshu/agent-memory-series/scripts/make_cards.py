@@ -54,9 +54,10 @@ def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
 
 
 def width(s: str) -> float:
+    # 中文引号属于东亚宽度 A，Chrome 用中文字体渲染时可占一整格。
     return sum(
         1
-        if east_asian_width(c) in "WF" or c in "MW@→"
+        if east_asian_width(c) in "WF" or c in "MW@→“”‘’·"
         else 0.69
         if c.isupper() or c.isdigit()
         else 0.56
