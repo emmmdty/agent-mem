@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>哪些信息要换掉？</title>
-<desc>可复用 → 先看字段说明。每次传入 → 文件名、编号列名和位数。禁止照抄 → 上次的员工名和编号清单。保留操作条件，去掉一次性内容</desc>
+<title>让程序挑技能，会选中吗？</title>
+<desc>命中 → 导入位数不固定的员工编号。也命中 → 导入本月件数。没命中 → 统计本月件数。教材按字匹配，“导入”两字就够这次入选</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   16   技能</text>
@@ -11,19 +11,19 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">哪些信息要换掉？</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">让程序挑技能，会选中吗？</text>
 <rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">可复用</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">先看字段说明</text>
+<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">命中</text>
+<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">导入位数不固定的员工编号</text>
 <rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">每次传入</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">文件名、编号列名和位数</text>
+<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">也命中</text>
+<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">导入本月件数</text>
 <rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">禁止照抄</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">上次的员工名和编号清单</text>
+<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">没命中</text>
+<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">统计本月件数</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">保留操作条件，去掉一次性内容</text>
+<text x="540" y="1282" font-size="45" font-weight="700" text-anchor="middle" fill="#ffffff">教材按字匹配，“导入”两字就够这次入选</text>
 </svg>

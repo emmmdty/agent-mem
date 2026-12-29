@@ -361,6 +361,40 @@ def summary():
     print("15 把上限调回 78，只读短摘要仍是 XR-2，重读原件能取回 XR-2049")
 
 
+def import_skill():
+    import json
+
+    from minimem.skill import SkillMemory
+    from minimem.utils.llm import ScriptedLLM
+
+    spec = {
+        "name": "保留编号",
+        "trigger": "导入固定宽度的员工编号",
+        "steps": ["把{列名}按文本读入", "核对每个编号有{位数}位"],
+        "params": ["列名", "位数"],
+    }
+    llm = ScriptedLLM(strict=True)
+    llm.register("把它归纳成一个可复用的流程", lambda _: json.dumps(spec))
+    store = SkillMemory(llm=llm, embedder=get_embedder("fake"))
+    user = "林"
+    skill = store.distill_skill(["员工编号按文本导入", "核对 0017"], user_id=user)
+    assert skill is not None and skill.trigger == spec["trigger"]
+    for task, found in [
+        ("导入固定宽度的员工编号", True),
+        ("导入位数不固定的员工编号", True),
+        ("导入本月件数", True),
+        ("统计本月件数", False),
+    ]:
+        assert store.find_skill(task, user_id=user) is (skill if found else None)
+        print(f"16 {task}，{'命中保留编号' if found else '未命中'}")
+    incomplete = skill.render(列名="工号")
+    assert "把工号按文本读入" in incomplete and "{位数}" in incomplete
+    complete = skill.render(列名="工号", 位数="4")
+    assert "核对每个编号有4位" in complete and "0017" not in complete
+    assert skill.uses == 0
+    print("16 漏填位数时保留占位符，填入 4 后只生成步骤文本，未操作表格")
+
+
 def reflection():
     from minimem.skill import SkillMemory
 
@@ -456,6 +490,7 @@ if __name__ == "__main__":
     preference()
     weekly_report()
     summary()
+    import_skill()
     reflection()
     evaluation()
     isolation()

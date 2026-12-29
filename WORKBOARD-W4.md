@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:58 +0800，swarm/xhs，接 c37cbc0。更新 16-skill-memory 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。
+- 实验 监督交接，已暂停新任务。前批 3c6f8ec 完成 02、06 退款 BM25，a26a22f 完成 07 双榜，c37cbc0 完成 14 周报归档。本批 16 预设 ScriptedLLM 技能“导入固定宽度的员工编号”。导入位数不固定的员工编号、导入本月件数都误命中，统计本月件数未命中。漏填位数时原样保留占位符，未实际导表或调用真实模型。python3 -B -m pytest -p no:cacheprovider tests/test_skill.py 通过 24 项。本席未创建 schedule 或定时任务，无待取消项。浏览器和本地验证均已结束，未发起或终止远端实验，未 push。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看该篇六张缩图。根 python3 -B tools/check_content.py 为 69 篇 599 引用 154 SVG 0 错。
+- 下一步 接棒后先核 git 和本记录，再看 12 白鹭项目。已读 minimem/agentic.py，尚未实测。建议固定两条笔记，核对同名不同编号时的双向链接、改写后是否对称和删除后有无残留。区分教材模拟与论文机制，不改 minimem。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 01:57 +0800，swarm/xhs，接 a26a22f。更新 14-memory-tiers 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。
 - 实验 近期容量 1 条，k=3，默认搜两条，含归档搜三条。开启归档摘要后提回常驻层仍缺 P7，空库关闭摘要重测才读回原件。假向量只用来跑接口，不看排名。python3 -B -m pytest -p no:cacheprovider tests/test_layered.py 通过 24 项。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看该篇六张缩图。根 python3 -B tools/check_content.py 为 69 篇 598 引用 154 SVG 0 错。
 - 下一步 第 16 篇预设技能触发词“导入固定宽度的员工编号”。已试导入本月件数也命中，统计本月件数未命中，漏填位数会留下占位符。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 01:56 +0800，swarm/xhs，接 3c6f8ec。第 07 篇沿用 02 的两张单，加退款到账通知模板。更新 6 张图、PUBLISH.md 和 scripts/check_examples.py。
 - 实验 手工单位向量限定顺序 ABC，教材 BM25 算出 CBA。用 VectorMemory 取每路前两条，RRF 合并后模板 B 为 0.032258，A、C 各 0.016393。每路取三条，A、C 同分 0.032266 超过 B，未假设并列顺序。未测真实语义模型。
