@@ -1,35 +1,40 @@
-# 小红书连载：从零开始学 Agent 记忆
+# 从零开始学 Agent 记忆
 
 ![对话存进抽屉，检索时取出一张卡片](agent-memory-series/images/index-drawer.png)
 
-[无字原图与生成提示词](agent-memory-series/VISUAL.md)
-
-## 系列定位
-
-- **人设**：把论文里的 Agent 记忆机制拆成能运行、能测量、能复盘的小实验。
-- **读者**：会一点 Python，想知道“记忆”到底怎么落到代码里的人。
-- **承诺**：每篇只讲一个真实问题，不用虚假 benchmark，不把厂商自述写成结论。
-- **视觉**：蓝色 `#3f7ef0`、深蓝 `#14181f`、纸白背景、低饱和珊瑚色。图中文字用 SVG 叠加，避免生图错字。
-
-## 发布结构
-
-- 每篇 6 张图，封面 + 4 张解释卡 + 1 张总结卡。
-- 正文从一个具体场景写起，短段落、少量 emoji，结尾留一个可回答的问题。
-- 标签 5–8 个，包含主题、方法、学习场景，不使用夸张承诺。
-- 先发基础概念，再发检索、图、时间、agentic、分层、技能和评测。
+昨天说了“以后别放香菜”，今天点餐还得再说一遍。要排查这件事，先看助手有没有存下这句话，再看新订单里有没有带上它。每篇用六张图拆开一个具体问题，最后一张可以留作检查清单。
 
 ## 从这三篇开始
 
-1. [01 Agent 为什么需要记忆](agent-memory-series/01-why-memory.md)
-2. [02 检索到了，就等于记住了吗](agent-memory-series/02-retrieval.md)
-3. [03 “我现在在哪工作？”为什么需要两条时间轴](agent-memory-series/03-time.md)
+1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　换一个聊天窗口，看偏好丢在哪一步。
+2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两笔退款只差一位编号，核对哪一笔真的到账。
+3. [03 下月才入职，今天在哪上班？](agent-memory-series/03-time.md)　把听到计划的那天和真正入职的那天分开。
 
-配图在 [`agent-memory-series/images/`](agent-memory-series/images/)，每篇 6 张。`cover-bg.png` 是生图底图，封面文字由 SVG 叠加。
+## 按问题找图
 
-## 发布日历与后续目录
+| 遇到的现象 | 先看哪篇 | 动手试一次 |
+|---|---|---|
+| 对话变长，先前的要求消失了 | [05 窗口换位](agent-memory-series/05-long-context.md) · [15 摘要截断](agent-memory-series/15-paging.md) | 换两句的顺序，再查原句和编号 |
+| 两次搜索合起来，正确工单反而落榜 | [06 编号分词](agent-memory-series/06-dense-bm25.md) · [07 双榜合并](agent-memory-series/07-rrf-trap.md) | 给两个榜单中的同一条记录分别算分 |
+| 查不到原话，旧信息还在冒出来 | [10 清理派生事实](agent-memory-series/10-invalidation.md) · [11 回查来源](agent-memory-series/11-provenance.md) | 按消息编号找出从中提取的事实 |
+| 搜到了关键词，答案却缺依据 | [19 手算指标](agent-memory-series/19-metrics.md) · [20 缺少返程](agent-memory-series/20-abstention.md) | 分别记录找到的证据和最后的回复 |
+| 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 用虚构订单检查谁能读、谁能改 |
+| 想跟着教材继续做 | [24 十章排错索引](agent-memory-series/24-book-summary.md) | 选一条错例，改一个条件再测 |
 
-见 [CALENDAR.md](CALENDAR.md)。24 篇均有正文和配图，共 144 张 SVG。
+## 发布和复算
 
-## 事实边界
+[八周日历](CALENDAR.md) 列出全部 24 篇。[发布稿](PUBLISH.md) 可逐篇复制标题、正文、互动问题和标签，点图号预览。日历只建议顺序，不会自动发布。
 
-每篇稿件都对应教材章节，引用放在文末。论文和官方文档是延伸阅读，本地练习结果只写已实际运行的命令。框架名称、版本和价格会变化，不在封面上写死。
+在仓库根目录运行以下命令。生成图卡和发布稿需要 Python 3.10 或更新版本。导出 PNG 还需要 `rsvg-convert`、`fc-list` 和中文字体，建议用 Noto Sans CJK SC。
+
+```bash
+cd xiaohongshu/agent-memory-series
+python3 scripts/make_cards.py
+python3 scripts/publish.py --png
+python3 scripts/publish.py --png --check
+```
+
+- 改稿只改对应的编号 Markdown 文件，再运行上面三条 Python 命令。只核对 SVG、日历和发布稿时可用 `python3 scripts/publish.py --check`。
+- 解压 `outputs/agent-memory-series.zip`，按篇名打开文件夹。按 01 到 06 顺序发六张 1080 × 1440 PNG，复制 `标题.txt` 和 `正文.txt`。`图文对照.txt` 用于校对。导出目录和压缩包均不入库。
+- [图卡母版](agent-memory-series/images/) 共 144 张，封面图标和文字均由 SVG 绘制。[索引插画与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
+- 在装好教材基础和 graph 依赖的 Python 环境中，仍在上述目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py`。只验证所列离线例子，不能据此推断真实模型的回答质量。

@@ -2,13 +2,18 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:30 +08，swarm/xhs。
+- 正在做与已完成 从 e974020 接棒。核实本席为 swarm-xhs 的 lead，08:30 开始收尾，09:00 前停。仅写 xiaohongshu、research、WORKBOARD-W4.md。补齐 README 的三篇实题、按问题找图、导出与复算入口，封面为纯 SVG。已看完 outputs/sheet-0.jpg 至 sheet-5.jpg 的 144 张缩图（228×304），未见明显压字和裁切。
+- 验证 系列目录 python3 scripts/make_cards.py、python3 scripts/publish.py --check、python3 scripts/publish.py --png --check 通过，压缩包 216 项。identify 确认 144 张 1080×1440。PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py 通过。根目录 python3 tools/check_content.py 得 68 篇、565 本地引用、154 SVG、0 错。无本席遗留实验、远端或定时任务。
+- 未决与下一步 已用 agentctl search 找到线索。核对 research 里的 LongMemEval 作者、Mem0 文档版本与图功能，补 2026 评测审计、小红书写法原文；不以搜索摘要作结论。
+
+## 前次记录
+
 - 本次轮换确认时间 2026-12-30 01:28:17 +08。
 - 时间 2026-12-30 01:26 +08，swarm/xhs。
 - 正在做与已完成 收到监督交接，W4 已暂停。基于 3d7a246，24 篇正文与 144 张 SVG 已重写，图片由稿件生成。已提交索引 PNG、VISUAL.md 提示词、离线复算和全系列迁移（7f1413f）。本批新增 PUBLISH.md、八周 CALENDAR.md 和 scripts/publish.py。未设 schedule 或定时任务，无远端或本地在跑实验，未 push。
 - 验证 在 xiaohongshu/agent-memory-series 下运行 python3 scripts/publish.py --png 和 python3 scripts/publish.py --png --check，都通过。outputs/agent-memory-series.zip 约 15 MB，216 文件，含 144 张 1080×1440 PNG 和每篇三份文本。outputs 被忽略，重新执行命令即可导出。ruff check scripts、ruff format --check scripts 通过，根目录 python3 tools/check_content.py 得 68 篇、553 本地引用、154 SVG、0 错。复算用 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py，已通过。
 - 未决与下一步 先改 xiaohongshu/README.md，补 PUBLISH.md 入口和导出命令，更新前三篇旧标题及封面底图说明（新封面为纯 SVG）。全量缩图查版，已抽看 01/03/05/10/19/24。research 尚未改，继续 agentctl search 和原文复核 2025–2026 论文、框架、评测审计及小红书写法，逐条记 URL 和访问日。已核对 A-MEM 原文，其他搜索结果不能直接当证据。仅允许修改 xiaohongshu、research、根 WORKBOARD-W4.md。
-
-## 前次记录
 
 - 时间 2026-12-30 01:25 +08，swarm/xhs。
 - 正在做与已完成 19–24 已迁移，24 篇 144 图现在全部从稿件读取。新增关键词命中但漏一条证据、去程与返程、跨用户改删的离线复算。
