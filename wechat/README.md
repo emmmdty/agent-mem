@@ -29,14 +29,12 @@
 ## 发布前检查
 
 ```bash
-# 检查 Markdown 图片和相对链接的目标是否存在
-python tools/check_links.py
 # 仓库级静态检查
 uv run ruff check .
-uv run pytest -q
+PYTHONPATH=. uv run --extra graph --extra dev pytest -q
 ```
 
-`tools/check_links.py` 可能会检查整个仓库。若只检查本系列，可用下面的离线脚本扫描本文引用的本地路径：
+仓库当前没有统一的 Markdown 链接命令。若只检查本系列，可用下面的离线脚本扫描本文引用的本地路径：
 
 ```bash
 python - <<'PY'
