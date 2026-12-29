@@ -33,6 +33,14 @@ class SkillBook:
         """TODO 达到阈值后生成摘要并清零计数。"""
         raise NotImplementedError
 
+    def distill(self, name: str, trigger: str, steps: list[str]) -> Skill:
+        """TODO 从一条成功轨迹建立技能，并复制 steps 列表。"""
+        raise NotImplementedError
+
+    def record_use(self, skill: Skill, *, success: bool) -> None:
+        """TODO 记录使用次数和成功次数。"""
+        raise NotImplementedError
+
     def find(self, task: str) -> Skill | None:
         """TODO 按 trigger 而不是 steps 做简单词重叠匹配。"""
         raise NotImplementedError
