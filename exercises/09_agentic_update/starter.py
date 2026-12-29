@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 09：让记忆在写入时做一次简单的更新决策。"""
+"""运行：python exercises/09_agentic_update/test_ex09.py
+问题：自己补全“Agentic memory：写入时先问“这是新增还是修正””中的接口。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass, field
 

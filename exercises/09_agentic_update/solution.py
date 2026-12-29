@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 09 参考实现：可审计的 ADD/UPDATE/NOOP 和一次反思。"""
+"""运行：python exercises/09_agentic_update/test_ex09.py
+问题：核对“Agentic memory：写入时先问“这是新增还是修正””的标准库参考实现。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass, field
 

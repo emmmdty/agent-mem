@@ -1,5 +1,8 @@
 # offline-ok
-"""🟡 题目 03：实现一个最多两跳的关系检索。"""
+"""运行：python exercises/03_graph_retrieval/test_ex03.py
+问题：自己补全“关系图检索：沿边走两步”中的接口。
+预计耗时：约 20 分钟。
+"""
 
 from collections import defaultdict
 

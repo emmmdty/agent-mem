@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 01 参考答案。"""
+"""运行：python exercises/01_minimal_store/test_ex01.py
+问题：核对“最小记忆库：先把边界写对”的标准库参考实现。
+预计耗时：约 15 分钟。
+"""
 
 from __future__ import annotations
 

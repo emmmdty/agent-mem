@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 08：保存事实的记录时间和生效时间。"""
+"""运行：python exercises/08_temporal_facts/test_ex08.py
+问题：自己补全“双时间轴：一句话什么时候才算生效”中的接口。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 from datetime import datetime

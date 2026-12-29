@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 11：从成功轨迹归纳技能，并按阈值触发反思。"""
+"""运行：python exercises/11_skill_reflection/test_ex11.py
+问题：自己补全“技能记忆：什么时候值得反思”中的接口。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 

@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 07 参考实现：小型 Personalized PageRank。"""
+"""运行：python exercises/07_graph_ppr/test_ex07.py
+问题：核对“图记忆：用 PPR 走两跳”的标准库参考实现。
+预计耗时：约 30 分钟。
+"""
 
 
 class Graph:

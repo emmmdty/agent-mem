@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 10：把记忆放进 core、recall、archival 三层。"""
+"""运行：python exercises/10_layered_paging/test_ex10.py
+问题：自己补全“分层记忆：把热点放进 core”中的接口。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 

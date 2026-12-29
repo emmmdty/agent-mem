@@ -1,5 +1,8 @@
 # offline-ok
-"""🟢 题目 02：实现可解释的时间衰减分数。"""
+"""运行：python exercises/02_time_decay/test_ex02.py
+问题：自己补全“时间衰减：把“最近”写成公式”中的接口。
+预计耗时：约 15 分钟。
+"""
 
 from datetime import datetime
 

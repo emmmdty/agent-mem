@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 04 参考答案。"""
+"""运行：python exercises/04_metrics/test_ex04.py
+问题：核对“评测指标：别只看“有没有命中””的标准库参考实现。
+预计耗时：约 20 分钟。
+"""
 
 
 def recall_at_k(retrieved: list[str], gold: set[str], k: int) -> float:

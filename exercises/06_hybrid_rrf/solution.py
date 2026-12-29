@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 06 参考实现：零依赖 BM25 与 Reciprocal Rank Fusion。"""
+"""运行：python exercises/06_hybrid_rrf/test_ex06.py
+问题：核对“BM25 + RRF：别让专有名词丢了”的标准库参考实现。
+预计耗时：约 30 分钟。
+"""
 
 import math
 import re

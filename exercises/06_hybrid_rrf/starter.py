@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 06：用 BM25 和排名融合找回专有名词。"""
+"""运行：python exercises/06_hybrid_rrf/test_ex06.py
+问题：自己补全“BM25 + RRF：别让专有名词丢了”中的接口。
+预计耗时：约 30 分钟。
+"""
 
 
 def bm25_scores(docs: list[str], query: str) -> list[float]:

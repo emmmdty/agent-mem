@@ -2,10 +2,10 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 06:28（CST）
-- 时间：2026-12-30 06:28（CST）
-- 正在做什么：完成 `run_all.py` 总入口的实际执行回归，并完成全仓验收。
-- 已完成 + 关键证据：12 个练习目录均有 `README.md`、`starter.py`、`solution.py`、`ANSWER.md` 和独立测试，README 的 12 条运行命令均指向对应测试，答案引用的 `minimem/` 模块均存在。新增 `tests/test_exercises_invariants.py`，覆盖用户隔离、时间衰减、图连通性、指标范围、窗口预算、混合检索索引、PPR 归一化、双时间轴、更新决策、分层容量、技能成功率和安全指标。`exercises/README.md` 的“一次跑完”命令已纳入跨题回归，结构测试会守住这条入口。`tests/test_exercises_library.py` 已覆盖 README 命令实际执行、`run_all.py` 总入口执行和 12 个 `starter.py` 的标准库导入，12/12 starter 导入通过。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 72 passed，全仓 `uv run --extra graph --extra dev pytest --maxfail=1 -ra` 实测 435 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。`python tools/make_figures.py` 实测生成 5 张图的 10 个主题文件，当前环境会重写 SVG 路径 ID 并带出生成器尾随空格，本次未保留这批无源数据变化的噪声改写。automation `推进 cdecr 逐章验收` 仍为 `is_enabled=false`，复核状态为 paused。练习参考答案未发生新改动。
+- 本次轮换确认时间：2026-12-30 06:35（CST）
+- 时间：2026-12-30 06:35（CST）
+- 正在做什么：补齐 24 个 starter/solution 离线脚本的模块说明，并准备席位交接。
+- 已完成 + 关键证据：12 个练习目录均有 `README.md`、`starter.py`、`solution.py`、`ANSWER.md` 和独立测试，README 的 12 条运行命令均指向对应测试，答案引用的 `minimem/` 模块均存在。24 个 `starter.py/solution.py` 均保留 `# offline-ok`，并补齐运行命令、问题说明和预计耗时字段。`tests/test_exercises_invariants.py` 覆盖用户隔离、时间衰减、图连通性、指标范围、窗口预算、混合检索索引、PPR 归一化、双时间轴、更新决策、分层容量、技能成功率和安全指标。`exercises/README.md` 的“一次跑完”命令已纳入跨题回归，结构测试会守住这条入口。`tests/test_exercises_library.py` 已覆盖 README 命令实际执行、`run_all.py` 总入口执行和 12 个 `starter.py` 的标准库导入，12/12 starter 导入通过。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归入口、结构和不变式回归均通过。此前全仓 `uv run --extra graph --extra dev pytest --maxfail=1 -ra` 实测 435 passed。针对本次 docstring 批量修改，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q`、Ruff、格式检查和 `git diff --check` 均通过。`python3 tools/check_content.py` 报告 Markdown=86、本地引用=153、SVG=154、错误=0。automation `推进 cdecr 逐章验收` 已是 `is_enabled=false`、`schedule_status=paused`，没有运行中的远端长跑实验，本轮未终止远端任务。
 - 未决项：练习范围内无功能未决项。裸跑 `uv run pytest -q` 已不再有仓库导入路径错误，但因默认不安装按章拆分的 `networkx` 而无法收集图记忆测试。全仓验收固定使用 `uv run --extra graph --extra dev pytest -q`，或临时注入 `networkx/scipy`。没有正在运行的远端长跑实验，本轮未终止任何远端任务。图表生成器的 SVG 非字节可复现问题已记录，未改变受控产物。`pyproject.toml` 增加 `pythonpath = ["."]` 后，`uv run --extra graph --extra dev pytest -q` 和临时注入 `networkx/scipy` 的 pytest 均通过。
 - 明确下一步：W3 当前增量已收口，保持停用的 automation 状态。若收到新题目，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，并按同样命令复验。
 

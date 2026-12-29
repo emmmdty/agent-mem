@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 05 参考实现：滑动窗口、sink 和 pinned。"""
+"""运行：python exercises/05_window_eviction/test_ex05.py
+问题：核对“窗口淘汰：预算不够时留下谁”的标准库参考实现。
+预计耗时：约 20 分钟。
+"""
 
 from dataclasses import dataclass
 

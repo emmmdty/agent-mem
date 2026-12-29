@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 05：在固定 token 预算里选择应该留下的记忆。"""
+"""运行：python exercises/05_window_eviction/test_ex05.py
+问题：自己补全“窗口淘汰：预算不够时留下谁”中的接口。
+预计耗时：约 20 分钟。
+"""
 
 from dataclasses import dataclass
 

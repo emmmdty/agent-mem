@@ -1,5 +1,8 @@
 # offline-ok
-"""🟢 题目 01：补全一个带用户隔离的最小记忆库。"""
+"""运行：python exercises/01_minimal_store/test_ex01.py
+问题：自己补全“最小记忆库：先把边界写对”中的接口。
+预计耗时：约 15 分钟。
+"""
 
 from __future__ import annotations
 

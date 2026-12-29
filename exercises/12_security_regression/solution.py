@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 12 参考实现：低级写入过滤、投毒占比和成本回归。"""
+"""运行：python exercises/12_security_regression/test_ex12.py
+问题：核对“安全回归：过滤能挡住什么，成本怎么记”的标准库参考实现。
+预计耗时：约 35 分钟。
+"""
 
 import re
 from collections import Counter

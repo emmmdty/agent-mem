@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 11 参考实现：技能库和可控反思触发器。"""
+"""运行：python exercises/11_skill_reflection/test_ex11.py
+问题：核对“技能记忆：什么时候值得反思”的标准库参考实现。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 

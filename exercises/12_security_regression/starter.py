@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 12：给记忆写入做安全回归，并统计成本。"""
+"""运行：python exercises/12_security_regression/test_ex12.py
+问题：自己补全“安全回归：过滤能挡住什么，成本怎么记”中的接口。
+预计耗时：约 35 分钟。
+"""
 
 from collections import Counter
 

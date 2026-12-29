@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 08 参考实现：双时间轴事实表。"""
+"""运行：python exercises/08_temporal_facts/test_ex08.py
+问题：核对“双时间轴：一句话什么时候才算生效”的标准库参考实现。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 from datetime import datetime

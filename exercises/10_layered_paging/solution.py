@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 10 参考实现：带硬预算的三层记忆。"""
+"""运行：python exercises/10_layered_paging/test_ex10.py
+问题：核对“分层记忆：把热点放进 core”的标准库参考实现。
+预计耗时：约 25 分钟。
+"""
 
 from dataclasses import dataclass
 

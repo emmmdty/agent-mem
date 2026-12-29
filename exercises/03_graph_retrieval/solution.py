@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 03 参考答案。"""
+"""运行：python exercises/03_graph_retrieval/test_ex03.py
+问题：核对“关系图检索：沿边走两步”的标准库参考实现。
+预计耗时：约 20 分钟。
+"""
 
 from collections import defaultdict, deque
 

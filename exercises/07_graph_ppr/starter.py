@@ -1,5 +1,8 @@
 # offline-ok
-"""题目 07：让相关性沿图的边传播。"""
+"""运行：python exercises/07_graph_ppr/test_ex07.py
+问题：自己补全“图记忆：用 PPR 走两跳”中的接口。
+预计耗时：约 30 分钟。
+"""
 
 
 class Graph:
