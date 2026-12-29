@@ -1,5 +1,6 @@
 """练习库的结构回归，防止新题缺文件或总入口漏题。"""
 
+import ast
 import re
 from pathlib import Path
 
@@ -59,3 +60,33 @@ def test_exercises_readme_relative_links_exist():
     links = re.findall(r"\]\((\.\./[^)]+)\)", readme)
     assert links
     assert all((ROOT / link).resolve().exists() for link in links)
+
+
+def _public_api(source: str) -> dict[str, set[str]]:
+    tree = ast.parse(source)
+    api: dict[str, set[str]] = {
+        node.name: set()
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        and not node.name.startswith("_")
+    }
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef) or node.name.startswith("_"):
+            continue
+        api[node.name] = {
+            child.name
+            for child in node.body
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and not child.name.startswith("_")
+        }
+    return api
+
+
+def test_starter_public_api_is_present_in_solution():
+    for directory in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        starter_api = _public_api((directory / "starter.py").read_text())
+        solution_api = _public_api((directory / "solution.py").read_text())
+        assert set(starter_api) <= set(solution_api), directory.name
+        for name, methods in starter_api.items():
+            if methods:
+                assert methods <= solution_api[name], f"{directory.name}: {name}"
