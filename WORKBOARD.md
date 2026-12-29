@@ -5,11 +5,14 @@
 
 ## 最新交接
 
-- **时间和范围**　2026-12-30 01:09 台北。lead 已在 main 从 e94d918 接棒，限 docs/ 和本交接区。台北 08:30 开始收尾，09:00 前停止。保留独立分支，不合并、不推送、不动外部监督器。继续产出到收尾提示。
-- **最新用户要求**　可读性优先，先动手看具体错例，再解释定义、实现、代价与出处。删空话，通读后再测。追加 docs/interactive/ 下 4–6 个独立 HTML 教程，内联 CSS/JS，无 CDN，可断网双击，接入首页和侧栏。计划做六页，覆盖生命周期、窗口、混合检索、图、时间和成本，优先推进并核对移动端。
+- **时间和范围**　2026-12-30 01:16 台北。监督交接，已暂停新任务。lead 在 main，本窗口起点 e94d918，限 docs/ 和本交接区。台北 08:30 开始收尾，09:00 前停止。保留独立分支，不合并、不推送、不动外部监督器。继续产出到收尾提示。
+- **最新用户要求**　可读性优先，先动手看具体错例，再解释定义、实现、代价与出处。删空话，通读后再测。追加 docs/interactive/ 下 4–6 个独立 HTML 教程，内联 CSS/JS，无 CDN，可断网双击，接入首页和侧栏。六页均已落地。
+- **最新提交**　09aee98 新增 docs/interactive/{lifecycle,window,retrieval,graph,time,cost}.html 及 README、封面、侧栏入口。Chrome 断网 file:// 直开六页，各操作一个控件，390/1440px 无横溢、无页面异常。混合检索用本机导出的 fake 稀疏向量和并列顺序，重算点积、BM25 和 RRF。对照 Python 的 5 题 × 11 档门槛 × 3 种模式共 165 组，前五编号一致，分数误差不超过 1e-5。内容检查 65 篇、155 引用、154 SVG，0 错误。
+- **第一优先**　复核 Docsify 侧栏。静态文件已写入 6 条 HTML 链接，Chrome 在已有会话命中 .sidebar-nav a 后立即数链接，首页正文 7、封面 1、侧栏 0。尚不确定是缓存、异步时序还是解析，须在新会话等侧栏加载完检查 DOM 和 _sidebar.md 响应，必要时修复。实点三个入口、各页返回教材、页间切换，核对浅色深色和窄屏。再测删除与隔离、窗口动画和钉住、错边 PPR、时间边界和用量临界值。补测后跑全套、按路径提交并刷新交接。
+- **复测入口**　仓库根 python3 -m http.server 18764 --bind 127.0.0.1 --directory docs。进入 docs/outputs/lead/ 用 playwright-cli -s=memlead open --browser=chrome，再 run-code --filename=文件名。ranks.cjs 对照 retrieval-check.json，visual.cjs 查截图，handoff.cjs 做离线冒烟（最后会设断网，后续需恢复）。均为本地临时文件。
 - **本批证据**　507c247 重写第 3 章及四个脚本、运行说明，同步第 10 章开场与附录 A、D。fake 编号原样三组 12/12，去连字符后 dense、BM25、hybrid 各 12、1、5。混合召回 79.9%，单路向量 71.5%。按组装入 100 个估算 token，五条一组的召回从 100% 降至 57.1%（21 道有证据的题）。实测首次、后续延迟。已区分历史真实模型数据，本轮只用本机 CPU。
 - **验收**　四个脚本和 ch03 逐个通过，运行正文两段 Python、跨用户空查询、24 题融合分数和 2040 个装入边界检查。Ruff 检查与格式通过，pytest 408 passed，内容检查 65 篇、141 引用、154 SVG、0 错误。Chrome 1440/390px 验证第 3 章无横溢，13 处公式和 Mermaid 无错误，已实点环境准备链接。
-- **恢复路径**　环境 AGENT_MEM_EMBED_MODEL=fake，OPENAI_API_KEY 置空，AGENT_MEM_LEARN_DIR=$PWD/docs/outputs/lead/learn。用 uv run --no-sync python -m pytest -o addopts='' -q，旧 pytest 入口路径不对。临时产物 docs/outputs/lead/ 不提交。互动页验证期间保留本席的 127.0.0.1:18764 预览和 playwright-cli -s=memlead，验证后关闭。无本席定时任务、远端实验。
+- **恢复路径**　环境 AGENT_MEM_EMBED_MODEL=fake，OPENAI_API_KEY 置空，AGENT_MEM_LEARN_DIR=$PWD/docs/outputs/lead/learn。用 uv run --no-sync python -m pytest -o addopts='' -q，旧 pytest 入口路径不对。临时产物 docs/outputs/lead/ 不提交。本席 127.0.0.1:18764 预览及浏览器 memlead 已关闭。未创建任何 schedule 或定时任务，无待取消项，未操作远端长跑和监督进程。
 - **后续**　互动页完成再查第 5、9、10 章、各章依赖与跨章数据。上轮已完成 53bd72f 入门路线和主题修正、e67b267 第 8 章模拟打分与反思窗口修正。minimem/learn/lessons/ch03.py、ch08.py 的旧口径留给集成者，lead 不越界。
 
 ## 总体规划看板
