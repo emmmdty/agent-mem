@@ -5,12 +5,14 @@
 
 ## 最新交接
 
-- **时间和范围**　台北 2026-12-30 01:22。lead 在 main，本窗口从 5972edd 接棒，限 docs/ 和本交接区。08:30 开始收尾，09:00 前停止。保留独立分支，不合并、不推送、不动外部监督器。按块本地提交，继续推进到收尾提示。
+- **时间和范围**　台北 2026-12-30 05:00。lead 在 main，本窗口从 5972edd 接棒，限 docs/ 和本交接区。08:30 开始收尾，09:00 前停止。保留独立分支，不合并、不推送、不动外部监督器。按 04:57 最新指示每块验收后本地提交并刷新交接，继续推进到收尾提示。
 - **最新用户要求**　先动手看具体错例，再解释定义、实现、代价与出处。删空话，通读后再测。docs/interactive/ 下六个独立 HTML 已落地，内联 CSS/JS，无 CDN，可断网双击。首页、侧栏和封面均已接通。
 - **互动验收**　f1b9f6f 修复手动走到稳态后改参数未重算、8/1 刻度偏左和图标请求，修订检索错例。Chrome 新会话 _sidebar.md 返回 200 和 6 条链接，DOM 同为 6，旧会话的 0 条未复现。实点封面、正文、6 条侧栏及页内两套导航共 20 次，另实点全部 6 个回教材链接，标题正确。断网 file:// 直开六页，浅深色 × 7 种宽度共 84 组未发现横溢。实测换用户、更新、删除、播放与钉住。对照 Python 窗口 1386 组、图稳态 120 组、日期 5202 组、检索 165 组，另核算用量 6504 组，均通过。
 - **复测入口**　在根目录 python3 -m http.server 18764 --bind 127.0.0.1 --directory docs。在 docs/outputs/lead/ 下用 playwright-cli -s=memlead open --browser=chrome，再 run-code --filename=文件名。nav-check.cjs、routes.cjs、themes.cjs、features.cjs、ranks.cjs 分别测侧栏、实点、主题、边界和检索，gold.py 从根目录生成前三组 Python 对照。均为临时文件，不提交。
-- **环境和验收**　AGENT_MEM_EMBED_MODEL=fake，OPENAI_API_KEY 置空，AGENT_MEM_LEARN_DIR=$PWD/docs/outputs/lead/learn。uv run --no-sync ruff check . 和 format --check . 通过，uv run --no-sync python -m pytest -o addopts='' -q 为 408 passed。tools/check_content.py 65 篇、155 引用、154 SVG、0 错误。仓库 .venv 缺 matplotlib，改用系统 python 在 docs/outputs/lead/figtest/ 下运行根目录 tools/make_figures.py，生成 10 张 SVG，XML 可读且同名图在库。未测试真实模型、API、GPU。
-- **下一步**　正在复核第 5 章。旧正文与 ch05 课程称两组召回均 90.3%，fake 日志为 73.6% 与 72.2%，且雇主三条证据并未出现在示例前五。补记录截止日回放、逐题证据、失效与删除检查，再查第 9、10 章和各章依赖。上轮 507c247 第 3 章、53bd72f 入门路线、e67b267 第 8 章已完成。minimem/learn/lessons/ 的 ch03、ch05、ch08 旧口径留给集成者。
+- **环境和验收**　AGENT_MEM_EMBED_MODEL=fake，OPENAI_API_KEY 置空，AGENT_MEM_LEARN_DIR=$PWD/docs/outputs/lead/learn。uv run --no-sync ruff check . 和 format --check . 通过，uv run --no-sync python -m pytest -o addopts='' -q 为 408 passed。tools/check_content.py 65 篇、157 引用、154 SVG、0 错误。仓库 .venv 缺 matplotlib，改用系统 python 在 docs/outputs/lead/figtest/ 下运行根目录 tools/make_figures.py，生成 10 张 SVG，XML 可读且同名图在库。未测试真实模型、API、GPU。
+- **第 5 章**　cd8daa0 更新正文、两份脚本、运行说明和附录 D。回放后查 7/15，截止 7/19 是枫林小区，截止 7/20 是沿江花园。先写完再按记录日过滤得到空值。fake 图检索和时间层系数 1.0 均 73.6%，系数 0.6 为 72.2%，只有 q14 的 Recall@5 改变，离职通知 m04 掉出前五。仅 21 道有证据题则为 69.8% 和 68.3%。删除 m11 后仍能查昨日，清掉 m04 的派生事实仍留下失效原因断链。
+- **第 5 章复测**　两实验、正文代码、ch05 非交互流程和 exercises/02_time_decay/test_ex02.py 通过。独立核对 5202 组日期，更正、更新、倒序写入、重复来源反例通过。Chrome chapter.cjs 实测第 5 章浅深色 390/1440px、1 张 Mermaid、8 处折叠，点开时间页验证两次截止日结果、返回及跳转环境准备。
+- **下一步**　复查第 9、10 章和各章依赖。上轮 507c247 第 3 章、53bd72f 入门路线、e67b267 第 8 章已完成。minimem/learn/lessons/ 的 ch03、ch05、ch08 旧口径留给集成者，ch05 仍把 90.3% 说成固定结果。
 - **运行态**　本席本地预览 127.0.0.1:18764 和 memlead 浏览器正在使用，收尾关闭。未创建定时任务，无远端长跑。
 
 ## 总体规划看板
