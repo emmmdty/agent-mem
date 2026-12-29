@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 本次接续复核时间：2026-12-30 07:53（CST）
+- 当前状态与实际证据：分支 `swarm/exercises`，交接前工作树干净。`python3 exercises/run_all.py` 通过 12/12，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q` 为 49 passed，`git diff --check` 通过。无正在运行的本地长任务。
+- 未决项与下一步：未发现新功能缺口、并发漂移或失败实验。W3 继续保持关闭，不越界修改其他席位。收到新的 exercises 题目或明确授权后再增量修改。
+
 - 本次接续复核时间：2026-12-30 07:50（CST）
 - 当前状态与实际证据：分支 `swarm/exercises`，HEAD `afcca63`，工作树干净。`python3 exercises/run_all.py` 通过 12/12，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q` 为 49 passed，`git diff --check` 通过。无正在运行的 pytest、练习运行器或其他本地长任务。
 - 未决项与下一步：本次复核未发现新功能缺口、并发漂移或失败实验。W3 继续保持关闭，仅在收到新的 exercises 题目或明确授权后增量修改。
