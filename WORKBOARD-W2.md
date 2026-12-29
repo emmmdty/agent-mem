@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:47（Asia/Taipei）
+- 当前进展：完成发布候选最终闭合检查，仓库侧质量门槛全部通过，未发现需要修改的内容或资源。
+- 关键证据：`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过；`uv run python exercises/run_all.py` 的 4 个练习全部 PASS；章节 6 离线实验再次得到 30 次调用、4,744 个写入 token、约 1,105 次检索打平；章节 9 概念演示成功；manifest 33 项校验为 `hash_errors=0`；`git diff --check` 通过。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录和评论反馈仍需人工环境；第 9 章 GPU 编辑实验和在线 API 仍未运行。
+- 明确下一步：保持当前发布候选，进入人工上传流程时按 `wechat/PUBLISH_CHECKLIST.md` 做手机预览并用 manifest 核对版本；仓库侧等待外部反馈。
+
 - 本次轮换确认时间：2026-12-30 05:45（Asia/Taipei）
 - 当前进展：完成来源类型标记、图片文件和 README 配图模式的独立回归，发布候选资源状态稳定。
 - 关键证据：16 篇正文检测到 35 条实际 `http(s)` URL 行，未标记数为 0；`wechat/images/` 下 6 个 PNG 与 6 个 SVG 均可读，尺寸均为 1600×900；README 的 24 个配图模式匹配到 120 个文件，缺失模式数为 0。
