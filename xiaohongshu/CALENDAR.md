@@ -10,8 +10,8 @@
 | 2 | 追一条记录 | [04 改了取件点，为何还去旧柜？](agent-memory-series/04-lifecycle.md) | [05 同一句晚说一轮，怎么就忘了？](agent-memory-series/05-long-context.md) | [06 工单号少一横，为什么搜不到？](agent-memory-series/06-dense-bm25.md) |
 | 3 | 排查搜索错误 | [07 两榜都排第二，合并却第一？](agent-memory-series/07-rrf-trap.md) | [08 只知道负责人，怎么查项目成果？](agent-memory-series/08-multihop-graph.md) | [09 两位林青，怎么共用一个姓名节点？](agent-memory-series/09-entity-resolution.md) |
 | 4 | 追查旧信息 | [10 查不到了，数据还在吗？](agent-memory-series/10-invalidation.md) | [11 “可能搬家”怎么变成了“已搬”？](agent-memory-series/11-provenance.md) | [12 新来一条笔记，旧笔记也要改？](agent-memory-series/12-agentic.md) |
-| 5 | 给记忆留位置 | [13 又说一次“少糖”，要再记一条吗？](agent-memory-series/13-extract-update.md) | [14 明天要交周报，什么该一直看见？](agent-memory-series/14-memory-tiers.md) | [15 越总结越短，项目号去哪了？](agent-memory-series/15-paging.md) |
-| 6 | 复用与撤回 | [16 这次导表成功，下次能照搬吗？](agent-memory-series/16-skill-memory.md) | [17 助手何时该复盘？先算一笔分数](agent-memory-series/17-reflection-trigger.md) | [18 换了办公地点，要改模型吗？](agent-memory-series/18-parametric-vs-external.md) |
+| 5 | 给记忆留位置 | [13 又说一次“少糖”，要再记一条吗？](agent-memory-series/13-extract-update.md) | [14 翻出去年周报，验收单号去哪了？](agent-memory-series/14-memory-tiers.md) | [15 越总结越短，项目号去哪了？](agent-memory-series/15-paging.md) |
+| 6 | 复用与撤回 | [16 导入工号的步骤，怎么用到了件数上？](agent-memory-series/16-skill-memory.md) | [17 助手何时该复盘？先算一笔分数](agent-memory-series/17-reflection-trigger.md) | [18 白鹭组搬家后，怎么两栋楼都有它？](agent-memory-series/18-parametric-vs-external.md) |
 | 7 | 检验回答 | [19 命中答案关键词，为何还答不出？](agent-memory-series/19-metrics.md) | [20 只记了去程，回程几点起飞？](agent-memory-series/20-abstention.md) | [21 两个人都叫小林，助手会串单吗？](agent-memory-series/21-user-isolation.md) |
 | 8 | 选型与复盘 | [22 供应商的推荐，成了我的偏好？](agent-memory-series/22-memory-poisoning.md) | [23 做个读书助手，需要向量库吗？](agent-memory-series/23-no-vector-db.md) | [24 助手又答错了，该翻哪一章？](agent-memory-series/24-book-summary.md) |
 

@@ -13,8 +13,8 @@ import pytest
 from make_cards import IMG, Art, pages
 
 
-@pytest.mark.parametrize("number", [3, 8, 9, 10, 11, 12])
-def test_time_and_relation_cards(number):
+@pytest.mark.parametrize("number", list(check_examples.CHECKS))
+def test_post_against_example(number):
     check_examples.CHECKS[number]()
 
 
@@ -30,6 +30,12 @@ def test_time_and_relation_cards(number):
         (10, 5, "7 月 29 日", "7 月 30 日"),
         (11, 3, "1 → 0", "0 → 0"),
         (12, 5, "能 → 不能", "不能 → 能"),
+        (13, 4, "跳过 B → B → A", "跳过 B → B → B"),
+        (14, 4, "没有 P7", "有 P7"),
+        (15, 4, "XR-204 →", "XR-2049 →"),
+        (16, 4, "1/16", "1/15"),
+        (17, 5, "D、B、C", "B、C、D"),
+        (18, 5, "白鹭组 → 白鹭组", "不知道 → 白鹭组"),
         (19, 3, "1/2", "1"),
         (20, 5, "1/2", "0"),
         (23, 2, "无结果", "找到原句"),

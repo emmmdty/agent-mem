@@ -70,7 +70,7 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 
 | 查什么 | 对应来源 | 教学边界 |
 |---|---|---|
-| 为什么要先找旧值？ | 📄 Chhikara 等，[Mem0 论文初版的更新阶段](https://arxiv.org/html/2504.19413v1)（2026-12-30）。把候选事实与召回的旧记录一起交给模型，从 ADD、UPDATE、DELETE、NOOP 中选操作。 | [第 13 篇](../xiaohongshu/agent-memory-series/13-extract-update.md)用“以后少糖”和“这杯少糖”讲决策范围。教材模拟器只演示分支。 |
+| 为什么要先找旧值？ | 📄 Chhikara 等，[Mem0 论文初版的更新阶段](https://arxiv.org/html/2504.19413v1)（2026-12-30）。把候选事实与召回的旧记录一起交给模型，从 ADD、UPDATE、DELETE、NOOP 中选操作。 | [第 13 篇](../xiaohongshu/agent-memory-series/13-extract-update.md)用四条消息核对返回编号、原话和摘要。教材模拟器预设了后三次动作。 |
 | 为什么新版示例看不到 UPDATE 事件？ | 🏢 🕐 [开源版迁移说明](https://docs.mem0.ai/migration/oss-v2-to-v3)（2026-12-30）写明新版抽取为单次 ADD，移除了开源版原先的外部图存储集成。 | `add()` 返回哪些事件与是否能显式修改某条记录是两个问题。查调用时先记下安装版本。 |
 | 托管版也要自己接图存储吗？ | 🏢 🕐 [平台版迁移说明](https://docs.mem0.ai/migration/platform-v2-to-v3)（2026-12-30）把图记忆列为自动内建能力。 | 别把旧开源版的图配置复制给托管版。两页都是维护方说明，本次没有部署或测速。 |
 
@@ -99,6 +99,19 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 前两行的结果逐轮完全相同。要让两条路径出现差异，可以把上限调回 78。用 30 字符的短摘要重做，结果仍然止于 XR-2。用五条原文重做，完整编号又出现了。用上文同一条复算命令可验证这些结果，见输出中以 15 开头的行。
 
 这个对照只验证确定性的截取规则。八个关键词也没有覆盖全部原意。改用会重写句子的模型，需另存每轮文本，检查错写和新增内容，不能据此预测模型退化的方向或速度。
+
+### 本机对照，哪些字段要回头查
+
+从系列目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 13 14 15 16 17 18`。下面是[本机复算](../xiaohongshu/agent-memory-series/scripts/check_examples.py)里容易被表面结果掩盖的差异。只涉及教材的简化实现。
+
+| 第一眼看到的结果 | 多查一步 | 这组样例能说明什么 |
+|---|---|---|
+| [13](../xiaohongshu/agent-memory-series/13-extract-update.md) 跳过重复消息也返回了编号 | 核对原消息表。跳过 B 后只剩 A，改口 C 后 A 的摘要指向 C，表里仍只有 A。 | 有编号还要验证能否取回。这里只有四条预设消息，未查外部日志。 |
+| [14](../xiaohongshu/agent-memory-series/14-memory-tiers.md) 去年那条还能提回 | 归档前后按同一编号读内容。把“验收单 P7”移到逗号前，丢失的就换成“去年复盘”。 | 先查搜索是否包括归档，再核归档时保存了哪些字。 |
+| [15](../xiaohongshu/agent-memory-series/15-paging.md) 只差一位编号 | 同样五条原文，按 32 个字符截到 XR-204，33 个字符才得到 XR-2049。 | 只适用于这组原文和顺序。把上限开到 78 也找不回逗号后的“确认配料”。 |
+| [16](../xiaohongshu/agent-memory-series/16-skill-memory.md) “导出本月件数”原先没有命中 | 和预设的触发句只重合“导”，两句共 16 个不同的字。手动记一次成功，得分从 1/16 升至 2/16，越过 0.08。 | [代码](../minimem/skill.py)把重合比例乘以一加成功率。只有一个候选，记录成功没有实际执行导表。 |
+| [17](../xiaohongshu/agent-memory-series/17-reflection-trigger.md) 写出摘要后累计分归零 | 只多写一条 10 分记录，第二轮的来源仍包含首轮的两条旧记录。 | 查来源编号能发现窗口重叠。相同内容在两份摘要中出现，不足以当作两份独立证据。 |
+| [18](../xiaohongshu/agent-memory-series/18-parametric-vs-external.md) 白鹭组查到西楼 | 再问东楼名单，最后把登记过的“办公地点”换成“办公地址”。 | 旧名单和问法别名要分别检查。这次只改事实表，不涉及模型权重。 |
 
 ## 复核教材的入口
 

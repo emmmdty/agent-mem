@@ -523,17 +523,32 @@ def preference():
     )
     store = AgenticMemory(llm=llm, embedder=get_embedder("fake"), link_threshold=-1.0)
     user = "林"
-    original = store.add(inputs[0], user_id=user)
-    store.add(inputs[1], user_id=user)
+    messages = [MemoryItem(text) for text in inputs]
+    labels = {item.id: letter for item, letter in zip(messages, "ABCD", strict=True)}
+    rows = [("后续动作", "返回编号", "库里只剩")]
+    original = store.add(messages[0], user_id=user)
+    assert original == messages[0].id
+
+    def apply_action(action, message):
+        returned = store.add(message, user_id=user)
+        (saved,) = store.all(user_id=user)
+        rows.append((f"{action} {labels[message.id]}", labels[returned], labels[saved.id]))
+        return returned
+
+    skipped = apply_action("跳过", messages[1])
+    assert skipped == messages[1].id and store.note_of(skipped) is None
     assert [i.id for i in store.all(user_id=user)] == [original]
-    updated = store.add(inputs[2], user_id=user)
-    assert updated == original
+    updated = apply_action("更新", messages[2])
+    assert updated == original and [i.id for i in store.all(user_id=user)] == [original]
     (hit,) = store.search("糖度", user_id=user)
     assert hit.content == inputs[0] and hit.debug["summary"] == inputs[2]
-    withdrawal = store.add(inputs[3], user_id=user)
+    assert store.note_of(original).source_episode == messages[2].id
+    withdrawal = apply_action("撤回", messages[3])
     assert [d.action for d in store.decisions] == ["ADD", "NOOP", "UPDATE", "DELETE"]
     assert withdrawal != original and store.note_of(original) is None
     assert [(i.id, i.content) for i in store.all(user_id=user)] == [(withdrawal, inputs[3])]
+    check_table(13, 4, rows)
+    print("13 跳过 B 会返回 B 的编号。更新后 A 的笔记来源指向 C，原消息表里仍只有 A")
     print("13 预设动作，重复不增行，更新后原文少糖、摘要无糖，删除后仅剩撤回请求")
 
 
@@ -548,13 +563,15 @@ def weekly_report():
         stamp = datetime(year, 3, 4, tzinfo=timezone.utc)
         return MemoryItem(text, created_at=stamp, metadata={"layer": layer})
 
-    for summarize in (True, False):
+    rows = [["默认搜索"], ["加查归档"], ["提回常驻层"]]
+    reordered = "验收单 P7，去年复盘。"
+    for summarize, source in [(True, old), (False, old), (True, reordered)]:
         store = LayeredMemory(
             recall_capacity=1, archival_summarize=summarize, embedder=get_embedder("fake")
         )
 
         rule = store.add(item(task, 2026, "core"), user_id=user)
-        last_year = store.add(item(old, 2025, "recall"), user_id=user)
+        last_year = store.add(item(source, 2025, "recall"), user_id=user)
         assert store.layer_of(last_year, user_id=user) == "recall"
         current = store.add(item("本周验收单 P8。", 2026, "recall"), user_id=user)
         assert store.layer_of(last_year, user_id=user) == "archival"
@@ -565,16 +582,26 @@ def weekly_report():
         query = "去年验收单"
         hits = store.search(query, user_id=user, k=3)
         assert {h.item.id for h in hits} == {rule, current}
+        if source == old:
+            rows[0].append("未返回" if all(h.item.id != last_year for h in hits) else "已返回")
         hits = store.search(query, user_id=user, k=3, include_archival=True)
         assert {h.item.id for h in hits} == {rule, current, last_year}
         archived = next(h for h in hits if h.item.id == last_year)
-        expected = "去年复盘" if summarize else old
+        expected = source.split("，")[0] if summarize else source
         assert archived.content == expected and archived.debug["summarized"] == int(summarize)
         assert store.core_context(user_id=user) == f"- {task}"
         store.promote(last_year, user_id=user)
         assert store.core_context(user_id=user).splitlines() == [f"- {expected}", f"- {task}"]
+        promoted = next(i for i in store.all(user_id=user) if i.id == last_year)
+        assert store.layer_of(last_year, user_id=user) == "core" and promoted.content == expected
+        if source == reordered:
+            print(f"14 只把单号移到逗号前，提回后读到“{promoted.content}”")
+            continue
+        for row, content in zip(rows[1:], (archived.content, promoted.content), strict=True):
+            row.append("有 P7" if "P7" in content else "没有 P7")
         state = "开启" if summarize else "关闭"
         print(f"14 归档摘要{state}，提回常驻层后读到“{expected}”")
+    check_table(14, 4, [("操作", "开归档摘要", "关归档摘要"), *rows])
 
 
 def summary():
@@ -615,11 +642,17 @@ def summary():
 
     restored = summarize([chain[-1]], max_chars=78)
     assert restored == chain[-1] and "XR-2049" in direct[0]
+    assert "确认配料" in "".join(original) and "确认配料" not in direct[0]
+    rows = [("字符上限", "编号片段", "命中关键词")]
+    for limit in (30, 32, 33):
+        excerpt = summarize(original, max_chars=limit)
+        rows.append((limit, excerpt.split()[-1], f"{coverage(excerpt)[0]}/{len(demo['PROBES'])}"))
+    check_table(15, 4, rows)
     print("15 把上限调回 78，只读短摘要仍是 XR-2，重读原件能取回 XR-2049")
 
 
 def import_skill():
-    from minimem.skill import SkillMemory
+    from minimem.skill import SkillMemory, _tokenize
 
     spec = {
         "name": "保留编号",
@@ -633,19 +666,37 @@ def import_skill():
     user = "林"
     skill = store.distill_skill(["员工编号按文本导入", "核对 0017"], user_id=user)
     assert skill is not None and skill.trigger == spec["trigger"]
+    trigger = set(_tokenize(skill.trigger))
+    rows = [("新任务", "重合字占比", "选中技能")]
     for task, found in [
         ("导入固定宽度的员工编号", True),
         ("导入位数不固定的员工编号", True),
         ("导入本月件数", True),
+        ("导出本月件数", False),
         ("统计本月件数", False),
     ]:
-        assert store.find_skill(task, user_id=user) is (skill if found else None)
+        chosen = store.find_skill(task, user_id=user)
+        assert chosen is (skill if found else None)
+        if task.endswith("本月件数"):
+            query = set(_tokenize(task))
+            overlap, total = len(trigger & query), len(trigger | query)
+            assert (overlap / total > 0.08) == found
+            rows.append((task, f"{overlap}/{total}", "是" if chosen else "否"))
         print(f"16 {task}，{'命中保留编号' if found else '未命中'}")
+    check_table(16, 4, rows)
     incomplete = skill.render(列名="工号")
     assert "把工号按文本读入" in incomplete and "{位数}" in incomplete
     complete = skill.render(列名="工号", 位数="4")
     assert "核对每个编号有4位" in complete and "0017" not in complete
     assert skill.uses == 0
+    # 只改使用记录，任务、触发句和候选数量不变。
+    query = set(_tokenize("导出本月件数"))
+    base = len(trigger & query) / len(trigger | query)
+    assert base == 0.0625 and skill.success_rate == 0
+    store.record_use(skill.sid, user_id=user, success=True)
+    assert base * (1 + skill.success_rate) == 0.125
+    assert store.find_skill("导出本月件数", user_id=user) is skill
+    print("16 手动记一次成功，导出本月件数从 0.0625 升至 0.125，改为命中保留编号")
     print("16 漏填位数时保留占位符，填入 4 后只生成步骤文本，未操作表格")
 
 
@@ -670,7 +721,10 @@ def reflection():
             notes = store.maybe_reflect(user_id=user)
             if total < 10:
                 assert not notes
-        labels = [f"{text}，加 {score} 分" for text, score in events]
+        labels = [
+            f"{letter} {text}，加 {score} 分"
+            for letter, (text, score) in zip("ABC", events, strict=True)
+        ]
         check_scale(17, labels, scores, store.reflect_threshold)
         if size == 2:
             assert not notes and store.should_reflect(user_id=user)
@@ -685,10 +739,43 @@ def reflection():
         remaining = store.stats(user_id=user)["累积重要性"]
         print(f"17 同样达到 10 分，窗口 {size} 条，产出 {len(notes)} 条，累计分剩 {remaining}")
 
+        if size == 3:
+            check_next_reflection(store, user, ids, note)
+
+
+def check_next_reflection(store, user, ids, note):
+    # 第二次达标只需加一条，窗口里仍有旧记录。
+    fourth = MemoryItem("新表导入成功", kind="event", metadata={"importance": 10})
+    ids.append(store.add(fourth, user_id=user))
+    (second,) = store.maybe_reflect(user_id=user)
+    assert second.metadata["derived_from"] == ids[1:]
+    assert store.stats(user_id=user)["累积重要性"] == 0
+    by_id = dict(zip(ids, "ABCD", strict=True))
+    by_text = {i.content: by_id[i.id] for i in store.all(user_id=user) if i.id in by_id}
+    rows = [("窗口上限 3", "原始顺序", "摘要顺序")]
+    for label, result in [("第一轮", note), ("第二轮", second)]:
+        sources = [by_id[i] for i in result.metadata["derived_from"]]
+        summary = [by_text[t] for t in result.content.removeprefix("近期要点：").split("；")]
+        rows.append((label, "、".join(sources), "、".join(summary)))
+    common = [
+        "、".join(sorted(set(a.split("、")) & set(b.split("、"))))
+        for a, b in zip(rows[1][1:], rows[2][1:], strict=True)
+    ]
+    check_table(17, 5, [*rows, ("两轮共用", *common)])
+    print("17 只多写 D 一条，第二轮来源为 B、C、D，摘要按 D、B、C 排列")
+
 
 def office_move():
     # 只操作教材的事实表。别名与反向关系均手工指定，未修改模型权重。
     toy = run_path(str(DOCS / "chapter9/code/02_why_editing_is_hard.py"))["ToyModel"]
+    rows = [("操作", "东楼有谁", "西楼有谁")]
+
+    def occupants(model, action):
+        return (
+            action,
+            *(model.ask(building, "入驻组").strip("（）") for building in ("东楼", "西楼")),
+        )
+
     for add_reverse in (False, True):
         model = toy(
             facts={
@@ -710,14 +797,18 @@ def office_move():
         west = model.ask("西楼", "入驻组")
         assert west == ("白鹭组" if add_reverse else "（不知道）")
         action = "补上西楼名单" if add_reverse else "只改办公楼"
+        rows.append(occupants(model, action))
         print(f"18 {action}，西楼查到{west}，东楼仍是白鹭组")
         if add_reverse:
             del model.facts["东楼", "入驻组"]
             assert model.ask("东楼", "入驻组") == "（不知道）"
             assert model.ask("西楼", "入驻组") == "白鹭组"
             assert model.ask("白鹭组", "办公地点") == "西楼"
+            assert model.ask("白鹭组", "办公地址") == "（不知道）"
             assert model.ask("青鸟组", "办公楼") == "南楼"
+            rows.append(occupants(model, "再删东楼行"))
             print("18 再删东楼旧名单，东楼答不知道，西楼仍是白鹭组，青鸟组仍在南楼")
+    check_table(18, 5, rows)
 
 
 def evaluation():
