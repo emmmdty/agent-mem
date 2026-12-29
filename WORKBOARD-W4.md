@@ -2,6 +2,7 @@
 
 ## 最新交接
 
+- 本次轮换确认时间 2026-12-30 01:44:27 +08。
 - 时间 2026-12-30 01:43 +08，swarm/xhs。
 - 监督交接 已暂停新任务。本席 swarm-xhs 的 lead，分支 swarm/xhs，接 0fbd3f2。第 13 篇改用四句糖度偏好演示真实存储行为，更新稿件、03/05/06 图、PUBLISH.md 与 scripts/check_examples.py。放宽候选阈值至 -1 并用 ScriptedLLM 预设动作，NOOP 未增行，UPDATE 后原话少糖而摘要无糖，DELETE 后旧编号移除、新编号保留撤回请求。未测真实模型。仅改 W4，不改 minimem。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图、1503 文本）、python3 scripts/publish.py --png 和 --png --check（216 项）均通过。复看第 13 篇三张缩图。根 python3 tools/check_content.py 为 69 篇 590 引用 154 SVG 0 错。未创建 schedule 或定时任务，无待取消项，浏览器和本地验证均结束，无远端实验，未 push。
