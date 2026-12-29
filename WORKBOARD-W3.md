@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 本次接棒复核时间：2026-12-30 07:18（CST）
+- 当前状态：分支 `swarm/exercises`，HEAD `7bc9f95`，复核前工作树干净。发布前验收全部通过：练习总入口 12/12，专项回归 47 passed（invariants=30、library=17），全仓 `uv run --extra graph --extra dev pytest -q`、Ruff、格式检查、内容引用检查（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。
+- 未发现新的功能未决项、代码漂移或正在运行的本地实验。W3 练习增量可交付，继续保持收口。
+
 - 本次接棒复核时间：2026-12-30 07:15（CST）
 - 当前状态：分支 `swarm/exercises`，HEAD `944a62e`，复核前工作树干净。新增 4 个边界语义回归，专项回归现为 47 passed（invariants=30、library=17），练习总入口 12/12 通过，全仓测试、Ruff、格式检查和 `git diff --check` 均通过。
 - 未发现实现缺陷或正在运行的本地实验。新增测试锁定空 gold、无标签反思、超长写入和空投毒占比的既有行为，不改变 solution。W3 继续保持收口。
