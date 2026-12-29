@@ -38,7 +38,7 @@
 
 3. _From Human Memory to AI Memory: A Survey on Memory Mechanisms in the Era of LLMs_. arXiv:2504.15965 (2025). —— 人类记忆到 AI 记忆的映射视角。读它时请对照第 1 章 1.5 节关于「心理学四分法在代码里大多只是标签」的讨论。
 
-4. Li, Z., et al. _MemOS: A Memory OS for AI System_. arXiv:2507.03724 (2025)；短文版 _MemOS: An Operating System for Memory-Augmented Generation (MAG)_, arXiv:2505.22101. —— 提出 MemCube 抽象，把明文/激活/参数三类记忆统一封装。⚠️ 注意与 MemoryOS 是不同项目（见第 7 章 7.1 节）。
+4. Li, Z., et al. _MemOS: A Memory OS for AI System_. arXiv:2507.03724 (2025)；短文版 _MemOS: An Operating System for Memory-Augmented Generation (MAG)_, arXiv:2505.22101. —— 提出 MemCube 抽象，把明文/激活/参数三类记忆统一封装。⚠️ 注意与 MemoryOS 是不同项目（见第 7 章 7.2 节）。
 
 ---
 
@@ -136,14 +136,11 @@
 
 ⭐ **23. Packer, C., et al. _MemGPT: Towards LLMs as Operating Systems_. arXiv:2310.08560.**
 
-> **为什么必读**：core / recall / archival 三层与 self-editing memory blocks 的出处。
-> 读它时请带着第 7 章 7.2 节的问题：**OS 隐喻里哪些是机制、哪些是叙事**。
-> 答案是：self-editing memory blocks 与异步 ingestion 是实打实的机制，其余主要是类比。
-> 产品化为 Letta。首次出现：第 7 章 7.1 节。
+> 📄 对照 [图 3 和第 2.2 节](https://arxiv.org/pdf/2310.08560#page=3)，看主上下文与外部存储怎样交换信息。第 7 章 7.2 节把这套读写机制与 MiniMem 的三层换页分开讲。
 
 ### 选读
 
-24. MemoryOS —— 分层 STM/MTM/LPM 与热度换页。⚠️ 与 MemOS 是**不同项目**。
+24. 📄 [Memory OS of AI Agent](https://arxiv.org/pdf/2506.06326#page=4)，arXiv:2506.06326。第 3.3 节式 4 按段计算热度，考虑检索次数、对话页数和时间衰减。另一个项目 [MemOS](https://arxiv.org/pdf/2507.03724#page=14) 在第 4.2 节介绍 MemCube。
 
 ---
 

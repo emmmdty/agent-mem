@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 318" role="img" aria-labelledby="title desc">
+  <title id="title">反复摘要时，八段文字还剩几段？</title>
+  <desc id="desc">两组第一轮从八段降到五段，前三轮重合。固定上限组保持五段。递减组第四轮降至三段，第五轮剩两段。</desc>
+  <rect width="540" height="318" rx="16" fill="#f5f8fb"/>
+  <g font-family="system-ui, sans-serif" fill="#183247">
+    <text x="24" y="38" font-size="22" font-weight="700">八段文字还剩几段？</text>
+    <text x="512" y="37" text-anchor="end" font-size="17">按完整子串计数</text>
+    <path d="M46 76H406 M46 145H406 M46 214H406 M46 260H406" stroke="#c7d4de" fill="none"/>
+    <g font-size="17" text-anchor="end">
+      <text x="32" y="82">8</text><text x="32" y="151">5</text>
+      <text x="32" y="220">2</text><text x="32" y="266">0</text>
+    </g>
+    <g fill="none" stroke-linejoin="round" stroke-width="4">
+      <path d="M46 76L118 145H262" stroke="#384e63"/>
+      <path d="M262 145H406" stroke="#00776e"/>
+      <path d="M262 145L334 191L406 214" stroke="#af491c" stroke-dasharray="9 5"/>
+    </g>
+    <g fill="#384e63">
+      <circle cx="46" cy="76" r="6"/><circle cx="118" cy="145" r="6"/>
+      <circle cx="190" cy="145" r="6"/><circle cx="262" cy="145" r="6"/>
+      <text x="190" y="125" font-size="17" text-anchor="middle">前三轮重合</text>
+    </g>
+    <g fill="#00776e">
+      <circle cx="334" cy="145" r="6"/><circle cx="406" cy="145" r="6"/>
+      <text x="421" y="151" font-size="18" font-weight="700">固定 5 段</text>
+    </g>
+    <g fill="#af491c">
+      <path d="M334 183l8 8-8 8-8-8z M406 206l8 8-8 8-8-8z"/>
+      <text x="338" y="178" font-size="17">3</text>
+      <text x="421" y="220" font-size="18" font-weight="700">递减 2 段</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="46" y="291">原文</text><text x="118" y="291">1</text>
+      <text x="190" y="291">2</text><text x="262" y="291">3</text>
+      <text x="334" y="291">4</text><text x="406" y="291">5</text>
+      <text x="470" y="291">轮次</text>
+    </g>
+  </g>
+</svg>
