@@ -29,13 +29,23 @@ class Card:
     title: str
     lines: list[str]
     note: str
+    icons: tuple[str, ...] = ()
 
 
 def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
     sections = re.split(r"^## (.+)\n", path.read_text(encoding="utf-8"), flags=re.M)
     post = dict(zip(sections[1::2], (s.strip() for s in sections[2::2]), strict=True))
     post["标题"] = sections[0].strip().split("｜", 1)[1]
-    for key in ("正文", "封面文案", "发布顺序", "标签", "出处与延伸", "评论区问题", "图解脚本"):
+    for key in (
+        "栏目",
+        "正文",
+        "封面文案",
+        "发布顺序",
+        "标签",
+        "出处与延伸",
+        "评论区问题",
+        "图解脚本",
+    ):
         if not post.get(key):
             raise ValueError(f"{path.name} 缺少 {key}")
     cards = []
@@ -45,7 +55,16 @@ def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
         target = IMG / f"{path.stem}-{i:02d}{suffix}.svg"
         if link != f"[{i:02d}](images/{target.name})":
             raise ValueError(f"{path.name} 图序有误 {link}")
-        cards.append(Card(target, kind, title, diagram.split("<br>"), note))
+        lines = diagram.split("<br>")
+        icons = ()
+        if i == 1:
+            # “问·说过了”中的“问”只选择图标，读屏说明和发布文本只保留标签。
+            parts = [line.partition("·") for line in lines]
+            if any(not icon.strip() or not label.strip() for icon, _, label in parts):
+                raise ValueError(f"{path.name} 封面每项需写 图标·标签")
+            icons = tuple(icon.strip() for icon, _, _ in parts)
+            lines = [label.strip() for _, _, label in parts]
+        cards.append(Card(target, kind, title, lines, note, icons))
     if len(cards) != 6 or cards[0].kind != "封面" or cards[-1].kind != "清单":
         raise ValueError(f"{path.name} 需要封面、四张解说和清单")
     if cards[0].title.replace("<br>", "") != post["标题"] or cards[0].note != post["封面文案"]:
@@ -111,14 +130,14 @@ class Art:
         # 三个标签分别放在转折前、转折处和转折后。
         self.rect(70, 695, 940, 513, INK, 40)
         self.line(215, 917, 865, 917, "#99beff", 7)
-        for j, s in enumerate(self.card.lines):
+        for j, (icon, label) in enumerate(zip(self.card.icons, self.card.lines, strict=True)):
             x = 225 + j * 315
             if j:
                 self.line(x - 176, 899, x - 154, 917, WHITE)
                 self.line(x - 176, 935, x - 154, 917, WHITE)
             self.circle(x, 917, 102, BLUE if j == 1 else "#243f66")
-            self.symbol(x, 917, s.split("·")[0])
-            self.text(x, 1112, s.split("·")[1], 50, 275, WHITE, 700, "middle")
+            self.symbol(x, 917, icon)
+            self.text(x, 1112, label, 50, 275, WHITE, 700, "middle")
         self.text(72, 1330, "从零开始学 Agent 记忆", 38, 650, INK, 700)
         self.text(1008, 1330, "向左滑动  →", 36, 300, TEXT, 700, "end")
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
 <title>搜编号和搜意思，用同一招吗？</title>
-<desc>问·读问题。查·分两路。表·比漏项。用两道工单题看 BM25 和向量检索</desc>
+<desc>读问题。分两路。比漏项。用两道工单题看 BM25 和向量检索</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   06   检索</text>
