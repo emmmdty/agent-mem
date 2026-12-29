@@ -104,6 +104,11 @@ def test_each_exercise_test_has_standalone_main_guard():
         assert has_main_guard, f"{test_file} 缺少可独立运行的 __main__ 入口"
 
 
+def test_exercise_test_scripts_declare_offline_mode():
+    for test_file in sorted(ROOT.glob("*/test_ex*.py")):
+        assert test_file.read_text().splitlines()[0] == "# offline-ok"
+
+
 def _public_api(source: str) -> dict[str, set[str]]:
     tree = ast.parse(source)
     api: dict[str, set[str]] = {
