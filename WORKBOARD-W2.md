@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 04:46（Asia/Taipei）
+- 正在做什么：完成第一批可运行性验收，覆盖离线练习、代码风格和全量测试。
+- 已完成+证据：实际运行 `uv run python exercises/run_all.py`，4 个练习全部 PASS；`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。
+- 未决项：公众号后台上传、真实手机编辑器预览和评论区反馈仍需要外部人工操作。
+- 下一步：继续做合并 HTML 的双视口验收和图片资源复核。
+
 - 本次轮换确认时间：2026-12-30 04:42（Asia/Taipei）
 - 正在做什么：复核发布清单中的可复制命令，修正一个换行转义问题。
 - 已完成+证据：`wechat/PUBLISH_MANIFEST.md` 的 `sha256sum` 命令已改为单反斜杠续行。实际执行后输出 33 行，逐项哈希复核结果为 `manifest_entries=33 hash_errors=0`。修复提交为 `191b381`，工作树保持干净。
