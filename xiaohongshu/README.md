@@ -35,6 +35,8 @@ PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24
 
 换成其他篇号可单独运行。第 03、08、09、10、11 篇需要教材的 `graph` 依赖。装好这些依赖的环境可运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py` 复算全部 24 篇。脚本只核对指定输入下的本机结果。手设向量、预设决策和事实表的模拟结果不能用来估计真实模型的表现。
 
+改过刻度图后，先运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 05 10 15 17`。脚本会逐行核对稿件里的标签、分子和分母。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。
+
 ## 导出发布包
 
 [八周日历](CALENDAR.md) 列出全部 24 篇。[发布稿](PUBLISH.md) 可逐篇复制标题、正文、互动问题和标签，点图号预览。日历只建议顺序，不会自动发布。

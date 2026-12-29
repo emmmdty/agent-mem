@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from runpy import run_path
 
+from make_cards import pages
+
 from minimem import BufferMemory, MemoryItem
 from minimem.agentic import AgenticMemory
 from minimem.utils.bm25 import BM25, tokenize
@@ -20,6 +22,21 @@ from minimem.vector import VectorMemory, reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
 PREFERENCE, ORDER = "以后别放香菜。", "上次点了牛肉面。"
+
+
+def check_scale(number, labels, counts, total):
+    """按行比较原始计数，不能把 1/2 和 2/4 当成同一组实验。"""
+    _, path, _, cards = next(pages([number]))
+    scales = [card for card in cards if card.kind == "刻度"]
+    if len(scales) != 1:
+        raise ValueError(f"{path.name} 需要一张刻度图，实际有 {len(scales)} 张")
+    card = scales[0]
+    expected = [f"{label} → {n}/{total}" for label, n in zip(labels, counts, strict=True)]
+    if len(card.lines) != len(expected):
+        raise ValueError(f"{card.path.name} 应有 {len(expected)} 行刻度，实有 {len(card.lines)} 行")
+    for i, (line, result) in enumerate(zip(card.lines, expected, strict=True), 1):
+        if line != result:
+            raise ValueError(f"{card.path.name} 刻度第 {i} 行，稿件「{line}」，实测「{result}」")
 
 
 def menu_results(store, query, user="周"):
@@ -156,6 +173,7 @@ def window():
     assert len(messages) == 40 and demo["BUDGET"] == 260
     target = messages[2]
     assert "过敏" in target
+    trials = []
     for position, expected in [(3, [False, True, True]), (4, [False, False, True])]:
         if position == 4:
             messages[2], messages[3] = messages[3], messages[2]
@@ -164,7 +182,10 @@ def window():
             for p in ("recent", "sink", "pinned")
         ]
         assert found == expected, found
+        trials.append(found)
         print(f"05 第 {position} 轮，最近 / 开头 / 固定 {found}")
+    counts = [sum(column) for column in zip(*trials, strict=True)]
+    check_scale(5, ["只留最近", "固定开头三条", "按关键词固定"], counts, len(trials))
     messages[3] = "花生我碰不得"
     assert all(
         item.content != messages[3]
@@ -282,14 +303,20 @@ def purge():
         assert len(hits) == 3
         return [h.item.id for h in hits]
 
-    (fact,) = remaining()
+    before = remaining()
+    (fact,) = before
     assert (fact.predicate, fact.object, fact.valid_to) == ("过敏原", "花生", None)
     assert rid in search_ids()
     store.delete(rid, user_id=user)
     assert rid not in search_ids()
     assert rid not in {item.id for item in store.all(user_id=user)}
-    assert len(remaining()) == 1 and remaining()[0].valid_to is not None
-    assert store.purge_facts_of(rid, user_id=user) == 1 and not remaining()
+    after = remaining()
+    assert len(after) == 1 and after[0].valid_to is not None
+    assert store.purge_facts_of(rid, user_id=user) == 1
+    purged = remaining()
+    assert not purged
+    counts = [len(before), len(after), len(purged)]
+    check_scale(10, ["操作前", "执行 delete 后", "再清除派生事实"], counts, len(before))
     print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
 
 
@@ -416,7 +443,8 @@ def summary():
     original = demo["ORIGINAL"]
     summarize = demo["summarize_by_rule"]
     coverage = demo["coverage"]
-    assert len(original) == 5 and coverage("\n".join(original))[0] == 8
+    original_hits = coverage("\n".join(original))[0]
+    assert len(original) == 5 and original_hits == len(demo["PROBES"]) == 8
 
     def repeated(limits):
         current = original
@@ -433,6 +461,12 @@ def summary():
     assert chain == direct and chain[-1].endswith("XR-2")
     counts = [coverage(s)[0] for s in chain]
     assert counts == [5, 5, 5, 3, 2]
+    labels = [
+        "原文",
+        f"第 1 轮，上限 {limits[0]} 字符",
+        f"第 {len(limits)} 轮，上限 {limits[-1]} 字符",
+    ]
+    check_scale(15, labels, [original_hits, counts[0], counts[-1]], len(demo["PROBES"]))
     print("15 原文 8 个关键词，逐轮缩短后", counts, "每轮都与原文直接压到同上限的结果相同")
     for limit, expected, suffix in [(78, 5, "XR-2049"), (30, 2, "XR-2")]:
         fixed = repeated([limit] * 5)
@@ -486,15 +520,19 @@ def reflection():
             reflect_threshold=10, max_reflect_window=size, embedder=get_embedder("fake")
         )
         ids = []
+        scores = []
         for (text, score), total in zip(events, (3, 8, 10), strict=True):
             event = MemoryItem(text, kind="event", metadata={"importance": score})
             ids.append(store.add(event, user_id=user))
-            assert store.stats(user_id=user)["累积重要性"] == total
+            scores.append(store.stats(user_id=user)["累积重要性"])
+            assert scores[-1] == total
             assert store.should_reflect(user_id=user) == (total >= 10)
             assert not store.should_reflect(user_id="林")
             notes = store.maybe_reflect(user_id=user)
             if total < 10:
                 assert not notes
+        labels = [f"{text}，加 {score} 分" for text, score in events]
+        check_scale(17, labels, scores, store.reflect_threshold)
         if size == 2:
             assert not notes and store.should_reflect(user_id=user)
             assert store.stats(user_id=user)["累积重要性"] == 10

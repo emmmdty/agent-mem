@@ -194,8 +194,17 @@ class Art:
                 self.text(116, y + 182, value, 64, 840, INK, 800)
                 self.text(116, y + 274, reason, 45, 840, MUTED)
         elif kind == "刻度":
-            for j, (label, value) in enumerate(rows):
+            for j, line in enumerate(self.card.lines):
+                label, _, value = line.partition(" → ")
+                where = f"{self.card.path.name} 刻度第 {j + 1} 行「{line}」"
+                if not label.strip() or not re.fullmatch(r"[0-9]+/[0-9]+", value):
+                    raise ValueError(f"{where} 需写成 标签 → 次数/总数")
                 num, den = map(int, value.split("/"))
+                if den == 0 or num > den:
+                    raise ValueError(f"{where} 总数须为正，次数不能超过总数")
+                block_width = 924 // den - 10
+                if block_width <= 0:
+                    raise ValueError(f"{where} 格数过多，色块宽度须为正")
                 y = 453 + j * 244
                 self.text(77, y, label, 50, 650, INK, 700)
                 self.text(1000, y, value, 62, 240, TEXT, 800, "end")
@@ -203,7 +212,7 @@ class Art:
                     self.rect(
                         78 + 924 * k // den,
                         y + 45,
-                        924 // den - 10,
+                        block_width,
                         61,
                         BLUE if k < num else "#d5deea",
                         9,
