@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:05（Asia/Taipei）
+- 正在做什么：继续做发布候选的仓库内审计，确认交接元数据和清单命令没有漂移。
+- 已完成+证据：当前 HEAD 为 `6e418f6`，工作树干净。按 `wechat/PUBLISH_MANIFEST.md` 原样执行 `sha256sum`，33 项全部匹配；16 篇正文的本地 Markdown 锚点扫描为 0 个断链，正文共 26 个本地链接、8 个图片链接和 5 个外部链接。根 `WORKBOARD.md` 仍是全项目旧看板，W2 的发布候选记录已在本文件维护，本轮未改其他工作流文件。
+- 未决项：公众号后台上传、真实手机编辑器预览、评论反馈和 GPU 重跑仍受外部环境限制。
+- 下一步：若没有新的内容或版本变更，直接按 `wechat/PUBLISH_CHECKLIST.md` 做人工上传和手机预览；仓库侧不再重复生成产物。
+
+
 - 本次轮换确认时间：2026-12-30 05:01（Asia/Taipei）
 - 正在做什么：接棒后复核发布候选、离线实验和可发布资源状态。
 - 已完成+证据：当前分支 `swarm/wechat`，HEAD 为 `d63d7ea`，复核前后工作树均干净。重新运行 `docs/chapter6/code/02_cost_and_failure.py`，得到 30 次调用、4,744 个写入 token、约 1,105 次检索打平；`docs/chapter9/code/02_why_editing_is_hard.py` 和 `exercises/run_all.py` 均通过。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。16 篇正文的本地链接、Python 代码路径和一级标题扫描均为 0 个错误；6 个 PNG 和 6 个 SVG 均可读，PNG 与 SVG 尺寸为 1600×900；manifest 33 项哈希复核通过。
