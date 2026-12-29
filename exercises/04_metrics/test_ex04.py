@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/04_metrics/test_ex04.py
+问题：验证召回率、MRR 和拒答准确率。
+预计耗时：少于 1 秒。
+"""
+
 from __future__ import annotations
 
 import sys

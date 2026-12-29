@@ -106,7 +106,10 @@ def test_each_exercise_test_has_standalone_main_guard():
 
 def test_exercise_test_scripts_declare_offline_mode():
     for test_file in sorted(ROOT.glob("*/test_ex*.py")):
-        assert test_file.read_text().splitlines()[0] == "# offline-ok"
+        source = test_file.read_text()
+        assert source.splitlines()[0] == "# offline-ok"
+        for marker in ("运行：", "问题：", "预计耗时："):
+            assert marker in source, f"{test_file} 缺少模块说明字段 {marker}"
 
 
 def _public_api(source: str) -> dict[str, set[str]]:

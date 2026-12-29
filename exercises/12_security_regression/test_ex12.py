@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/12_security_regression/test_ex12.py
+问题：验证写入过滤、投毒占比和成本统计。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

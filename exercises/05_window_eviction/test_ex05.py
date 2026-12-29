@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/05_window_eviction/test_ex05.py
+问题：验证 recent、sink 和 pinned 窗口策略。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

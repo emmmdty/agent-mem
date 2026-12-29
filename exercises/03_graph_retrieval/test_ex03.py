@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/03_graph_retrieval/test_ex03.py
+问题：验证关系图的一跳和两跳检索。
+预计耗时：少于 1 秒。
+"""
+
 from __future__ import annotations
 
 import sys

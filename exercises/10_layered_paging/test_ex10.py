@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/10_layered_paging/test_ex10.py
+问题：验证 core、recall、archival 分层和显式回捞。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

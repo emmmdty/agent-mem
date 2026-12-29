@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/01_minimal_store/test_ex01.py
+问题：验证最小记忆库的用户隔离、检索和删除。
+预计耗时：少于 1 秒。
+"""
+
 from __future__ import annotations
 
 import sys

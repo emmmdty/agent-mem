@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/09_agentic_update/test_ex09.py
+问题：验证 ADD、UPDATE、NOOP 和反思隔离。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

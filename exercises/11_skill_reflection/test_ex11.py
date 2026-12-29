@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/11_skill_reflection/test_ex11.py
+问题：验证技能匹配、成功率和反思阈值。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

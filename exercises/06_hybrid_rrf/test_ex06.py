@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/06_hybrid_rrf/test_ex06.py
+问题：验证 BM25、RRF 和无关查询拒答。
+预计耗时：少于 1 秒。
+"""
+
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 

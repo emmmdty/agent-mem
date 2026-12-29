@@ -1,4 +1,9 @@
 # offline-ok
+"""运行：python exercises/08_temporal_facts/test_ex08.py
+问题：验证记录时间、生效时间和历史查询。
+预计耗时：少于 1 秒。
+"""
+
 from datetime import datetime, timedelta, timezone
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
