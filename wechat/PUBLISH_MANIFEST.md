@@ -1,7 +1,7 @@
 # 微信公众号 / GitHub 发布候选清单
 
-- 内容快照：`499973d9913ccc805b99e306e6809fc9846db01f`（生成本清单前的 Git 提交）
-- 生成时间：2026-12-30 05:08 CST
+- 内容快照：`1bc41af0828b3925a522431fd9393abd197e9c23`（生成本清单前的 Git 提交）
+- 生成时间：2026-12-30 05:13 CST
 - 用途：上传前核对正文、图像和复用图卡是否仍来自同一份本地快照。
 - 说明：公众号后台上传、真实手机编辑器预览和评论反馈不在本清单的自动验收范围内。
 
@@ -19,7 +19,7 @@
 | `wechat/10-evaluation-security.md` | `69bf2104bce2d4594829c409b994d7157db3997b1d7cef207c84a7477737b612` |  |
 | `wechat/11-framework-ecosystem.md` | `b66ea39973249d6f864c40af9dfa8738dfa83afafe06d57687e8c0d5cf47a220` |  |
 | `wechat/12-benchmark-audit.md` | `987ff8d00773e1426bc710b545db562751369a02db8c9943f7977758bf98a73f` |  |
-| `wechat/13-memory-poisoning.md` | `78b2d64cfafdd57cd2339b8b9e1c9772683587e644a1caa1728ece3b9789b148` |  |
+| `wechat/13-memory-poisoning.md` | `ce6f24c060662afea27c52c595e08653c2e5a1e6641f26536d465147b1f16445` |  |
 | `wechat/14-engineering-cost.md` | `2881575952f0a255cafd81bd544aa3c7301dad128cdd8f21449eefdba4d60355` |  |
 | `wechat/15-learning-path.md` | `86ef26d83865d12cc7cb6ff7576cb4fa3784bd0af3390b28041afba8cfbadf64` |  |
 | `wechat/16-publishing-checklist.md` | `bef934b36e1ab5de2b57bab7213b451fd42ac4bcda6809fabf3ffdcd58e1c84a` |  |
