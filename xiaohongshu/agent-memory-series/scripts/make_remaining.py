@@ -185,11 +185,11 @@ def write_card(path: Path, label: str, title: str, body: str, index: int) -> Non
 def write_post(topic: dict) -> None:
     n, slug = topic["n"], topic["slug"]
     image_names = []
-    for idx, (label, title, body) in enumerate([(f"封面", topic["title"], topic["subtitle"]), *topic["cards"]], 1):
+    for idx, (label, title, body) in enumerate([("封面", topic["title"], topic["subtitle"]), *topic["cards"]], 1):
         name = f"{slug}-{idx:02d}.svg"
         write_card(IMG / name, label, title, body, idx)
         image_names.append(name)
-    card_rows = "\n".join(f"| {i} | `{name}` | {title} | {body.replace(chr(10), '；')} |" for i, (name, (_, title, body)) in enumerate(zip(image_names, [("封面", topic["title"], topic["subtitle"]), *topic["cards"]]), 1))
+    card_rows = "\n".join(f"| {i} | `{name}` | {title} | {body.replace(chr(10), '；')} |" for i, (name, (_, title, body)) in enumerate(zip(image_names, [("封面", topic["title"], topic["subtitle"]), *topic["cards"]], strict=True), 1))
     images = "\n".join(f"- `images/{name}`" for name in image_names)
     text = f'''# {n:02d}｜{topic["title"]}\n\n## 标题候选\n\n''' + "\n".join(f"{i}. {x}" for i, x in enumerate(topic["candidates"], 1)) + f'''\n\n## 封面文案\n\n**{topic["title"]}**\n副标题：{topic["subtitle"]}\n\n## 图解脚本\n\n| 图 | 文件 | 画面文字 | 图注 |\n|---|---|---|---|\n{card_rows}\n\n落地图片：\n{images}\n\n## 正文\n\n{topic["body"]}\n\n## 标签\n\n{topic["tags"]}\n\n## 发布顺序\n\n第 {n:02d} 篇，排在基础三篇之后，承接 {topic["chapter"]}。建议先发封面，再按 02–06 顺序发布。\n\n## 评论区问题\n\n{topic["question"]}\n\n## 出处与延伸\n\n- 教材：{topic["source"]}\n'''
     (POSTS / f"{slug}.md").write_text(text)
