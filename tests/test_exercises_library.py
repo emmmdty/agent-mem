@@ -66,6 +66,18 @@ def test_run_all_keeps_offline_runner_contract():
         assert marker in source
 
 
+def test_run_all_executes_all_exercises():
+    result = subprocess.run(
+        [sys.executable, "exercises/run_all.py"],
+        cwd=ROOT.parent,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "all exercises passed (12/12)" in result.stdout
+
+
 def test_answers_reference_existing_minimem_modules():
     for answer in sorted(ROOT.glob("*/ANSWER.md")):
         references = re.findall(r"`(minimem/[A-Za-z0-9_./-]+\.py)`", answer.read_text())
