@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
 <title>用假订单做恢复测试</title>
-<desc>清理前 → 标明每条默认项来自哪里。清理后 → 检查候选和摘要，不留错误偏好。换会话 → 新订单不再自动选择加急。用模拟订单检查，不产生真实费用</desc>
+<desc>写入前 → 确认默认项由谁授权，适用几次。清理后 → 错误摘要消失，本人要求仍在吗？。换会话 → 新订单会不会又自动选了加急？。实验只查内存记录，没下单或扣费</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   22   可信来源</text>
@@ -16,20 +16,20 @@
 <rect x="104" y="446" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 485 L138 502" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 502 L165 469" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
-<text x="222" y="463" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">清理前</text>
-<text x="222" y="539" font-size="45" font-weight="500" text-anchor="start" fill="#102849">标明每条默认项来自哪里</text>
+<text x="222" y="463" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">写入前</text>
+<text x="222" y="539" font-size="45" font-weight="500" text-anchor="start" fill="#102849">确认默认项由谁授权，适用几次</text>
 <rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="104" y="690" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 729 L138 746" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 746 L165 713" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <text x="222" y="707" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">清理后</text>
-<text x="222" y="783" font-size="45" font-weight="500" text-anchor="start" fill="#102849">检查候选和摘要，不留错误偏好</text>
+<text x="222" y="783" font-size="45" font-weight="500" text-anchor="start" fill="#102849">错误摘要消失，本人要求仍在吗？</text>
 <rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="104" y="934" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 973 L138 990" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 990 L165 957" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <text x="222" y="951" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">换会话</text>
-<text x="222" y="1027" font-size="45" font-weight="500" text-anchor="start" fill="#102849">新订单不再自动选择加急</text>
+<text x="222" y="1027" font-size="45" font-weight="500" text-anchor="start" fill="#102849">新订单会不会又自动选了加急？</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">用模拟订单检查，不产生真实费用</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">实验只查内存记录，没下单或扣费</text>
 </svg>

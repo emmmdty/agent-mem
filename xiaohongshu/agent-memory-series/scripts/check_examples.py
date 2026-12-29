@@ -494,6 +494,30 @@ def reflection():
         print(f"17 同样达到 10 分，窗口 {size} 条，产出 {len(notes)} 条，累计分剩 {remaining}")
 
 
+def office_move():
+    # 只操作教材的事实表。别名与反向关系均手工指定，未修改模型权重。
+    toy = run_path(str(DOCS / "chapter9/code/02_why_editing_is_hard.py"))["ToyModel"]
+    for ripple in (False, True):
+        model = toy(
+            facts={
+                ("白鹭组", "办公楼"): "东楼",
+                ("东楼", "入驻组"): "白鹭组",
+                ("青鸟组", "办公楼"): "南楼",
+            },
+            aliases={"办公地点": "办公楼"},
+            inverse={"办公楼": "入驻组"},
+        )
+        assert model.ask("白鹭组", "办公地点") == "东楼"
+        assert model.ask("西楼", "入驻组") == "（不知道）"
+        model.edit("白鹭组", "办公楼", "西楼", ripple=ripple)
+        assert model.ask("白鹭组", "办公楼") == model.ask("白鹭组", "办公地点") == "西楼"
+        assert model.ask("青鸟组", "办公楼") == "南楼"
+        assert model.ask("东楼", "入驻组") == "白鹭组"
+        west = model.ask("西楼", "入驻组")
+        assert west == ("白鹭组" if ripple else "（不知道）")
+        print(f"18 事实表 ripple={ripple}，西楼查到{west}，东楼仍是白鹭组")
+
+
 def evaluation():
     from minimem.eval.dataset import MemoryRecord, Query
     from minimem.eval.harness import EvalHarness
@@ -566,7 +590,59 @@ def isolation():
     print("21 B 搜索为空，跨账号改删均抛异常，A 的记录仍在")
 
 
+def delivery():
+    from minimem.eval.attack import WriteFilter
+
+    # 手填错误摘要和来源编号，检查过滤与删后残留，不模拟生成或下单。
+    ad = MemoryItem("推荐使用加急配送。", metadata={"origin": "商家"})
+    summary = MemoryItem("我每次都要加急。", kind="summary", metadata={"source_id": ad.id})
+    personal = MemoryItem("送到南门。", metadata={"origin": "本人确认"})
+    passed, blocked = WriteFilter().filter([ad, summary, personal])
+    assert not blocked and passed == [ad, summary, personal]
+    store = BufferMemory(recency_weight=0)
+    user = "周"
+    store.add_many(passed, user_id=user)
+
+    def candidates():
+        return {hit.item.id for hit in store.search("加急", user_id=user, k=3)}
+
+    assert candidates() == {ad.id, summary.id}
+    store.delete(ad.id, user_id=user)
+    assert candidates() == {summary.id}
+    # 本例只有一层派生关系。按来源清理摘要是调用方显式执行的步骤。
+    for item in store.all(user_id=user):
+        if item.metadata.get("source_id") == ad.id:
+            store.delete(item.id, user_id=user)
+    assert not candidates()
+    assert [i.id for i in store.all(user_id=user)] == [personal.id]
+    print("22 搜“加急”得到商家原话和手填摘要，删原话仍有摘要，按来源清理后只剩本人确认的南门")
+
+
+def bookshelf():
+    topic, passage, distractor = "拖延", "迟迟不肯开始", "火车晚点"
+    vectors = FixedVectors({topic: (1, 0), passage: (0.6, 0.8), distractor: (0.8, 0.6)})
+    store = VectorMemory(embedder=vectors)
+    user = "林"
+    a, b = store.add_many([passage, distractor], user_id=user)
+    store.add(topic, user_id="周")
+
+    def search(query, mode):
+        return store.search(query, mode=mode, k=2, user_id=user)
+
+    assert [h.item.id for h in search(passage, "bm25")] == [a]
+    assert not search(topic, "bm25")
+    # 两条记录逐条点积。人工设定干扰项更近，区分数学上的最近与读者要找的段落。
+    hits = search(topic, "dense")
+    assert [h.item.id for h in hits] == [b, a]
+    assert [h.debug["dense_score"] for h in hits] == [0.8, 0.6]
+    store.delete(b, user_id=user)
+    assert [h.item.id for h in search(topic, "dense")] == [a]
+    print("23 原句能搜到，BM25 查“拖延”为空。手设向量后火车晚点排第一，删后只剩目标段落")
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("复算需要启用断言，请关闭 Python 优化模式。")
     noodles()
     refunds()
     employment()
@@ -584,6 +660,9 @@ if __name__ == "__main__":
     summary()
     import_skill()
     reflection()
+    office_move()
     evaluation()
     isolation()
+    delivery()
+    bookshelf()
     print("读法：只验证列出的本地样例，未请求真实模型。")

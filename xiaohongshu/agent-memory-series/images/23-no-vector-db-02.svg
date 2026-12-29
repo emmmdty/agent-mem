@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>先分清在找什么</title>
-<desc>书号 → 字段相等就能定位。原句 → 试全文搜索，核对原文。相近主题 → 试向量检索，补充改写。三类都要先限定本人可见的书架</desc>
+<title>同一个书架，换个搜法</title>
+<desc>要找人为什么不动笔 → 原句是“迟迟不肯开始” → 用原句搜，能找到这段。换成主题词“拖延” → 书架上另一段是“火车晚点” → 两段都没命中。教材 BM25 离线测试，只查本人的书架</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   23   选型</text>
@@ -11,19 +11,15 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">先分清在找什么</text>
-<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">书号</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">字段相等就能定位</text>
-<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">原句</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">试全文搜索，核对原文</text>
-<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">相近主题</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">试向量检索，补充改写</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">同一个书架，换个搜法</text>
+<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
+<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">要找人为什么不动笔</text>
+<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">原句是“迟迟不肯开始”</text>
+<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">用原句搜，能找到这段</text>
+<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
+<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">换成主题词“拖延”</text>
+<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">书架上另一段是“火车晚点”</text>
+<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">两段都没命中</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">三类都要先限定本人可见的书架</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">教材 BM25 离线测试，只查本人的书架</text>
 </svg>

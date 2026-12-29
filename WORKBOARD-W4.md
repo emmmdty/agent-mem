@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 02:08 +0800，swarm/xhs，接 a056a55。更新第 18、22、23 篇与 13 张 SVG、发布稿、scripts/check_examples.py。全系列 24 篇均有离线样例。
+- 实验 18 只用第 9 章 ToyModel 的事实表，两组都保留白鹭组在东楼的旧名单，未编辑模型权重。22 WriteFilter 放行商家原话和手填错误摘要，删原话后按来源另删摘要，保留本人确认的南门。23 BM25 搜“拖延”无结果，手设相似度 0.8 的干扰段排在 0.6 的目标段前面。未测语义模型、近似索引或外部服务。
+- 验证 根 TMPDIR 指向系列 outputs，PYTHONPATH 加载 outputs/libs 与根目录，python3 -B -m pytest -p no:cacheprovider tests 通过 406 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1497 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 18、22、23 缩图。根 python3 -B tools/check_content.py 为 69 篇 609 引用 154 SVG 0 错。优化模式会跳过断言，已复测 -O 明确退出。
+- 下一步 第 01 篇只需 BufferMemory，但脚本顶层导入了 GraphMemory，未加载 outputs/libs 时报缺 networkx。支持按篇运行，延迟导入图依赖，改 README 后用基础环境与含图依赖环境复测。不动教材库。无遗留实验。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 02:05 +0800，swarm/xhs，接 d35d8b3。更新第 01、04、20、24 篇稿件与 8 张 SVG、发布稿、scripts/check_examples.py。
 - 实验 BufferMemory 存偏好后再存牛肉面，搜“照旧，来碗面。”只返牛肉面。换账号为空，换“不加芫荽”和撤回偏好后搜“香菜”仅返牛肉面，取消时间加分后为空。新增或更新西柜后同删原编号，分别剩西柜或空。去返程调换两地，关闭时间加分均得 6/11，评测脚本在空库下两题均为空，未生成回答。
 - 验证 根 python3 -B -m pytest -p no:cacheprovider tests/test_buffer.py tests/test_eval.py 通过 37 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 8 张缩图。根 python3 -B tools/check_content.py 为 69 篇 603 引用 154 SVG 0 错。
 - 下一步 已试第 9 章 ToyModel 的 ripple 开关，旧东楼仍指向白鹭组。第 22 篇虚构的商家建议与误写摘要通过 WriteFilter，删原句仍有摘要。第 23 篇“拖延”搜不到“迟迟不肯开始”。补齐这三篇离线对照。无遗留实验。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 02:04 +0800，swarm/xhs，接 d63a660。第 12、17 篇稿件、11 张 SVG、发布稿和 scripts/check_examples.py 已更新。
 - 实验 白鹭 P7 评审搭配 P7 或 P8 试用，向量相似度均固定为 0.6。门槛 0.4 都双向链接，直接 update 试用内容后仅评审指向试用，删除试用后链接清空。门槛 0.61 都没连。关闭决策，未测论文模型。第 17 篇累计 10 分，窗口 2 条时无产出且仍为 10，窗口 3 条时生成按分数排序的摘录并归零。未改 minimem。
