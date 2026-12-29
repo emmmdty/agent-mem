@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>一搜还有“加急”，算没删干净吗？</title>
-<desc>容易误删 → 把所有提到“加急”的记录都删掉。按来源核对 → 错误摘要指向商家，单次要求来自本人。复查清单 → 两组都还保留“送到南门”。这个例子只手动清理一层摘要</desc>
+<title>都搜到一条，哪次删错了？</title>
+<desc>删商家原话，再按来源删摘要 → 仅这单加急。 → 剩下 1 条，来自本人确认。删商家原话，再删本人单次要求 → 我每次都要加急。 → 剩下 1 条，来自错误摘要。两次都从相同的三条“加急”记录开始</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   22   可信来源</text>
@@ -11,16 +11,15 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="58" font-weight="800" text-anchor="start" fill="#102849">一搜还有“加急”，算没删干净吗？</text>
-<rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">容易误删</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">把所有提到“加急”的记录都删掉</text>
-<rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">按来源核对</text>
-<text x="115" y="778" font-size="49" font-weight="700" text-anchor="start" fill="#102849">错误摘要指向商家，单次要求来自本人</text>
-<rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">复查清单</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两组都还保留“送到南门”</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">都搜到一条，哪次删错了？</text>
+<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
+<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">删商家原话，再按来源删摘要</text>
+<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">仅这单加急。</text>
+<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">剩下 1 条，来自本人确认</text>
+<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
+<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">删商家原话，再删本人单次要求</text>
+<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">我每次都要加急。</text>
+<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">剩下 1 条，来自错误摘要</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">这个例子只手动清理一层摘要</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">两次都从相同的三条“加急”记录开始</text>
 </svg>

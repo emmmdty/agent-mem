@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 07:03 +0800（台北），W4 lead，swarm/xhs，接 8f8a3eb。第 22 篇稿件、图 05、发布稿、试读题表、README、scripts/check_examples.py 和 test_tables.py 已同步。区分第 10 章检索前五名的副本占比与配送例子的按来源清理。两次都从三条“加急”记录开始，先删商家原话，只改第二次删除的编号。按来源删掉错误摘要后留下“仅这单加急”，误删单次要求后留下“我每次都要加急”。均剩一条，另存的南门均保留。未调用生成模型、下单或采集反馈。
+- 系列目录 PYTHONPATH=../.. python3 -B scripts/check_examples.py 15 22 通过。系列 Ruff 两项、make_cards.py 22 和全量 --check、TMPDIR=outputs python3 -B scripts/check_layout.py（144 图 1663 文本）、reader.py 及 --check（24 题）、publish.py --png 和 --png --check（216 项）、unzip -tq 通过，复看图 05 缩图。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 499 passed。tools/check_content.py 为 69 篇、668 引用、154 SVG 无错。check_main.py 对本地 main 72225f1 核查 89 处跨目录引用和 42 个目标，24 篇复算 65 行一致。
+- 两处外部配图引用已核读。第 15 篇已去掉旧曲线，旧图及本分支教材脚本中的模型比较未动。下次 main 变化时，从根目录重跑 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py，按差异核读教材。发布包和试读页在系列 outputs 下，按约定不入库。无遗留本席验证或定时任务，未操作远端、合并、发布或 push。仅写 xiaohongshu、research 和本文件。08:30 收尾、09:00 前停，监督指令优先。
+
+## 第十五篇对照图
+
 - 2026-12-30 07:01 +0800（台北），W4 lead，swarm/xhs，接 7ef3f17。工作树起初干净，无遗留本席验证。第 15 篇已改引本系列图 03，保留第 7 章、摘要实验和换页代码入口。新增双刻度排版、图文对照和复算测试。原文 8 个关键词，首轮摘要长 54 字符，固定 78 组命中 5、5、5、5、5，递减组命中 5、5、5、3、2。第四轮截在“下”，第五轮截在 XR-2。未测生成模型。
 - 系列目录用 PYTHONPATH=outputs/libs:../.. TMPDIR=outputs。Ruff 两项、python3 -B scripts/check_examples.py 15、make_cards.py 15、check_layout.py（144 图 1663 个文本）、publish.py --png 和 --png --check（216 项）、unzip -tq 通过，复看图 03 缩图和图文对照。根目录用 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:.，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 498 passed。tools/check_content.py 69 篇、666 引用、154 SVG 无错，reader.py --check 24 题通过。check_main.py 对 main 72225f1 核对 89 处引用和 42 个目标，24 篇复算 64 行一致。
 - 下一步 第 22 篇“安全图示”展示第 10 章前五名的副本占比，图卡讲按来源删除。标清两个实验的区别，核对第 22 篇样例及链接。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。

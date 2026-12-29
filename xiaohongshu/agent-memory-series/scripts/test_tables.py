@@ -26,7 +26,10 @@ def test_post_against_example(monkeypatch, number):
 
     monkeypatch.setattr(check_examples, "check_rows", record_rows)
     check_examples.CHECKS[number]()
-    assert checked == {card.path for card in cards if card.kind in {"表格", "刻度", "双刻度"}}
+    expected = {card.path for card in cards if card.kind in {"表格", "刻度", "双刻度"}}
+    if number == 22:
+        expected.add(cards[4].path)
+    assert checked == expected
 
 
 @pytest.mark.parametrize(
@@ -54,6 +57,7 @@ def test_post_against_example(monkeypatch, number):
         (20, 5, "1/2", "0"),
         (21, 4, "B 删西柜 → 东柜 → 空", "B 删西柜 → 空 → 空"),
         (22, 4, "再删摘要 → 0 条 → 1 条", "再删摘要 → 0 条 → 0 条"),
+        (22, 5, "我每次都要加急。", "仅这单加急。"),
         (23, 2, "无结果", "找到原句"),
         (24, 5, "撤回后 → 牛肉面", "撤回后 → 空"),
     ],
@@ -65,7 +69,7 @@ def test_table_matches_experiment(monkeypatch, number, index, old, new):
     assert lines != card.lines
     cards[index - 1] = replace(card, lines=lines)
     monkeypatch.setattr(check_examples, "pages", lambda _: iter([(n, path, post, cards)]))
-    with pytest.raises(ValueError, match=f"{card.path.name} 表格第 .*实测"):
+    with pytest.raises(ValueError, match=f"{card.path.name} {card.kind}第 .*实测"):
         check_examples.CHECKS[n]()
 
 

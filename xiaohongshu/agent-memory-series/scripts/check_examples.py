@@ -1003,35 +1003,54 @@ def delivery():
     rows = [("清理进度", "无单次要求", "有单次要求")]
     user = "周"
 
-    def run(items):
+    def run(items, *, delete_once=False):
         passed, blocked = WriteFilter().filter(items)
         assert not blocked and passed == items
         store = BufferMemory(recency_weight=0)
         store.add_many(passed, user_id=user)
         confirmed = {i.id: i.content for i in items if i.metadata.get("origin") == "本人确认"}
 
-        def count(expected):
+        def search(expected):
             hits = store.search("加急", user_id=user, k=len(items))
-            assert {hit.item.id for hit in hits} == expected | (
-                {once.id} if once.id in confirmed else set()
-            )
-            return f"{len(hits)} 条"
+            assert {hit.item.id for hit in hits} == expected
+            return hits
 
-        before = count({ad.id, summary.id})
+        extra = {once.id} if once.id in confirmed else set()
+        before = search({ad.id, summary.id} | extra)
         store.delete(ad.id, user_id=user)
-        after_ad = count({summary.id})
-        # 只有一层派生关系，由调用方显式清理。
-        for item in store.all(user_id=user):
-            if item.metadata.get("source_id") == ad.id:
-                store.delete(item.id, user_id=user)
-        after_summary = count(set())
-        assert {i.id: i.content for i in store.all(user_id=user)} == confirmed
-        return before, after_ad, after_summary
+        after_ad = search({summary.id} | extra)
+        if delete_once:
+            # 反例只换第二次删除的编号，最终条数相同，保留的记录不同。
+            store.delete(once.id, user_id=user)
+            remaining = search({summary.id})
+            expected = {personal.id: personal.content, summary.id: summary.content}
+        else:
+            for item in store.all(user_id=user):
+                if item.metadata.get("source_id") == ad.id:
+                    store.delete(item.id, user_id=user)
+            remaining = search(extra)
+            expected = confirmed
+        assert {i.id: i.content for i in store.all(user_id=user)} == expected
+        return [f"{len(group)} 条" for group in (before, after_ad, remaining)], remaining
 
     base = [ad, summary, personal]
-    rows.extend(zip(("未删除", "删原话", "再删摘要"), run(base), run([*base, once]), strict=True))
+    without, _ = run(base)
+    with_once, (kept,) = run([*base, once])
+    wrong, (left,) = run([*base, once], delete_once=True)
+    assert wrong == with_once
+    assert kept.item.metadata["origin"] == "本人确认" and left.item.metadata["source_id"] == ad.id
+    rows.extend(zip(("未删除", "删原话", "再删摘要"), without, with_once, strict=True))
     check_table(22, 4, rows)
+    _, _, _, cards = next(pages([22]))
+    check_rows(
+        cards[4],
+        [
+            f"删商家原话，再按来源删摘要 → {kept.content} → 剩下 {with_once[-1]}，来自本人确认",
+            f"删商家原话，再删本人单次要求 → {left.content} → 剩下 {wrong[-1]}，来自错误摘要",
+        ],
+    )
     print("22 按商家来源清理后，搜“加急”从两条变空。另加“仅这单加急”则从三条剩这一条，南门均保留")
+    print(f"22 误删本人要求也剩 {wrong[-1]}，留下“{left.content}”")
 
 
 def bookshelf():

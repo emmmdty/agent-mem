@@ -57,7 +57,7 @@
 | [19 篇图 03](../xiaohongshu/agent-memory-series/images/19-metrics-03.svg) | 标准证据是 A 和 B。把 B 从第二名挪到第一名，仍没有 A，哪项会变？ | 倒数排名从 1/2 变到 1，召回率仍为 1/2。 | 若两项都答成 1，圈出分母里的两条标准证据。 |
 | [20 篇图 02](../xiaohongshu/agent-memory-series/images/20-abstention-02.svg) | 搜到了早上九点的去程票，能据此回答返程时间吗？ | 不能。票上是上海到成都，问的是成都回上海，缺少返程记录。 | 把两句话的出发地和目的地分别圈出。 |
 | [21 篇图 04](../xiaohongshu/agent-memory-series/images/21-user-isolation-04.svg) | B 删掉自己的西柜后，怎样排除两个账号一起被清空？ | 再查 A。最后一行里 A 仍能搜到东柜，只有 B 为空。 | 不要只看 B 的结果，横读同一次操作后的两列。 |
-| [22 篇图 04](../xiaohongshu/agent-memory-series/images/22-memory-poisoning-04.svg) | 按来源删完商家原话和错误摘要，搜“加急”还剩一条，清理失败了吗？ | 有单次要求的那组应该保留本人说的“仅这单加急”。另一组才应该为空。 | 先问剩下那条是谁说的，再核对数量。 |
+| [22 篇图 05](../xiaohongshu/agent-memory-series/images/22-memory-poisoning-05.svg) | 两次都只搜到一条“加急”，哪次删错了？怎么知道？ | 第二次误删了本人说的“仅这单加急”，留下了把商家建议写成长期偏好的错误摘要。 | 先遮住条数，分别读出“仅这单”和“每次”，再核对谁确认过。 |
 | [23 篇图 02](../xiaohongshu/agent-memory-series/images/23-no-vector-db-02.svg) | 用关键词“拖延”没搜到，能判断书架上没有“迟迟不肯开始”吗？ | 不能。按书号 B7 或原句都能取回这段摘录。 | 固定同一个书架，逐行区分书号、原句和主题词。 |
 | [24 篇图 05](../xiaohongshu/agent-memory-series/images/24-book-summary-05.svg) | 撤回忌口后搜“香菜”，为什么不能凭非空结果就判定撤回失败？ | 搜到的是牛肉面。关掉写入顺序加分后结果为空，还要按编号查偏好是否仍在。 | 让读者先说出返回内容，再说出还需要查哪条记录。 |
 
