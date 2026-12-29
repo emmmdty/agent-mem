@@ -2,6 +2,8 @@
 
 
 def recall_at_k(retrieved: list[str], gold: set[str], k: int) -> float:
+    if k < 0:
+        raise ValueError("k 不能为负")
     if not gold:
         return 1.0 if not retrieved[:k] else 0.0
     return len(set(retrieved[:k]) & gold) / len(gold)
@@ -20,4 +22,6 @@ def mean_reciprocal_rank(retrieved_lists: list[list[str]], gold_sets: list[set[s
 def abstention_accuracy(predicted: list[bool], should_abstain: list[bool]) -> float:
     if len(predicted) != len(should_abstain):
         raise ValueError("预测和标签数量必须相同")
+    if not predicted:
+        return 0.0
     return sum(a == b for a, b in zip(predicted, should_abstain, strict=True)) / len(predicted)
