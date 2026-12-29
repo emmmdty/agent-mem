@@ -142,9 +142,40 @@ def retrieval():
 
 
 def fusion():
+    import numpy as np
+
+    from minimem.utils.embedding import Embedder
+
     scores = reciprocal_rank_fusion({"dense": ["A", "B"], "bm25": ["C", "B"]})
     assert scores["A"] == scores["C"] == 1 / 61 < scores["B"] == 2 / 62
     print(f"07 A 与 C 各 {scores['A']:.4f}，B 得 {scores['B']:.4f}")
+
+    a, b, c = "XR-2049 退款仍在审核", "退款到账通知模板", "XR-2050 退款已经到账"
+    query = "XR-2049 到账了吗？"
+
+    class FixedVectors(Embedder):
+        # 只控制向量榜顺序。关键词榜仍由同一批文本上的 BM25 计算。
+        dim = 2
+
+        def encode(self, texts):
+            vectors = {query: (1, 0), a: (1, 0), b: (0.8, 0.6), c: (0, 1)}
+            return np.array([vectors[t] for t in texts], dtype=float)
+
+    for limit in (2, 3):
+        store = VectorMemory(embedder=FixedVectors(), candidate_k=limit)
+        store.add_many([a, b, c], user_id="林")
+        for mode, order in [("dense", [a, b, c]), ("bm25", [c, b, a])]:
+            hits = store.search(query, k=3, mode=mode, user_id="林")
+            assert [hit.content for hit in hits] == order[:limit]
+        hits = store.search(query, k=3, mode="hybrid", user_id="林")
+        fused = {hit.content: hit.score for hit in hits}
+        assert fused[b] == scores["B"]
+        if limit == 2:
+            assert hits[0].content == b and fused[a] == fused[c] == scores["A"]
+        else:
+            assert fused[a] == fused[c] == 1 / 61 + 1 / 63 > fused[b]
+            assert {hit.content for hit in hits[:2]} == {a, c}
+        print(f"07 每路取 {limit} 条，A、C 各 {fused[a]:.6f}，B 得 {fused[b]:.6f}")
 
 
 def project_links():

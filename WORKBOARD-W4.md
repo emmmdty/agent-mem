@@ -2,12 +2,17 @@
 
 ## 最新交接
 
-- 时间 2026-12-30 01:54 ，swarm/xhs，接 7e7556c。已更新 02、06 篇、11 张 SVG、PUBLISH.md 和 scripts/check_examples.py。接棒时无未提交改动。
+- 时间 2026-12-30 01:56 +0800，swarm/xhs，接 3c6f8ec。第 07 篇沿用 02 的两张单，加退款到账通知模板。更新 6 张图、PUBLISH.md 和 scripts/check_examples.py。
+- 实验 手工单位向量限定顺序 ABC，教材 BM25 算出 CBA。用 VectorMemory 取每路前两条，RRF 合并后模板 B 为 0.032258，A、C 各 0.016393。每路取三条，A、C 同分 0.032266 超过 B，未假设并列顺序。未测真实语义模型。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过。已看 07 六张缩图。根 python3 -B tools/check_content.py 为 69 篇 597 引用 154 SVG 0 错。
+- 下一步 14 周报分层例。已试近期容量一条，去年复盘归档后默认搜索找不到，打开 include_archival 后只剩“去年复盘”，promote 也不恢复 P7。关掉归档摘要重建可取原件。随后核 16 技能条件。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
+
+## 前次记录
+
+- 时间 2026-12-30 01:54 +0800，swarm/xhs，接 7e7556c。已更新 02、06 篇、11 张 SVG、PUBLISH.md 和 scripts/check_examples.py。接棒时无未提交改动。
 - 实验 同一账号两张退款单，VectorMemory 仅开 BM25，k=2，交换写入顺序结果一致。“XR-2049 的钱退了吗？”只返 2049；“XR-2049 到账了吗？”原分 0.693 对 2.079，默认只返 2050，取消相对门槛后 2049 排第二。只搜到账，尚未和已经同分。第 06 篇把 2050 改写成款项已返还，查询里去掉横线换空格后为空，口语问法只命中 2049 的“退”。未测语义向量或模型回答。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，12 张缩图复看。根 python3 -B tools/check_content.py 为 69 篇 597 引用 154 SVG 0 错，python3 -B -m pytest -p no:cacheprovider tests/test_vector.py tests/test_utils.py 通过 52 项。
 - 下一步 第 07 篇用第 02 篇的工单加退款到账通知模板，手设向量，实跑混合检索。已试每路 2 条时模板第一，3 条时两张工单同分领先。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 01:49 +08，swarm/xhs，接 cd23535。已更新 08、09 两篇、7 张 SVG、PUBLISH.md、README.md 和 scripts/check_examples.py。第 02 篇索引改成编号相邻，2049 和 2050 有两位不同。03、11 实验见下条。
 - 实验 教材 RuleExtractor 补入人名，GraphMemory 用 ppr 建图。去掉 P7 和汉字之间的空格后，验收单没有连上任何实体。负责和评审都抽成“相关”。两位林青共用姓名节点，E17 的别名小林另占一个节点。只测建图，未测搜索排名或真实回答。初探默认模式提示回退到假向量，最终脚本用纯图模式。无在跑实验、浏览器或定时任务，未 push。
