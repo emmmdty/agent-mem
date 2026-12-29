@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 本次接棒复核时间：2026-12-30 06:44（CST）
+- 当前状态：分支 `swarm/exercises`，HEAD `7c1c0c7`，复核前工作树干净。`python3 exercises/run_all.py` 为 12/12 通过，专项回归为 29 passed，全仓 `uv run --extra graph --extra dev pytest -q` 通过，Ruff 检查、格式检查、`python3 tools/check_content.py`（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。
+- 未发现新的功能未决项、代码漂移或正在运行的本地实验。练习 starter 中的 TODO 仍是题目设计的教学留白。W3 继续保持收口状态。
+
 - 本次接棒复核时间：2026-12-30 06:41（CST）
 - 当前状态：分支 `swarm/exercises`，HEAD `8b5ed2f`，复核前工作树干净。`python3 exercises/run_all.py` 为 12/12 通过，专项回归为 29 passed，`uv run pytest -q` 与 `uv run --extra graph --extra dev pytest -q` 均以退出码 0 完成，Ruff、格式检查、内容引用检查和 `git diff --check` 均通过。
 - 未发现新的功能未决项或正在运行的本地实验。裸跑测试在当前环境已通过，干净环境仍按交接记录使用 `--extra graph --extra dev` 验收。W3 继续保持收口状态。
