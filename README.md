@@ -162,6 +162,12 @@ docsify serve docs      # 打开 http://localhost:3000
 - **做产品/落地选型（约 2 周）**：第 1 → 3 → 5 → 7 → 10 章，重点看每章末尾的「代价与选型」小节。
 - **做研究/想读论文（约 3 周）**：按顺序通读，配合[附录 C 的必读论文清单](./docs/附录/)。
 
+## 三种阅读形态
+
+- **教材**：[docsify 站点](https://emmmdty.github.io/agent-mem/) 和 [30 分钟入门路线](./docs/入门路线.md)
+- **动手**：[离线练习](./exercises/README.md)，不需要 API Key，先跑 `python exercises/run_all.py`
+- **传播**：[小红书连载](./xiaohongshu/README.md) 与 [公众号/GitHub 长文](./wechat/README.md)，图卡和长文与教材共用出处
+
 ## 关于本教程引用的数字
 
 本领域大量流传的性能数字来自厂商自述或单篇论文的特定实验条件。本教程中**凡是第三方数字，一律标注来源与可信度等级**：

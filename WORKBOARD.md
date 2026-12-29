@@ -2,13 +2,13 @@
 
 ## 最新交接
 
-- **时间**：2026-12-29 15:35 UTC
-- **正在做什么**：已完成仓库盘点和最新资料调研，准备补初学者入口与离线练习。
-- **已完成及证据/验证命令**：基线提交 `c932282` 已保留并提交原有 5 个改动；已读取 README、README_en、CHAPTER_GUIDE、ROADMAP、IMAGE_PROMPTS、docs 章节/附录结构、`minimem/`、`tests/`、`tools/`、docsify 文件；已联网核对 A-MEM、LongMemEval、Mem0、Graphiti、MemoryOS、MemOS、Cognee、Letta、LangMem，并写入 `research/2026-12-agent-memory-landscape.md`。
-- **未决项**：现有 `.gitignore` 忽略 `uv.lock`，但锁文件已被跟踪，是否保留该忽略规则需后续结合发布策略复核；生图配额和可用工具需实际探测；需要优先决定先扩写教材章节还是先批量产出图卡。
-- **明确下一步**：补 `docs/README.md` 的初学者路线和入口，再新增一套零 API Key 的 `exercises/` 并实际跑通；之后产出小红书系列目录和首批可发布稿件/图卡。
+- **时间**：2026-12-29 15:55 UTC
+- **正在做什么**：已完成初学者入口、离线练习和小红书首批图卡，正在做最终站点/产物验收。
+- **已完成及证据/验证命令**：基线 `c932282`、调研 `17bdde7`、练习 `d9f3d2d` 已提交；`docs/入门路线.md` 已接入站点首页和侧边栏；小红书已产出 24 篇日历、3 篇完整稿件、18 张 SVG 图卡和 1 张 PNG 封面底图；已运行 `uv run ruff check .`、`uv run ruff format --check .`、`uv run python -m pytest -q`（全绿）、`python exercises/run_all.py`（4/4）、SVG XML 解析和 Markdown 相对链接检查（缺失 0）。
+- **未决项**：24 篇日历中只有前 3 篇完成全文和图卡，其余需要后续按周补齐；当前只做了静态 docsify 链接检查，未启动 Node 预览；`.gitignore` 忽略 `uv.lock` 但锁文件已被跟踪，后续可单独复核发布策略。
+- **明确下一步**：提交本轮图卡/长文/入口，生成 `DELIVERY_REPORT.md`，再跑限定路径 diff、最终测试和工作树检查。
 - **关键文件路径**：`AGENTS.md`、`WORKBOARD.md`、`CHAPTER_GUIDE.md`、`ROADMAP.md`、`docs/`、`minimem/`、`tests/`。
-- **失败/踩坑**：首次批量读取章节输出过长被截断，已改为按目录和章节头部盘点；测试、链接检查和生图可用性尚未验证。
+- **失败/踩坑**：首次批量读取章节输出过长被截断；`uv run pytest` 直接调用脚本时出现包路径问题，改用 `uv run python -m pytest -q`；初次 pytest 收集还缺 `networkx`，按已有 `graph` extra 安装后通过。
 
 ## 总体规划看板
 
@@ -56,7 +56,7 @@
 - [x] `WORKBOARD.md`
 - [x] `research/` 调研笔记
 - [ ] `exercises/` 可运行练习
-- [ ] `xiaohongshu/` 系列目录、日历、稿件与图卡
-- [ ] `wechat/` 或 `articles/` 长文
-- [ ] 生图或可执行的 SVG/HTML 图卡产物
+- [x] `xiaohongshu/` 系列目录、日历、稿件与图卡
+- [x] `wechat/` 或 `articles/` 长文
+- [x] 生图或可执行的 SVG/HTML 图卡产物
 - [ ] `DELIVERY_REPORT.md`

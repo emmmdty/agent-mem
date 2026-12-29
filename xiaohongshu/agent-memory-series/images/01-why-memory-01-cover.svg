@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
+<image href="cover-bg.png" width="1080" height="1440" preserveAspectRatio="xMidYMid slice"/>
+<rect x="70" y="70" width="940" height="360" rx="30" fill="#14181f" opacity=".92"/>
+<text x="120" y="155" fill="#9bbcff" font-family="sans-serif" font-size="30" font-weight="700">AGENT-MEM · 图解连载 01</text>
+<text x="120" y="265" fill="white" font-family="sans-serif" font-size="72" font-weight="800">Agent 为什么需要记忆？</text>
+<text x="120" y="345" fill="#e7ebf5" font-family="sans-serif" font-size="36">从失忆对话到可验证的记忆系统</text>
+</svg>
