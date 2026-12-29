@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 04:53（Asia/Taipei）
+- 正在做什么：完成章节脚本批量运行，并明确 GPU-only 示例的运行边界。
+- 已完成+证据：文章引用的 17 个非 GPU Python 入口均实际运行成功，2 个 GPU-only 脚本（第 9 章 `01_model_edit.py`、`03_minimal_edit.py`）按项目规则跳过。第 9 章正文已补充独立环境、模型下载和 GPU 注释，并加入无依赖的 `02_why_editing_is_hard.py` 离线入口。正文修复提交为 `838ac40`，manifest 已在 `f016b7f` 更新，33 项哈希复核通过。
+- 未决项：GPU 编辑实验、公众号后台上传、真实手机编辑器预览和评论区反馈仍需要相应环境或外部人工操作。
+- 下一步：保持 GPU 脚本只作可选实验，不把未运行结果写成已验证，继续做最终链接和发布候选复核。
+
 - 本次轮换确认时间：2026-12-30 04:51（Asia/Taipei）
 - 正在做什么：修复正文中 3 个不可运行的章节脚本路径，并重锁发布 manifest。
 - 已完成+证据：`07-memory-tiers.md` 改为 `01_paging.py`，`08-skill-memory.md` 改为 `02_reflection_and_skills.py`，`10-evaluation-security.md` 改为 `02_memory_poisoning.py`。6 个相关脚本均实际运行成功，命令路径审计从 3 个缺失变为 0 个缺失。正文修复提交为 `e8b940c`，manifest 已在 `d0a6426` 重生成，33 项哈希校验通过。
