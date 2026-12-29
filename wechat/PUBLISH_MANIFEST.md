@@ -44,8 +44,8 @@
 ## 复核命令
 
 ```bash
-sha256sum wechat/[0-9][0-9]-*.md wechat/PUBLISH_CHECKLIST.md wechat/README.md wechat/images/* \\
-  xiaohongshu/agent-memory-series/images/01-why-memory-01-cover.svg \\
+sha256sum wechat/[0-9][0-9]-*.md wechat/PUBLISH_CHECKLIST.md wechat/README.md wechat/images/* \
+  xiaohongshu/agent-memory-series/images/01-why-memory-01-cover.svg \
   xiaohongshu/agent-memory-series/images/03-time-04.svg
 ```
 
