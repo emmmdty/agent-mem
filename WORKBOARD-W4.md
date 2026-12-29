@@ -2,12 +2,16 @@
 
 ## 最新交接
 
+- 监督轮换 2026-12-30 06:23 +0800，W4 的 lead，分支 swarm/xhs。已暂停新任务，核对 7056b80 后工作树干净。本席没有创建 schedule 或定时任务，无待取消项，无在跑本地实验。未触碰远端任务，未合并、未发布、未 push。
+- 本轮提交 6c86060 增加四篇刻度复算和越界测试，bdcd672 修复 10、18 与主分支章节脚本的兼容性，7056b80 完成六篇检索与评测审校、七张实测表和三幅无字插画。最近一次全套验收 434 passed，24 篇对 main 72225f1 复算输出 56 行一致，144 图 1545 个文字元素通过版面检查，发布包 216 项通过，详见下条。发布包位于 xiaohongshu/agent-memory-series/outputs/agent-memory-series.zip，按约定忽略。
+- 未决与下一步 03、08、09、10、11、12 的稿件与脚本已读，尚未启动本批改稿或生图。接棒先核对 git 与 main，再整批审校有效时间、同名节点、项目号空格、来源和双向链接。系列目录使用 PYTHONPATH=outputs/libs:../..，Chrome 使用 TMPDIR=outputs 避免套接字路径超长。仅写 xiaohongshu、research、WORKBOARD-W4.md，08:30 收尾、09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 06:23 +0800，swarm/xhs，接 bdcd672。整批复核 02、06、07、19、20、23，改 6 篇和 19 张 SVG、发布稿、日历、README、VISUAL、调研笔记与系列脚本。内置 ImageGen 的 02 退款工单、20 去程票、23 书架无字插画转存 images/scenes/，嵌入封面。七张表格逐行对照实验，SVG 说明和图文对照逐行补表头。
 - 实验 XR-2050 后加英文句点搜空，换中文句号可命中。两路都取三条时，融合分数显示四位小数会掩盖名次差异。手排 XB、BX、BA 对照召回率与倒数排名。空库多加一道无证据的座位题，平均召回率从 1/2 升至 0.6667，注意 harness._mean 取四位小数。两个账号的 B7 各自返回不同摘录，未测试语义模型或近似索引。
 - 验证 复看六篇原图和 10 张新版缩图。系列目录 python3 -B scripts/make_cards.py 及 --check、TMPDIR=outputs python3 -B scripts/check_layout.py（144 图 1545 文本）、publish.py --png 和 --png --check（216 项）、unzip -tq 通过。根 PYTHONPATH 加载系列 outputs/libs 和根目录，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 434 passed，系列 Ruff 两项通过。tools/check_content.py 69 篇 616 引用 154 SVG 无错。main 72225f1 隔离快照与当前 24 篇复算 56 行一致，85 处指向外部目录的 43 个本地目标都在。
 - 下一步 整批复核 03、08、09、10、11、12 的时间线、关系和来源。视觉优先讲清日期、指向与缺边，保留本地实测边界。仅写 xiaohongshu、research、WORKBOARD-W4.md。无遗留实验，未发布、未 push，08:30 收尾、09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 06:15 +0800，swarm/xhs，接 6c86060。修复第 10、18 篇与 main 的接口冲突，修改复算脚本、两篇稿件、第 5 图各一张、PUBLISH.md 和 research 科普笔记。10 改为从教材数据集建时序库，按 m11 追来源。删原话后查当天与前一天分别为 0 和 1，清派生事实后均为 0。18 用 ToyModel.facts 手动改行，补西楼名单仍有东楼旧记录，另删旧行后东楼答不知道。未动模型权重。
 - 验证 通过 git archive 提取 main 72225f1 的 minimem 和章节脚本至本席 outputs 临时目录，两棵树的 check_examples.py 全 24 篇输出 52 行逐字节一致，83 处跨目录链接的 43 个目标均在 main。临时目录已清退。根 python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts/test_scales.py 为 422 passed。ruff check 和 format --check 通过，tools/check_content.py 69 篇 610 引用 154 SVG 0 错。
