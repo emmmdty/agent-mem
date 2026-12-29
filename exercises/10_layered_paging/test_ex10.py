@@ -6,6 +6,7 @@ assert _spec and _spec.loader
 _mod = module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 LayeredStore = _mod.LayeredStore
+Entry = _mod.Entry
 
 
 def test_core_budget_forces_paging():
@@ -41,8 +42,22 @@ def test_promote_archival_entry():
     assert cold.layer == "core"
 
 
+def test_promote_rejects_equal_entry_from_another_store():
+    store = LayeredStore(core_budget=2, recall_capacity=1)
+    stored = store.add("同值", importance=1)
+    outsider = Entry(stored.text, stored.importance)
+    try:
+        store.promote(outsider)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("不能提升不属于该存储的同值对象")
+    assert stored.layer == "core"
+
+
 if __name__ == "__main__":
     test_core_budget_forces_paging()
     test_archival_is_hidden_by_default()
     test_search_heat_can_protect_entry()
     test_promote_archival_entry()
+    test_promote_rejects_equal_entry_from_another_store()

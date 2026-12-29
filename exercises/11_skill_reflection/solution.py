@@ -43,7 +43,7 @@ class SkillBook:
         return skill
 
     def record_use(self, skill: Skill, *, success: bool) -> None:
-        if skill not in self.skills:
+        if not any(candidate is skill for candidate in self.skills):
             raise ValueError("技能不在技能库中")
         skill.uses += 1
         skill.successes += int(success)

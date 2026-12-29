@@ -38,8 +38,22 @@ def test_steps_are_not_used_for_matching():
     assert book.find("检查索引") is None
 
 
+def test_record_use_rejects_equal_skill_from_outside_book():
+    book = SkillBook()
+    stored = book.distill("排查", "查询 很慢", ["检查索引"])
+    outsider = Skill(stored.name, stored.trigger, list(stored.steps))
+    try:
+        book.record_use(outsider, success=True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("不能记录不属于该技能库的同值对象")
+    assert stored.uses == 0
+
+
 if __name__ == "__main__":
     test_unused_skill_rate_is_zero()
     test_skill_matches_trigger_and_tracks_success()
     test_reflection_waits_for_threshold_and_resets()
     test_steps_are_not_used_for_matching()
+    test_record_use_rejects_equal_skill_from_outside_book()

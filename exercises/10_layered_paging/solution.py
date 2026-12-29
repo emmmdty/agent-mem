@@ -62,7 +62,7 @@ class LayeredStore:
         return hits
 
     def promote(self, entry: Entry) -> None:
-        if entry not in self.entries:
+        if not any(candidate is entry for candidate in self.entries):
             raise ValueError("找不到这条记忆")
         entry.layer = "core"
         entry.hits += 1
