@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:56（Asia/Taipei）
+- 当前进展：修正交接元数据中的 HEAD 记录，当前发布候选和 manifest 校验结果没有变化。
+- 关键证据：当前 HEAD 为 `89058aa`，分支 `swarm/wechat`，工作树干净；manifest 33 项校验为 `hash_errors=0`；`git diff --check` 通过。上一条记录中的 `1399f79` 是前一提交，已在本条纠正。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录、评论反馈、第 9 章 GPU 编辑实验和在线 API 都依赖外部环境。
+- 明确下一步：人工发布时使用当前 `wechat/PUBLISH_MANIFEST.md` 和 `wechat/PUBLISH_CHECKLIST.md`；仓库侧保持冻结，等待外部反馈。
+
 - 本次轮换确认时间：2026-12-30 05:53（Asia/Taipei）
 - 当前进展：完成收尾状态核对，当前发布候选与 manifest 快照一致，仓库侧没有新的可独立完成事项。
 - 关键证据：当前 HEAD 为 `1399f79`，分支 `swarm/wechat`，工作树干净；`git diff --check` 通过；相对内容快照的唯一变更仍是 `wechat/PUBLISH_MANIFEST.md` 自身。
