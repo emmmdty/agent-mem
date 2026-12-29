@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 本次接棒复核时间：2026-12-30 07:06（CST）
+- 当前状态：分支 `swarm/exercises`，HEAD `0d215bd`，复核前工作树干净。再补 5 类 solution 显式失败边界，练习专项回归现为 41 passed（invariants=24、library=17），练习总入口 12/12 通过，全仓测试、Ruff、格式检查和 `git diff --check` 均通过。
+- 未发现实现缺陷或正在运行的本地实验。新增测试只固化已有参数校验，不改变 solution 行为。W3 继续保持收口。
+
 - 本次接棒复核时间：2026-12-30 07:03（CST）
 - 当前状态：分支 `swarm/exercises`，HEAD `35166c1`，复核前工作树干净。新增 8 个 solution 参数失败边界回归，练习专项回归现为 36 passed（invariants=19、library=17），练习总入口 12/12 通过，全仓测试、Ruff、格式检查和 `git diff --check` 均通过。
 - 未发现实现缺陷或正在运行的本地实验。新增测试只固化既有显式校验契约，未改变 solution 行为。W3 继续保持收口。

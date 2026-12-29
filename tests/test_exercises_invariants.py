@@ -102,6 +102,16 @@ def test_metrics_reject_mismatched_mrr_inputs():
         raise AssertionError("MRR 输入长度不一致必须失败")
 
 
+def test_metrics_reject_mismatched_abstention_inputs():
+    module = _load_solution(4)
+    try:
+        module.abstention_accuracy([True], [])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("拒答预测和标签长度不一致必须失败")
+
+
 def test_window_selection_obeys_budget():
     module = _load_solution(5)
     entries = [module.Entry("one", pinned=True), module.Entry("two words"), module.Entry("three")]
@@ -121,6 +131,22 @@ def test_window_selection_rejects_unknown_policy():
         raise AssertionError("未知窗口策略必须失败")
 
 
+def test_window_selection_rejects_negative_sink_and_required_overflow():
+    module = _load_solution(5)
+    try:
+        module.select_window([], 1, policy="sink", sink=-1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("负数 sink 必须失败")
+    try:
+        module.select_window([module.Entry("too many words")], 1, policy="pinned")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("必须保留条目超过预算时必须失败")
+
+
 def test_hybrid_search_returns_only_matching_document_indexes():
     module = _load_solution(6)
     docs = ["alpha beta", "unrelated", "beta gamma"]
@@ -129,6 +155,16 @@ def test_hybrid_search_returns_only_matching_document_indexes():
 
     assert results
     assert set(results) <= {0, 2}
+
+
+def test_hybrid_search_rejects_negative_limit():
+    module = _load_solution(6)
+    try:
+        module.hybrid_search(["alpha"], "alpha", limit=-1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("负数 limit 必须失败")
 
 
 def test_personalized_rank_preserves_probability_mass():
@@ -153,6 +189,18 @@ def test_personalized_rank_rejects_invalid_steps():
         pass
     else:
         raise AssertionError("非正 steps 必须失败")
+
+
+def test_personalized_rank_rejects_invalid_damping():
+    module = _load_solution(7)
+    graph = module.Graph()
+    graph.link("a", "b")
+    try:
+        graph.personalized_rank({"a"}, damping=1.1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("超出范围的 damping 必须失败")
 
 
 def test_temporal_timeline_selects_latest_valid_fact():
@@ -198,6 +246,16 @@ def test_layered_store_rejects_nonpositive_core_budget():
         pass
     else:
         raise AssertionError("非正 core_budget 必须失败")
+
+
+def test_layered_store_rejects_negative_recall_capacity():
+    module = _load_solution(10)
+    try:
+        module.LayeredStore(core_budget=1, recall_capacity=-1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("负数 recall_capacity 必须失败")
 
 
 def test_skill_success_rate_has_zero_cold_start():
