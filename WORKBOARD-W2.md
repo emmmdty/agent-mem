@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:16（Asia/Taipei）
+- 正在做什么：对外链修复后的发布候选做最终引用可达性复核。
+- 已完成+证据：当前 16 篇正文提取出 25 个去重外部 URL，逐个请求均返回 2xx，失败数为 0；`wechat/PUBLISH_MANIFEST.md` 原样校验 33 项哈希，错误数为 0。当前工作树干净，未新增内容修改。
+- 未决项：公众号后台上传、真实手机编辑器预览、评论反馈和 GPU 重跑仍需要外部环境。
+- 下一步：上传前按 `wechat/PUBLISH_CHECKLIST.md` 做人工手机预览，若文件未变更可直接使用当前 manifest。
+
+
 - 本次轮换确认时间：2026-12-30 05:13（Asia/Taipei）
 - 正在做什么：修复一个失效的 OWASP 外链，并完成发布候选回归。
 - 已完成+证据：`wechat/13-memory-poisoning.md` 的 OWASP Agentic AI Threats and Mitigations 链接已从旧 404 地址更新为官方迁移地址，内容提交为 `1bc41af`；manifest 提交为 `202eff7`。新 URL 返回 HTTP 200，manifest 33 项哈希全部匹配；16 篇正文本地链接、Python 代码路径和一级标题均为 0 个错误。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。
