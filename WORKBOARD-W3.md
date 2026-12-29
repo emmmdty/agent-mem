@@ -2,6 +2,11 @@
 
 ## 最新交接
 
+- 本次接棒复核时间：2026-12-30 07:47（CST）
+- 当前状态与实际证据：分支 `swarm/exercises`，HEAD `0aa8092`，工作树干净。无正在运行的 pytest、练习运行器、图表生成或内容检查进程。`python3 exercises/run_all.py` 通过 12/12，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q` 为 49 passed，`uv run --extra graph --extra dev pytest -q`、Ruff、格式检查、`python3 tools/check_content.py`（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。
+- 实验与自动化状态：已核对 automation「推进 cdecr 逐章验收」，`is_enabled=false`、`schedule_status=paused`。本地无长跑实验，未启动、终止或覆盖任何远端任务。
+- 未决项与下一步：W3 范围内无功能未决项。保持 W3 关闭，不越界修改其他席位内容。仅在收到新的 exercises 题目或明确授权后，在既定范围内继续增量。
+
 - 本次监督交接时间：2026-12-30 07:46（CST）
 - 当前进展与关键证据：W3 练习增量已完成并关闭。分支 `swarm/exercises` 当前 HEAD `b67e713`，监督复核前工作树干净。12 个练习总入口 12/12 通过，专项回归 49 passed（invariants=30、library=19），全仓测试、Ruff、格式检查、内容引用检查（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。24 个 starter/solution 脚本的离线标记与运行、问题、耗时说明均有结构回归保护。
 - 未决项：W3 范围内无功能未决项、无并发代码漂移、无正在运行的本地或远端长跑实验。starter 中的 TODO 是题目设计留白。已核对 automation `推进 cdecr 逐章验收`，状态为 `is_enabled=false`、`schedule_status=paused`，没有需要取消的活动 schedule。本次不终止远端任务。
