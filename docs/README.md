@@ -15,7 +15,7 @@
 
 如果你还没有 API Key，先跑 `python exercises/run_all.py`。练习全部使用标准库和 mock 数据，能先把存储、衰减、关系图和评测指标的骨架跑起来。
 
-想用手机图卡复习或转发，可以看[小红书连载目录](../xiaohongshu/README.md)；想读一篇完整长文，可以看[公众号/GitHub 版总览](../wechat/README.md)。
+想用手机复习，可以读[小红书图卡](https://github.com/emmmdty/agent-mem/tree/main/xiaohongshu)或[公众号长文](https://github.com/emmmdty/agent-mem/tree/main/wechat)。这两个目录位于 GitHub 仓库，离线阅读时可在项目根目录打开。
 
 ## 全书结构
 

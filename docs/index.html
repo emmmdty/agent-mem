@@ -85,6 +85,7 @@
       max-width: 900px;
       font-size: var(--am-font-size);
       line-height: var(--am-line-height);
+      overflow-wrap: anywhere;
       color: var(--am-fg);
     }
 
@@ -109,15 +110,17 @@
     .markdown-section hr { border-bottom: 1px solid var(--am-border); }
 
     .markdown-section table {
-      display: table;
-      width: 100%;
+      display: block;
+      max-width: 100%;
       overflow-x: auto;
+      overflow-wrap: normal;
       border-color: var(--am-border);
     }
 
     .markdown-section table td,
     .markdown-section table th {
       border-color: var(--am-border);
+      min-width: 6em;
     }
 
     .markdown-section tr { border-top-color: var(--am-border); }
@@ -513,7 +516,17 @@
         successText: '已复制'
       },
       plugins: [
-        function (hook) {
+        function (hook, vm) {
+          // 附录正文用相对路径，以便也能在仓库阅读。侧栏仍以站点根为准。
+          hook.beforeEach(function (markdown) {
+            var path = decodeURI(vm.route.path);
+            if (!path.startsWith('/附录/')) return markdown;
+            return markdown.replace(/(\]\()((?:附录[A-D]-|\.\.\/chapter)[^)]*\.md)\)/g,
+              function (_, open, href) {
+                var target = new URL(href, new URL(path, location.origin));
+                return open + decodeURI(target.pathname).replace(/ /g, '%20') + ')';
+              });
+          });
           // 每次页面渲染完成后跑一遍公式与图表。
           // 不走 markdown.renderer 改写，是为了不和 marked 的版本变化耦合。
           hook.doneEach(function () {
