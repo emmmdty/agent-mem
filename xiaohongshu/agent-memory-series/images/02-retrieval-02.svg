@@ -1,19 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-  <rect width="1080" height="1440" fill="#fbf8f1"/>
-  <rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-  <rect x="760" y="170" width="170" height="170" rx="28" fill="#3f7ef0" opacity=".95"/><circle cx="845" cy="255" r="24" fill="#e87567"/><path d="M785 375 C850 330 900 440 940 390" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-  <text x="110" y="145" class="label">AGENT-MEM  ·  图解连载</text>
-  <text x="110" y="235" class="index">01</text>
-  <text x="110" y="430" class="title">语义相似擅长什么？</text>
-  <text x="110" y="565" class="body">“我爱喝拿铁”</text><text x="110" y="631" class="body">能找到“我喜欢咖啡”</text><text x="110" y="697" class="body"></text><text x="110" y="763" class="body">它擅长改写和近义表达</text>
-  <line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/>
-  <text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text>
-  <text x="900" y="1285" class="foot" text-anchor="end">02/06</text>
-  <style>
-    .label { font: 600 28px sans-serif; letter-spacing: 2px; fill: #687386; }
-    .index { font: 700 54px sans-serif; fill: #3f7ef0; }
-    .title { font: 800 62px sans-serif; fill: #14181f; }
-    .body { font: 400 38px sans-serif; fill: #14181f; }
-    .foot { font: 500 26px sans-serif; fill: #687386; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>哪一条能用？</title>
+<desc>工单 XR-2050 → 退款已经到账 → 和“退款到哪了”很像。工单 XR-2049 → 退款仍在审核 → 用户问的是这一单。两条都讲退款，只有一条编号对</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   02   检索</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">02  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">哪一条能用？</text>
+<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
+<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">工单 XR-2050</text>
+<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">退款已经到账</text>
+<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">和“退款到哪了”很像</text>
+<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
+<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">工单 XR-2049</text>
+<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">退款仍在审核</text>
+<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">用户问的是这一单</text>
+<rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">两条都讲退款，只有一条编号对</text>
 </svg>

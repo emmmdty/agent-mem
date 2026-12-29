@@ -1,143 +1,278 @@
-"""Generate deterministic SVG Xiaohongshu cards with readable Chinese text."""
+# offline-ok
+"""python3 xiaohongshu/agent-memory-series/scripts/make_cards.py [--check] [篇号 ...]
 
+从稿件中的图解表生成 SVG，或用 --check 查漏图和漂移。全系列约一秒。
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+from dataclasses import dataclass
 from html import escape
 from pathlib import Path
+from unicodedata import east_asian_width
+from xml.etree import ElementTree as ET
 
-OUT = Path(__file__).parents[1] / "images"
-W, H = 1080, 1440
-BLUE, NAVY, CORAL, PAPER, GRAY = "#3f7ef0", "#14181f", "#e87567", "#fbf8f1", "#687386"
-
-SETS = {
-    "01-why-memory": [
-        ("封面", "Agent 为什么需要记忆？", "从失忆对话到可验证的记忆系统"),
-        (
-            "01",
-            "没有记忆时",
-            "每轮对话只看眼前的 prompt\n用户说过的话不会自动留下来\n重复提问，重复犯错",
-        ),
-        (
-            "02",
-            "记忆不是“把聊天全塞进去”",
-            "写入：留下什么？\n检索：取回哪几条？\n更新：新旧事实冲突怎么办？\n删除：用户要求忘记时是否真删？",
-        ),
-        (
-            "03",
-            "最小接口只有 5 个动作",
-            "add 写入\nsearch 检索\nupdate 更新\ndelete 删除\nall 调试与评测",
-        ),
-        (
-            "04",
-            "先跑通，再变复杂",
-            "Buffer → Window → Vector → Graph → Time\n每一步都回答一个失败模式\n每一步都要测代价",
-        ),
-        (
-            "总结",
-            "记忆系统的第一原则",
-            "候选证据 ≠ 最终答案\n把写入、检索、更新、删除和评测分开\n下一篇：相似度为什么会漏掉关键事实",
-        ),
-    ],
-    "02-retrieval": [
-        ("封面", "检索到了，就等于记住了吗？", "向量相似度也会漏掉关键事实"),
-        ("01", "语义相似擅长什么？", "“我爱喝拿铁”\n能找到“我喜欢咖啡”\n\n它擅长改写和近义表达"),
-        (
-            "02",
-            "它会在哪些地方失手？",
-            "专有编号：XR-2049\n精确人名：Qian\n否定关系：不是 A\n时间条件：三个月前",
-        ),
-        (
-            "03",
-            "混合检索的真实做法",
-            "dense 找语义\nBM25 找词面\nRRF 只看名次融合\n\n弱通道要设门槛，否则噪声也能进 top-k",
-        ),
-        (
-            "04",
-            "检索成本要一起看",
-            "写入：embedding / 索引\n查询：编码 + top-k\n上下文：token 预算\n评测：recall、MRR、可答率",
-        ),
-        (
-            "总结",
-            "别问“哪个库最强”",
-            "先画出你的查询类型\n再用自己的小评测集测\n下一篇：为什么时间戳不能只存一个",
-        ),
-    ],
-    "03-time": [
-        ("封面", "“我现在在哪工作？”", "时间记忆不能只看最后一条消息"),
-        (
-            "01",
-            "记录时间 ≠ 生效时间",
-            "今天说：下个月入职长风科技\nrecorded_at = 今天\nvalid_from = 下个月\n\n两个时间轴回答不同问题",
-        ),
-        (
-            "02",
-            "旧事实不能随手删除",
-            "星辰银行：曾经是真的\n长风科技：后来才生效\n\n给旧事实盖 valid_to\n历史查询仍然有答案",
-        ),
-        (
-            "03",
-            "时序检索要问清楚 as_of",
-            "现在在哪？→ 当前有效事实\n三个月前在哪？→ 指定时点\n来源是什么？→ provenance\n\n没有时点，答案无法审计",
-        ),
-        (
-            "04",
-            "时间模块的代价",
-            "规则解析覆盖面窄\nLLM 抽取会出错、漏抽、花钱\n实体/事实更新要处理冲突\n删除还要级联清理派生数据",
-        ),
-        (
-            "总结",
-            "时间是记忆的一部分",
-            "保存事实 + 生效区间 + 来源\n不要让模型自己猜哪条最新\n下一篇：图关系如何帮助多跳问题",
-        ),
-    ],
-}
+ROOT = Path(__file__).resolve().parents[1]
+IMG = ROOT / "images"
+BLUE, INK, PALE = "#3f7ef0", "#102849", "#e6efff"
+TEXT, MUTED, RUST = "#184da7", "#465d78", "#a33c32"
+WHITE, PAPER, PINK = "#ffffff", "#faf9f5", "#fbe6e1"
+FONT = "Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif"
 
 
-def card(path: Path, label: str, title: str, body: str, index: int, total: int) -> None:
-    body_lines = []
-    for paragraph in body.split("\n"):
-        body_lines.extend([paragraph[i : i + 18] for i in range(0, len(paragraph), 18)] or [""])
-    y = 565
-    body_svg = ""
-    for line in body_lines:
-        body_svg += f'<text x="110" y="{y}" class="body">{escape(line)}</text>'
-        y += 66
-    decoration = (
-        f'<rect x="760" y="170" width="170" height="170" rx="28" fill="{BLUE}" opacity=".95"/>'
-        f'<circle cx="845" cy="255" r="24" fill="{CORAL}"/>'
-        f'<path d="M785 375 C850 330 900 440 940 390" fill="none" stroke="{BLUE}" stroke-width="12" stroke-linecap="round"/>'
+@dataclass(frozen=True)
+class Card:
+    path: Path
+    kind: str
+    title: str
+    lines: list[str]
+    note: str
+
+
+def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
+    sections = re.split(r"^## (.+)\n", path.read_text(encoding="utf-8"), flags=re.M)
+    post = dict(zip(sections[1::2], (s.strip() for s in sections[2::2]), strict=True))
+    post["标题"] = sections[0].strip().split("｜", 1)[1]
+    for key in ("正文", "封面文案", "发布顺序", "标签", "出处与延伸", "评论区问题", "图解脚本"):
+        if not post.get(key):
+            raise ValueError(f"{path.name} 缺少 {key}")
+    cards = []
+    for i, row in enumerate(post["图解脚本"].splitlines()[2:], 1):
+        link, kind, title, diagram, note = (part.strip() for part in row.strip("|").split("|"))
+        suffix = "-cover" if path.stem == "01-why-memory" and i == 1 else ""
+        target = IMG / f"{path.stem}-{i:02d}{suffix}.svg"
+        if link != f"[{i:02d}](images/{target.name})":
+            raise ValueError(f"{path.name} 图序有误 {link}")
+        cards.append(Card(target, kind, title, diagram.split("<br>"), note))
+    if len(cards) != 6 or cards[0].kind != "封面" or cards[-1].kind != "清单":
+        raise ValueError(f"{path.name} 需要封面、四张解说和清单")
+    if cards[0].title.replace("<br>", "") != post["标题"] or cards[0].note != post["封面文案"]:
+        raise ValueError(f"{path.name} 封面与标题或副题不一致")
+    return post, cards
+
+
+def width(s: str) -> float:
+    return sum(
+        1
+        if east_asian_width(c) in "WF" or c in "MW@→"
+        else 0.69
+        if c.isupper() or c.isdigit()
+        else 0.56
+        for c in s
     )
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-  <rect width="{W}" height="{H}" fill="{PAPER}"/>
-  <rect x="36" y="36" width="{W - 72}" height="{H - 72}" rx="36" fill="none" stroke="{NAVY}" stroke-width="4"/>
-  {decoration}
-  <text x="110" y="145" class="label">AGENT-MEM  ·  图解连载</text>
-  <text x="110" y="235" class="index">{escape(label)}</text>
-  <text x="110" y="430" class="title">{escape(title)}</text>
-  {body_svg}
-  <line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/>
-  <text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text>
-  <text x="900" y="1285" class="foot" text-anchor="end">{index:02d}/{total:02d}</text>
-  <style>
-    .label {{ font: 600 28px sans-serif; letter-spacing: 2px; fill: {GRAY}; }}
-    .index {{ font: 700 54px sans-serif; fill: {BLUE}; }}
-    .title {{ font: 800 62px sans-serif; fill: {NAVY}; }}
-    .body {{ font: 400 38px sans-serif; fill: {NAVY}; }}
-    .foot {{ font: 500 26px sans-serif; fill: {GRAY}; }}
-  </style>
-</svg>'''
-    path.write_text(svg)
 
 
-for slug, cards in SETS.items():
-    for i, (label, title, body) in enumerate(cards, 1):
-        card(OUT / f"{slug}-{i:02d}.svg", label, title, body, i, len(cards))
+class Art:
+    def __init__(self, card: Card):
+        self.card = card
+        self.parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="{FONT}" xml:lang="zh-CN" role="img">',
+            "<title>" + escape(card.title.replace("<br>", "")) + "</title>",
+            "<desc>" + escape("。".join([*card.lines, card.note])) + "</desc>",
+        ]
+        self.rect(0, 0, 1080, 1440, PAPER, 0)
 
-# Cover card references the generated raster background and overlays deterministic text.
-(
-    OUT / "01-why-memory-01-cover.svg"
-).write_text("""<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<image href="cover-bg.png" width="1080" height="1440" preserveAspectRatio="xMidYMid slice"/>
-<rect x="70" y="70" width="940" height="360" rx="30" fill="#14181f" opacity=".92"/>
-<text x="120" y="155" fill="#9bbcff" font-family="sans-serif" font-size="30" font-weight="700">AGENT-MEM · 图解连载 01</text>
-<text x="120" y="265" fill="white" font-family="sans-serif" font-size="72" font-weight="800">Agent 为什么需要记忆？</text>
-<text x="120" y="345" fill="#e7ebf5" font-family="sans-serif" font-size="36">从失忆对话到可验证的记忆系统</text>
-</svg>""")
+    def rect(self, x, y, w, h, color, r=24):
+        self.parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"/>'
+        )
+
+    def line(self, x, y, end, bottom, color=BLUE, stroke=6):
+        self.parts.append(
+            f'<path d="M{x} {y} L{end} {bottom}" stroke="{color}" stroke-width="{stroke}" stroke-linecap="round"/>'
+        )
+
+    def circle(self, x, y, r, color):
+        self.parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>')
+
+    def text(self, x, y, s, size, limit, color=INK, bold=500, anchor="start"):
+        sz = min(size, int(limit / max(0.01, width(s))))
+        if sz < min(size, 40) or not s:
+            raise ValueError(f"{self.card.path.name} 字号 {sz} 太小，精简「{s}」")
+        self.parts.append(
+            f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{bold}" text-anchor="{anchor}" fill="{color}">{escape(s)}</text>'
+        )
+
+    def header(self, n, i, topic):
+        self.rect(70, 68, 20, 43, BLUE, 6)
+        self.text(110, 104, f"记忆图解   /   {n:02}   {topic}", 36, 650, INK, 700)
+        self.text(1008, 104, f"{i:02}  /  06", 34, 210, MUTED, 600, "end")
+        for j in range(6):
+            self.rect(72 + j * 158, 140, 146, 7, BLUE if j < i else "#cedaec", 3)
+
+    def cover(self):
+        a, b = self.card.title.split("<br>")
+        self.text(70, 330, a, 104, 940, INK, 900)
+        self.text(70, 470, b, 104, 940, TEXT, 900)
+        self.text(73, 585, self.card.note, 49, 934, MUTED)
+        # 三个标签分别放在转折前、转折处和转折后。
+        self.rect(70, 695, 940, 513, INK, 40)
+        self.line(215, 917, 865, 917, "#99beff", 7)
+        for j, s in enumerate(self.card.lines):
+            x = 225 + j * 315
+            if j:
+                self.line(x - 176, 899, x - 154, 917, WHITE)
+                self.line(x - 176, 935, x - 154, 917, WHITE)
+            self.circle(x, 917, 102, BLUE if j == 1 else "#243f66")
+            self.symbol(x, 917, s.split("·")[0])
+            self.text(x, 1112, s.split("·")[1], 50, 275, WHITE, 700, "middle")
+        self.text(72, 1330, "从零开始学 Agent 记忆", 38, 650, INK, 700)
+        self.text(1008, 1330, "向左滑动  →", 36, 300, TEXT, 700, "end")
+
+    def symbol(self, x, y, icon):
+        if icon == "查":
+            self.circle(x - 12, y - 11, 44, WHITE)
+            self.circle(x - 12, y - 11, 34, INK)
+            self.line(x + 21, y + 22, x + 56, y + 57, WHITE, 12)
+        elif icon == "时":
+            self.circle(x, y, 57, WHITE)
+            self.line(x, y, x, y - 35, INK, 10)
+            self.line(x, y, x + 26, y + 13, INK, 10)
+        elif icon == "图":
+            for a, b, c, d in [(-46, 36, 0, -41), (0, -41, 48, 36), (-46, 36, 48, 36)]:
+                self.line(x + a, y + b, x + c, y + d, WHITE, 8)
+                self.circle(x + a, y + b, 20, WHITE)
+        elif icon == "锁":
+            self.circle(x, y - 20, 36, WHITE)
+            self.circle(x, y - 20, 24, INK)
+            self.rect(x - 48, y - 9, 96, 67, WHITE, 10)
+            self.circle(x, y + 22, 11, INK)
+        elif icon == "问":
+            self.rect(x - 60, y - 48, 120, 90, WHITE, 23)
+            self.parts.append(f'<path d="M{x - 33} {y + 35}v28l36 -28Z" fill="white"/>')
+            for dx in [-30, 0, 30]:
+                self.circle(x + dx, y - 3, 7, INK)
+        elif icon == "表":
+            for j, h in enumerate([49, 107, 76]):
+                self.rect(x - 53 + j * 40, y + 52 - h, 25, h, WHITE, 4)
+        elif icon == "纸":
+            self.rect(x - 46, y - 58, 92, 116, WHITE, 9)
+            for j in range(3):
+                self.line(
+                    x - 23, y - 24 + j * 24, x + (10 if j == 2 else 24), y - 24 + j * 24, INK, 7
+                )
+        elif icon == "对":
+            self.line(x - 49, y, x - 14, y + 35, WHITE, 15)
+            self.line(x - 14, y + 35, x + 53, y - 35, WHITE, 15)
+        elif icon == "错":
+            for d in [-1, 1]:
+                self.line(x - 37, y + 37 * d, x + 37, y - 37 * d, "#ffc6bd", 15)
+        else:
+            raise ValueError(icon)
+
+    def diagram(self):
+        kind = self.card.kind
+        rows = [s.split(" → ") for s in self.card.lines]
+        self.text(70, 285, self.card.title, 73, 940, INK, 800)
+        if kind == "对照":
+            for j, (label, value, reason) in enumerate(rows):
+                y = 368 + j * 366
+                self.rect(70, y, 940, 332, PALE if j == 0 else "#e4eee9")
+                self.text(116, y + 77, label, 42, 840, TEXT if not j else "#165847", 700)
+                self.text(116, y + 182, value, 64, 840, INK, 800)
+                self.text(116, y + 274, reason, 45, 840, MUTED)
+        elif kind == "刻度":
+            for j, (label, value) in enumerate(rows):
+                num, den = map(int, value.split("/"))
+                y = 453 + j * 244
+                self.text(77, y, label, 50, 650, INK, 700)
+                self.text(1000, y, value, 62, 240, TEXT, 800, "end")
+                for k in range(den):
+                    self.rect(
+                        78 + 924 * k // den,
+                        y + 45,
+                        924 // den - 10,
+                        61,
+                        BLUE if k < num else "#d5deea",
+                        9,
+                    )
+        elif kind in ("流程", "时间"):
+            self.line(130, 464, 130, 960, BLUE, 7)
+            for j, (label, detail) in enumerate(rows):
+                y = 465 + j * 249
+                self.circle(130, y, 48, BLUE)
+                if kind == "时间":
+                    self.circle(130, y, 29, WHITE)
+                    self.circle(130, y, 14, TEXT)
+                else:
+                    self.text(130, y + 15, str(j + 1), 43, 85, WHITE, 800, "middle")
+                self.text(223, y - 8, label, 58, 786, TEXT, 800)
+                self.text(223, y + 76, detail, 46, 786, INK)
+                if j < 2:
+                    self.line(112, y + 130, 130, y + 150)
+                    self.line(148, y + 130, 130, y + 150)
+        elif kind in ("判别", "清单"):
+            for j, (label, detail) in enumerate(rows):
+                y = 380 + j * 244
+                self.rect(70, y, 940, 211, WHITE)
+                if kind == "清单":
+                    self.rect(104, y + 66, 78, 78, PALE, 16)
+                    self.line(121, y + 105, 138, y + 122, TEXT, 8)
+                    self.line(138, y + 122, 165, y + 89, TEXT, 8)
+                    self.text(222, y + 83, label, 50, 747, TEXT, 800)
+                    self.text(222, y + 159, detail, 45, 749, INK)
+                else:
+                    self.rect(70, y, 287, 211, PALE)
+                    self.text(214, y + 122, label, 49, 252, TEXT, 800, "middle")
+                    self.text(390, y + 122, detail, 46, 590, INK, 600)
+        elif kind == "纠错":
+            for j, (label, detail) in enumerate(rows):
+                y = 374 + j * 243
+                self.rect(70, y, 940, 213, [PINK, WHITE, PALE][j])
+                self.text(115, y + 79, label, 42, 835, [RUST, MUTED, TEXT][j], 700)
+                self.text(115, y + 161, detail, 51, 835, INK, 700)
+        else:
+            raise ValueError(kind)
+        self.rect(70, 1177, 940, 177, INK, 27)
+        self.text(540, 1282, self.card.note, 46, 861, WHITE, 700, "middle")
+
+    def render(self, n, i, topic):
+        self.header(n, i, topic)
+        if len(self.card.lines) != (2 if self.card.kind == "对照" else 3):
+            raise ValueError(self.card.path)
+        if i == 1:
+            self.cover()
+        else:
+            self.diagram()
+        return "\n".join([*self.parts, "</svg>", ""])
+
+
+def pages(numbers):
+    posts = sorted(ROOT.glob("[0-9][0-9]-*.md"))
+    if [int(p.name[:2]) for p in posts] != list(range(1, 25)):
+        raise ValueError("检查 01 至 24 篇的编号")
+    for n, path in enumerate(posts, 1):
+        if not numbers or n in numbers:
+            yield n, path, *read_post(path)
+
+
+def main(first=1):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("numbers", nargs="*", type=int, choices=range(1, 25))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    targets = {}
+    for n, _, post, cards in pages(args.numbers or list(range(first, 4))):
+        for i, card in enumerate(cards, 1):
+            svg = Art(card).render(n, i, post["栏目"])
+            ET.fromstring(svg)
+            targets[card.path] = svg.encode()
+    if (
+        not args.numbers
+        and first == 1
+        and (extra := set(IMG.glob("0[123]-*.svg")) - targets.keys())
+    ):
+        raise ValueError(f"未引用 SVG {extra}")
+    for path, data in targets.items():
+        if path.exists() and path.read_bytes() == data:
+            continue
+        if args.check:
+            raise ValueError(f"图片缺失或与稿件不符 {path}")
+        path.write_bytes(data)
+    print(f"SVG {len(targets)} 张。读法：已核对稿件图序、字号下限与 XML，版面另看缩图。")
+
+
+if __name__ == "__main__":
+    main()
