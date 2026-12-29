@@ -1,5 +1,9 @@
 # 小红书连载：从零开始学 Agent 记忆
 
+![对话存进抽屉，检索时取出一张卡片](agent-memory-series/images/index-drawer.png)
+
+[无字原图与生成提示词](agent-memory-series/VISUAL.md)
+
 ## 系列定位
 
 - **人设**：把论文里的 Agent 记忆机制拆成能运行、能测量、能复盘的小实验。

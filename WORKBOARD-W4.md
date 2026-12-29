@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:14 +08，swarm/xhs。
+- 正在做与已完成 内置 ImageGen 生成索引图，README 引用，VISUAL.md 记录完整提示词。
+- 验证 identify 检查两张 PNG，python3 tools/check_content.py 通过。第 2 章 260 token 下交换第 3、4 条，sink 从保留变为漏掉，pinned 两次保留。第 7 章规则摘要第 1、5 轮命中 5/8、2/8。
+- 未决与下一步 将两组离线结果写入 05、15 篇并增加复现脚本。
+
+## 前次记录
+
 - 时间 2026-12-30 01:12 +08，分支 swarm/xhs，起点 3d7a246。只写本文件、xiaohongshu 和 research。按后段指令以 08:30 为收尾目标，监督信号优先，09:00 前停。
 - 正在做 24 篇改稿与移动端图解。已读仓库规范、主看板、日历、稿件和生成器，查过教材各章表格、制图数据、接口与评测代码。
 - 证据 `git ls-files 'xiaohongshu/**.svg' | wc -l` 得 144，`python3 tools/check_content.py` 得 65 篇、137 条本地引用、154 个 SVG、0 错误。rsvg-convert 缩至 300 像素发现第 19 篇标题压图。
