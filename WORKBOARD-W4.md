@@ -2,13 +2,18 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 02:04 +0800，swarm/xhs，接 d63a660。第 12、17 篇稿件、11 张 SVG、发布稿和 scripts/check_examples.py 已更新。
+- 实验 白鹭 P7 评审搭配 P7 或 P8 试用，向量相似度均固定为 0.6。门槛 0.4 都双向链接，直接 update 试用内容后仅评审指向试用，删除试用后链接清空。门槛 0.61 都没连。关闭决策，未测论文模型。第 17 篇累计 10 分，窗口 2 条时无产出且仍为 10，窗口 3 条时生成按分数排序的摘录并归零。未改 minimem。
+- 验证 根 python3 -B -m pytest -p no:cacheprovider tests/test_agentic.py tests/test_skill.py 通过 45 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 12、17 缩图。根 python3 -B tools/check_content.py 为 69 篇 600 引用 154 SVG 0 错。
+- 下一步 已试 01、24 两条点餐记录，默认搜“不加芫荽”只返牛肉面，关闭时间加分后为空。20 去返程只交换两地，字集合相同。补入脚本和图卡。无遗留实验或远端操作。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 本次轮换确认时间 2026-12-30 02:00:23 +0800。
 - 时间 2026-12-30 01:58 +0800，swarm/xhs，接 c37cbc0。更新 16-skill-memory 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。
 - 实验 监督交接，已暂停新任务。前批 3c6f8ec 完成 02、06 退款 BM25，a26a22f 完成 07 双榜，c37cbc0 完成 14 周报归档。本批 16 预设 ScriptedLLM 技能“导入固定宽度的员工编号”。导入位数不固定的员工编号、导入本月件数都误命中，统计本月件数未命中。漏填位数时原样保留占位符，未实际导表或调用真实模型。python3 -B -m pytest -p no:cacheprovider tests/test_skill.py 通过 24 项。本席未创建 schedule 或定时任务，无待取消项。浏览器和本地验证均已结束，未发起或终止远端实验，未 push。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看该篇六张缩图。根 python3 -B tools/check_content.py 为 69 篇 599 引用 154 SVG 0 错。
 - 下一步 接棒后先核 git 和本记录，再看 12 白鹭项目。已读 minimem/agentic.py，尚未实测。建议固定两条笔记，核对同名不同编号时的双向链接、改写后是否对称和删除后有无残留。区分教材模拟与论文机制，不改 minimem。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 01:57 +0800，swarm/xhs，接 a26a22f。更新 14-memory-tiers 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。
 - 实验 近期容量 1 条，k=3，默认搜两条，含归档搜三条。开启归档摘要后提回常驻层仍缺 P7，空库关闭摘要重测才读回原件。假向量只用来跑接口，不看排名。python3 -B -m pytest -p no:cacheprovider tests/test_layered.py 通过 24 项。

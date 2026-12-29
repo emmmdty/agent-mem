@@ -4,16 +4,19 @@
 用仓库的实际实现核对图卡中的数字和边界。只用本机 CPU，约两秒。
 """
 
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from runpy import run_path
 
 from minimem import BufferMemory, MemoryItem
+from minimem.agentic import AgenticMemory
 from minimem.graph import GraphMemory
 from minimem.temporal import TemporalGraphMemory
 from minimem.utils.bm25 import BM25, tokenize
-from minimem.utils.embedding import get_embedder
+from minimem.utils.embedding import Embedder, get_embedder
 from minimem.utils.entities import RuleExtractor
+from minimem.utils.llm import ScriptedLLM
 from minimem.vector import VectorMemory, reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
@@ -141,11 +144,21 @@ def retrieval():
     print("06 查 XR-2050 命中，横线换空格后为空。口语问法只命中 2049，补编号后 2050 排第一")
 
 
+class FixedVectors(Embedder):
+    """用手写的二维单位向量控制相似度，不评估语义模型。"""
+
+    dim = 2
+
+    def __init__(self, vectors):
+        self.vectors = vectors
+
+    def encode(self, texts):
+        import numpy as np
+
+        return np.array([self.vectors[t] for t in texts], dtype=float)
+
+
 def fusion():
-    import numpy as np
-
-    from minimem.utils.embedding import Embedder
-
     scores = reciprocal_rank_fusion({"dense": ["A", "B"], "bm25": ["C", "B"]})
     assert scores["A"] == scores["C"] == 1 / 61 < scores["B"] == 2 / 62
     print(f"07 A 与 C 各 {scores['A']:.4f}，B 得 {scores['B']:.4f}")
@@ -153,16 +166,10 @@ def fusion():
     a, b, c = "XR-2049 退款仍在审核", "退款到账通知模板", "XR-2050 退款已经到账"
     query = "XR-2049 到账了吗？"
 
-    class FixedVectors(Embedder):
-        # 只控制向量榜顺序。关键词榜仍由同一批文本上的 BM25 计算。
-        dim = 2
-
-        def encode(self, texts):
-            vectors = {query: (1, 0), a: (1, 0), b: (0.8, 0.6), c: (0, 1)}
-            return np.array([vectors[t] for t in texts], dtype=float)
-
+    # 只控制向量榜顺序。关键词榜仍由同一批文本上的 BM25 计算。
+    vectors = FixedVectors({query: (1, 0), a: (1, 0), b: (0.8, 0.6), c: (0, 1)})
     for limit in (2, 3):
-        store = VectorMemory(embedder=FixedVectors(), candidate_k=limit)
+        store = VectorMemory(embedder=vectors, candidate_k=limit)
         store.add_many([a, b, c], user_id="林")
         for mode, order in [("dense", [a, b, c]), ("bm25", [c, b, a])]:
             hits = store.search(query, k=3, mode=mode, user_id="林")
@@ -256,12 +263,38 @@ def provenance():
     print("11 “搬去”未抽出事实，“搬到”使城东在 4 月 4 日生效，按来源回查仍有“可能”")
 
 
+def note_links():
+    # 两组只换试用项目号，保持相似度不变。直接改正文，区别于第 13 篇的决策更新。
+    user = "林"
+    review = "白鹭 P7 原型通过评审"
+    for code in ("P7", "P8"):
+        trial, revised = f"白鹭 {code} 开始试用", f"白鹭 {code} 延期试用"
+        vectors = FixedVectors({review: (1, 0), trial: (0.6, 0.8), revised: (0.6, 0.8)})
+        for threshold in (0.4, 0.61):
+            llm = ScriptedLLM(strict=True)
+            llm.register(
+                "加工成一条结构化记忆笔记",
+                lambda prompt: json.dumps({"summary": prompt.split("消息：")[-1]}),
+            )
+            store = AgenticMemory(
+                llm=llm, embedder=vectors, enable_update=False, link_threshold=threshold
+            )
+            a = store.add(review, user_id=user)
+            b = store.add(trial, user_id=user)
+            linked = threshold == 0.4
+            assert store.note_of(a).links == ([b] if linked else [])
+            assert store.note_of(b).links == ([a] if linked else [])
+            store.update(b, {"content": revised}, user_id=user)
+            assert store.note_of(b).summary == revised and not store.note_of(b).links
+            assert store.note_of(a).links == ([b] if linked else [])
+            store.delete(b, user_id=user)
+            assert store.note_of(b) is None and not store.note_of(a).links
+            assert [i.content for i in store.all(user_id=user)] == [review]
+            state = "双向 → 仅评审指向试用 → 无链接" if linked else "始终无链接"
+            print(f"12 P7 评审和 {code} 试用，门槛 {threshold}，新增、改写、删除后{state}")
+
+
 def preference():
-    import json
-
-    from minimem.agentic import AgenticMemory
-    from minimem.utils.llm import ScriptedLLM
-
     # 只留一条候选，放宽阈值，预设模型输出。此处检查动作的后果，不评判语义。
     inputs = ["以后都少糖，记一下。", "以后还是少糖。", "以后改成无糖。", "不要保存糖度了。"]
     notes = iter(inputs)
@@ -362,10 +395,7 @@ def summary():
 
 
 def import_skill():
-    import json
-
     from minimem.skill import SkillMemory
-    from minimem.utils.llm import ScriptedLLM
 
     spec = {
         "name": "保留编号",
@@ -398,17 +428,34 @@ def import_skill():
 def reflection():
     from minimem.skill import SkillMemory
 
-    store = SkillMemory(reflect_threshold=10, embedder=get_embedder("fake"))
-    for score, kind, expected in [
-        (3, "event", False),
-        (5, "event", False),
-        (9, "reflection", False),
-        (2, "event", True),
-    ]:
-        store.add(MemoryItem("手填示例", kind=kind, metadata={"importance": score}), user_id="周")
-        assert store.should_reflect(user_id="周") == expected
-    assert not store.should_reflect(user_id="林")
-    print("17 重要性 3 + 5 + 2 达到 10，反思产物分数不累加")
+    user = "周"
+    events = [("编号丢了前导零", 3), ("把编号列改为文本", 5), ("件数列可以求和", 2)]
+    for size in (2, 3):
+        store = SkillMemory(
+            reflect_threshold=10, max_reflect_window=size, embedder=get_embedder("fake")
+        )
+        ids = []
+        for (text, score), total in zip(events, (3, 8, 10), strict=True):
+            event = MemoryItem(text, kind="event", metadata={"importance": score})
+            ids.append(store.add(event, user_id=user))
+            assert store.stats(user_id=user)["累积重要性"] == total
+            assert store.should_reflect(user_id=user) == (total >= 10)
+            assert not store.should_reflect(user_id="林")
+            notes = store.maybe_reflect(user_id=user)
+            if total < 10:
+                assert not notes
+        if size == 2:
+            assert not notes and store.should_reflect(user_id=user)
+            assert store.stats(user_id=user)["累积重要性"] == 10
+        else:
+            (note,) = notes
+            assert note.kind == "reflection" and note.metadata["derived_from"] == ids
+            assert note.content == "近期要点：把编号列改为文本；编号丢了前导零；件数列可以求和"
+            assert note.metadata["importance"] == 7
+            assert store.stats(user_id=user)["累积重要性"] == 0
+            assert not store.should_reflect(user_id=user)
+        remaining = store.stats(user_id=user)["累积重要性"]
+        print(f"17 同样达到 10 分，窗口 {size} 条，产出 {len(notes)} 条，累计分剩 {remaining}")
 
 
 def evaluation():
@@ -487,6 +534,7 @@ if __name__ == "__main__":
     names()
     purge()
     provenance()
+    note_links()
     preference()
     weekly_report()
     summary()
