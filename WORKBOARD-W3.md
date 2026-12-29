@@ -2,11 +2,11 @@
 
 ## 最新交接
 
-- 时间：2026-12-30 01:14（CST）
+- 时间：2026-12-30 01:16（CST）
 - 正在做什么：首轮提交后补齐练习与小红书/公众号稿件的真实链接，完成第二轮验证。
 - 已完成 + 证据命令：新增 05–12 八题，补齐 01–04 的 README，更新总入口和结构回归。`python3 exercises/run_all.py` 实测输出 `all exercises passed (12/12)`。`python3 -m pytest exercises tests/test_exercises_library.py -q` 实测 38 个测试通过。`uv run ruff check exercises tests/test_exercises_library.py` 与 `uv run ruff format --check exercises tests/test_exercises_library.py` 均通过。第二轮补链后 `python3 exercises/run_all.py` 仍为 12/12，`python3 -m pytest exercises tests/test_exercises_library.py -q` 仍为 38 个通过。全仓 `uv run pytest -q` 在收集阶段因当前环境缺少源码路径/可选依赖 `networkx` 失败，未改动其他目录。加上 `PYTHONPATH=.` 后仍只有既有 graph/temporal/base 测试因 `networkx` 缺失失败，练习相关测试不受影响。
 - 未决项：无功能未决项。公众号目前只有一篇基础长文，README 明确标成待补，不虚构不存在的链接。
-- 下一步：提交文档链接校准，并保持工作树干净。
+- 下一步：保持工作树干净，等待集成或监督收尾。
 
 ## 练习清单
 
