@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:30（Asia/Taipei）
+- 当前进展：接棒后重新核对当前 HEAD 与发布候选，仓库内可执行验收仍全部通过，未发现需要修改的正文、图片或代码问题。
+- 关键证据：当前分支 `swarm/wechat`，工作树干净。实际运行 `uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q`、`uv run python docs/chapter6/code/02_cost_and_failure.py`、`uv run python docs/chapter9/code/02_why_editing_is_hard.py` 和 `uv run python exercises/run_all.py`，均成功；章节 6 输出为 30 次调用、4,744 个写入 token、约 1,105 次检索打平，4 个练习均 PASS。`wechat/PUBLISH_MANIFEST.md` 逐项校验 33 个文件，`hash_errors=0`。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录和评论反馈仍需人工环境；第 9 章 GPU 编辑实验本窗口未重跑，在线 API 也未运行。
+- 明确下一步：若无新的内容反馈，按 `wechat/PUBLISH_CHECKLIST.md` 做人工上传和手机预览，并用当前 manifest 核对版本；仓库侧保持当前发布候选。
+
 - 本次轮换确认时间：2026-12-30 05:29（Asia/Taipei）
 - 当前进展：W2 公众号/GitHub 长文已锁定发布候选，仓库内可执行验收已完成。本轮未开启新任务。
 - 关键证据：当前分支 `swarm/wechat`，交接前工作树干净。16 篇正文通过本地链接、Python 代码路径、H1/标题层级和图片 alt 审计；9 条图卡范围覆盖 90 个 SVG，README 16 行配图表全部匹配资源；25 个去重外部 URL 最近一次检查均返回 2xx；manifest 33 项 SHA-256 全部匹配；`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。最近已验证的内容改动包括 `1bc41af` 的 OWASP 外链修复和 `499973d` 的来源标记补齐，manifest 分别在 `202eff7`、`c3fec4c` 重锁。
