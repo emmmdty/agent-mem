@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:09（Asia/Taipei）
+- 正在做什么：修补公众号正文延伸阅读的事实类型标记，并完成发布候选回归。
+- 已完成+证据：`wechat/01-agent-memory-basics.md` 的 4 条论文或官方文档延伸阅读已补 `📄` 标记，内容提交为 `499973d`；`wechat/PUBLISH_MANIFEST.md` 已重生成，manifest 提交为 `c3fec4c`。原样 `sha256sum` 命令 33 项全部匹配。来源标记审计为 0 条 URL 列表缺标记；16 篇正文本地链接、Python 代码路径和一级标题扫描均为 0 个错误。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。
+- 未决项：公众号后台上传、真实手机编辑器预览、评论反馈和 GPU 重跑仍需要外部环境。
+- 下一步：后续上传前继续按 `wechat/PUBLISH_CHECKLIST.md` 和 `wechat/PUBLISH_MANIFEST.md` 操作。仓库侧暂无新的内容缺口。
+
+
 - 本次轮换确认时间：2026-12-30 05:05（Asia/Taipei）
 - 正在做什么：继续做发布候选的仓库内审计，确认交接元数据和清单命令没有漂移。
 - 已完成+证据：本轮审计基线为 `6e418f6`，提交后工作树干净。按 `wechat/PUBLISH_MANIFEST.md` 原样执行 `sha256sum`，33 项全部匹配；16 篇正文的本地 Markdown 锚点扫描为 0 个断链，正文共 26 个本地链接、8 个图片链接和 5 个外部链接。根 `WORKBOARD.md` 仍是全项目旧看板，W2 的发布候选记录已在本文件维护，本轮未改其他工作流文件。
