@@ -30,5 +30,14 @@ def test_two_hop_retrieval() -> None:
     assert graph.within_hops("Alice", 2) == {"项目A", "结果B"}
 
 
+def test_unknown_start_does_not_mutate_graph() -> None:
+    graph = RelationGraph()
+    graph.link("Alice", "项目A")
+    before = {node: set(neighbors) for node, neighbors in graph.edges.items()}
+    assert graph.within_hops("missing") == set()
+    assert graph.edges == before
+
+
 if __name__ == "__main__":
     test_two_hop_retrieval()
+    test_unknown_start_does_not_mutate_graph()

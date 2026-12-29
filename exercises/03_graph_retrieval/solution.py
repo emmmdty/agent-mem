@@ -21,7 +21,7 @@ class RelationGraph:
             node, depth = queue.popleft()
             if depth == hops:
                 continue
-            for neighbor in self.edges[node]:
+            for neighbor in self.edges.get(node, ()):
                 if neighbor not in seen:
                     seen.add(neighbor)
                     queue.append((neighbor, depth + 1))
