@@ -80,11 +80,15 @@ Specificity / Locality：无关问题是否保持原样
 不要用“检索多了一次调用”作为唯一理由改参数。把检索延迟、上下文 token、更新频率、删除要求和审计成本放在同一张表中比较。很多场景中，外部记忆多一次查询，却换来了可回滚和可解释。
 
 ```bash
+# 需要独立环境、模型下载和 GPU；本仓库默认环境不运行这两条
 python docs/chapter9/code/01_model_edit.py
 python docs/chapter9/code/03_minimal_edit.py
+
+# 完全离线的概念演示，不需要 torch 或模型文件
+python docs/chapter9/code/02_why_editing_is_hard.py
 ```
 
-上面的脚本依赖可能很重。没有对应模型和 GPU 时不要把未运行结果写成已验证，可先阅读离线配置和评测维度。
+前两条脚本依赖可能很重。没有对应模型和 GPU 时不要把未运行结果写成已验证，先运行最后一条离线演示，或阅读配置和评测维度。
 
 ## 6. 练习与延伸阅读
 
