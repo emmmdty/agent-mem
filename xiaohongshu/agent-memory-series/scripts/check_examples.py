@@ -287,6 +287,46 @@ def preference():
     print("13 预设动作，重复不增行，更新后原文少糖、摘要无糖，删除后仅剩撤回请求")
 
 
+def weekly_report():
+    from minimem.layered import LayeredMemory
+
+    user = "林"
+    task = "只写已验收项目"
+    old = "去年复盘，验收单 P7。"
+
+    def item(text, year, layer):
+        stamp = datetime(year, 3, 4, tzinfo=timezone.utc)
+        return MemoryItem(text, created_at=stamp, metadata={"layer": layer})
+
+    for summarize in (True, False):
+        store = LayeredMemory(
+            recall_capacity=1, archival_summarize=summarize, embedder=get_embedder("fake")
+        )
+
+        rule = store.add(item(task, 2026, "core"), user_id=user)
+        last_year = store.add(item(old, 2025, "recall"), user_id=user)
+        assert store.layer_of(last_year, user_id=user) == "recall"
+        current = store.add(item("本周验收单 P8。", 2026, "recall"), user_id=user)
+        assert store.layer_of(last_year, user_id=user) == "archival"
+        assert store.layer_of(current, user_id=user) == "recall"
+        assert store.core_context(user_id=user) == f"- {task}"
+
+        # 返回上限覆盖三条，检查可见范围和原文，不用哈希向量评估排序。
+        query = "去年验收单"
+        hits = store.search(query, user_id=user, k=3)
+        assert {h.item.id for h in hits} == {rule, current}
+        hits = store.search(query, user_id=user, k=3, include_archival=True)
+        assert {h.item.id for h in hits} == {rule, current, last_year}
+        archived = next(h for h in hits if h.item.id == last_year)
+        expected = "去年复盘" if summarize else old
+        assert archived.content == expected and archived.debug["summarized"] == int(summarize)
+        assert store.core_context(user_id=user) == f"- {task}"
+        store.promote(last_year, user_id=user)
+        assert store.core_context(user_id=user).splitlines() == [f"- {expected}", f"- {task}"]
+        state = "开启" if summarize else "关闭"
+        print(f"14 归档摘要{state}，提回常驻层后读到“{expected}”")
+
+
 def summary():
     demo = run_path(str(DOCS / "chapter7/code/02_summary_decay.py"))
     original = demo["ORIGINAL"]
@@ -414,6 +454,7 @@ if __name__ == "__main__":
     purge()
     provenance()
     preference()
+    weekly_report()
     summary()
     reflection()
     evaluation()

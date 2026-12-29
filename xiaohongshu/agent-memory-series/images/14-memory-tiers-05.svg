@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>高频也会过期</title>
-<desc>误区 → 上周“只写华东”一直放在常驻层。本周 → 周报已改成全国范围。调整 → 任务结束时清掉临时限制。常驻区里也要有更新和撤回规则</desc>
+<title>提回常驻层能恢复吗？</title>
+<desc>试一次 → 把去年那条提回常驻层。再读内容 → 依然只剩“去年复盘”。另建空库对照 → 写入前关掉归档摘要，提回后有 P7。移动记录不会自动补回截掉的字</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   14   分层</text>
@@ -11,16 +11,16 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">高频也会过期</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">提回常驻层能恢复吗？</text>
 <rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">误区</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">上周“只写华东”一直放在常驻层</text>
+<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">试一次</text>
+<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">把去年那条提回常驻层</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">本周</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">周报已改成全国范围</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">再读内容</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">依然只剩“去年复盘”</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">调整</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">任务结束时清掉临时限制</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">另建空库对照</text>
+<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">写入前关掉归档摘要，提回后有 P7</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">常驻区里也要有更新和撤回规则</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">移动记录不会自动补回截掉的字</text>
 </svg>
