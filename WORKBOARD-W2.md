@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:13（Asia/Taipei）
+- 正在做什么：修复一个失效的 OWASP 外链，并完成发布候选回归。
+- 已完成+证据：`wechat/13-memory-poisoning.md` 的 OWASP Agentic AI Threats and Mitigations 链接已从旧 404 地址更新为官方迁移地址，内容提交为 `1bc41af`；manifest 提交为 `202eff7`。新 URL 返回 HTTP 200，manifest 33 项哈希全部匹配；16 篇正文本地链接、Python 代码路径和一级标题均为 0 个错误。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。
+- 未决项：公众号后台上传、真实手机编辑器预览、评论反馈和 GPU 重跑仍需要外部环境。
+- 下一步：上传前继续按 `wechat/PUBLISH_CHECKLIST.md` 和 `wechat/PUBLISH_MANIFEST.md` 操作。仓库侧暂无新的内容缺口。
+
+
 - 本次轮换确认时间：2026-12-30 05:09（Asia/Taipei）
 - 正在做什么：修补公众号正文延伸阅读的事实类型标记，并完成发布候选回归。
 - 已完成+证据：`wechat/01-agent-memory-basics.md` 的 4 条论文或官方文档延伸阅读已补 `📄` 标记，内容提交为 `499973d`；`wechat/PUBLISH_MANIFEST.md` 已重生成，manifest 提交为 `c3fec4c`。原样 `sha256sum` 命令 33 项全部匹配。来源标记审计为 0 条 URL 列表缺标记；16 篇正文本地链接、Python 代码路径和一级标题扫描均为 0 个错误。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。
