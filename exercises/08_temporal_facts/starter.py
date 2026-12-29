@@ -32,3 +32,7 @@ class Timeline:
     def current(self, predicate: str, *, as_of: datetime) -> Fact | None:
         """TODO 返回该时点有效且最近生效的事实。"""
         raise NotImplementedError
+
+    def history(self, predicate: str) -> list[Fact]:
+        """TODO 按 valid_from 排序返回该属性的全部历史事实。"""
+        raise NotImplementedError
