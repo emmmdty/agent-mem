@@ -13,16 +13,30 @@ import pytest
 from make_cards import IMG, Art, pages
 
 
-@pytest.mark.parametrize("number", list(check_examples.CHECKS))
-def test_post_against_example(number):
+@pytest.mark.parametrize("number", [number for number, *_ in pages([])])
+def test_post_against_example(monkeypatch, number):
+    """从稿件枚举篇号和图表，避免新增图表后漏掉复算。"""
+    _, _, _, cards = next(pages([number]))
+    checked = set()
+    check_rows = check_examples.check_rows
+
+    def record_rows(card, expected):
+        check_rows(card, expected)
+        checked.add(card.path)
+
+    monkeypatch.setattr(check_examples, "check_rows", record_rows)
     check_examples.CHECKS[number]()
+    assert checked == {card.path for card in cards if card.kind in {"表格", "刻度"}}
 
 
 @pytest.mark.parametrize(
     "number,index,old,new",
     [
+        (1, 3, "订单在前 → 偏好 → 牛肉面", "订单在前 → 牛肉面 → 偏好"),
         (2, 4, "2.079", "2.097"),
         (3, 4, "长风、长风", "长风"),
+        (4, 4, "西柜、东柜", "西柜"),
+        (5, 5, "只按词 → 2/2 → 0/2", "只按词 → 2/2 → 1/2"),
         (6, 3, "xr-2050.", "xr-2050"),
         (7, 3, "工单 C", "模板 B"),
         (7, 5, "0.032266", "0.032258"),
@@ -38,7 +52,10 @@ def test_post_against_example(number):
         (18, 5, "白鹭组 → 白鹭组", "不知道 → 白鹭组"),
         (19, 3, "1/2", "1"),
         (20, 5, "1/2", "0"),
+        (21, 4, "B 删西柜 → 东柜 → 空", "B 删西柜 → 空 → 空"),
+        (22, 4, "再删摘要 → 0 条 → 1 条", "再删摘要 → 0 条 → 0 条"),
         (23, 2, "无结果", "找到原句"),
+        (24, 5, "撤回后 → 牛肉面", "撤回后 → 空"),
     ],
 )
 def test_table_matches_experiment(monkeypatch, number, index, old, new):

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>空结果还是报错？</title>
-<desc>B 查本人 → 没有记录，返回空列表。B 改 A 的行 → 按编号修改，触发越权异常。B 删 A 的行 → 按编号删除，同样触发异常。这是 MiniMem 内存库的接口约定</desc>
+<title>每一步，两边各搜到什么？</title>
+<desc>操作 A 存东柜，A 搜到 东柜，B 搜到 空。操作 B 存西柜，A 搜到 东柜，B 搜到 西柜。操作 B 删西柜，A 搜到 东柜，B 搜到 空。每步也查本人清单，逐条核对记录编号</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   21   隔离</text>
@@ -11,19 +11,23 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">空结果还是报错？</text>
-<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">B 查本人</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">没有记录，返回空列表</text>
-<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="41" font-weight="800" text-anchor="middle" fill="#184da7">B 改 A 的行</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">按编号修改，触发越权异常</text>
-<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="41" font-weight="800" text-anchor="middle" fill="#184da7">B 删 A 的行</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">按编号删除，同样触发异常</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">每一步，两边各搜到什么？</text>
+<rect x="70" y="366" width="940" height="174" rx="18" fill="#102849"/>
+<text x="228" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">操作</text>
+<text x="540" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">A 搜到</text>
+<text x="852" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">B 搜到</text>
+<rect x="70" y="556" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">A 存东柜</text>
+<text x="540" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">东柜</text>
+<text x="852" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
+<rect x="70" y="746" width="940" height="174" rx="18" fill="#ffffff"/>
+<text x="228" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">B 存西柜</text>
+<text x="540" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">东柜</text>
+<text x="852" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">西柜</text>
+<rect x="70" y="936" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">B 删西柜</text>
+<text x="540" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">东柜</text>
+<text x="852" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">这是 MiniMem 内存库的接口约定</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">每步也查本人清单，逐条核对记录编号</text>
 </svg>

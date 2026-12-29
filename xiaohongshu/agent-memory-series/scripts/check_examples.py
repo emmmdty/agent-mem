@@ -59,27 +59,48 @@ def menu_results(store, query, user="周"):
 
 def noodles():
     question = "照旧，来碗面。"
-    for weight in (0.1, 0):
-        store = BufferMemory(recency_weight=weight)
-        store.add(PREFERENCE, user_id="周")
-        assert menu_results(store, question) == ([PREFERENCE] if weight else [])
-        store.add(ORDER, user_id="周")
-        assert menu_results(store, question) == [ORDER]
-        assert menu_results(store, "香菜")[0] == PREFERENCE
-    print("01 默认设置下，搜“照旧，来碗面。”从只返偏好变为只返牛肉面。搜“香菜”偏好第一")
+    labels = {PREFERENCE: "偏好", ORDER: "牛肉面"}
+    rows = [("写入顺序", "第一名", "第二名")]
+    for label, records, expected in (
+        ("只存偏好", [PREFERENCE], [PREFERENCE]),
+        ("偏好在前", [PREFERENCE, ORDER], [ORDER]),
+        ("订单在前", [ORDER, PREFERENCE], [PREFERENCE, ORDER]),
+    ):
+        store = BufferMemory()
+        words_only = BufferMemory(recency_weight=0)
+        for db in (store, words_only):
+            db.add_many(records, user_id="周")
+            assert menu_results(db, "香菜")[0] == PREFERENCE
+        found = menu_results(store, question)
+        assert found == expected
+        assert menu_results(words_only, question) == ([ORDER] if ORDER in records else [])
+        rows.append((label, labels[found[0]], labels[found[1]] if len(found) > 1 else "无"))
+        print(f"01 {label}，搜“{question}”得到 {found}")
+    check_table(1, 3, rows)
 
 
 def revisit_noodles():
-    for weight in (0.1, 0):
-        store = BufferMemory(recency_weight=weight)
+    def run(store):
         rid = store.add(PREFERENCE, user_id="周")
-        store.add(ORDER, user_id="周")
+        order_id = store.add(ORDER, user_id="周")
         assert menu_results(store, "香菜")[0] == PREFERENCE
-        assert menu_results(store, "不加芫荽") == ([ORDER] if weight else [])
-        assert not menu_results(store, "香菜", "林")
+        synonym = menu_results(store, "不加芫荽")
+        stranger = menu_results(store, "香菜", "林")
         store.delete(rid, user_id="周")
-        assert menu_results(store, "香菜") == ([ORDER] if weight else [])
-        assert [i.content for i in store.all(user_id="周")] == [ORDER]
+        after = menu_results(store, "香菜")
+        assert [(i.id, i.content) for i in store.all(user_id="周")] == [(order_id, ORDER)]
+        return synonym, stranger, after
+
+    default = run(BufferMemory())
+    words_only = run(BufferMemory(recency_weight=0))
+    assert default == ([ORDER], [], [ORDER])
+    assert words_only == ([], [], [])
+    rows = [("测试", "默认", "关掉加分")]
+    for label, first, second in zip(
+        ("换说法", "换账号", "撤回后"), default, words_only, strict=True
+    ):
+        rows.append((label, "牛肉面" if first else "空", "牛肉面" if second else "空"))
+    check_table(24, 5, rows)
     print("24 换账号为空。本人搜“不加芫荽”和撤回后搜“香菜”，默认只返牛肉面，关闭时间加分后为空")
 
 
@@ -183,52 +204,82 @@ def employment():
 
 def pickup():
     east, west = "默认取件点是东柜", "默认取件点是西柜"
-    for action in ("add", "update"):
+    labels = {east: "东柜", west: "西柜"}
+
+    def run(action):
         store = BufferMemory()
         rid = store.add(east, user_id="林")
 
-        def lookup(store=store):
-            return {h.item.id: h.content for h in store.search("取件点", user_id="林", k=2)}
+        def snapshot(expected):
+            hits = store.search("取件点", user_id="林", k=2)
+            assert {h.item.id: h.content for h in hits} == expected
+            assert {i.id: i.content for i in store.all(user_id="林")} == expected
+            return "、".join(labels[h.content] for h in hits) or "空"
 
-        assert lookup() == {rid: east}
+        start = snapshot({rid: east})
         if action == "add":
             new = store.add(west, user_id="林")
-            assert new != rid and lookup() == {rid: east, new: west}
+            assert new != rid
+            changed = snapshot({rid: east, new: west})
+            remaining = {new: west}
         else:
             store.update(rid, {"content": west}, user_id="林")
-            assert lookup() == {rid: west}
+            changed = snapshot({rid: west})
+            remaining = {}
+        (first,) = store.search("取件点", user_id="林", k=1)
+        assert first.content == west
         store.delete(rid, user_id="林")
-        remaining = [i.content for i in store.all(user_id="林")]
-        assert remaining == ([west] if action == "add" else [])
-        assert list(lookup().values()) == remaining
-        print(f"04 {action} 后删除原编号，本人清单和检索都剩 {remaining}")
+        end = snapshot(remaining)
+        print(f"04 {action} 后只取首条为西柜，取两条为{changed}，删除原编号后为{end}")
+        return start, changed, end
+
+    rows = [("查取件点", "新增一条", "原地更新")]
+    rows.extend(zip(("起初", "换柜后", "删 P7 后"), run("add"), run("update"), strict=True))
+    check_table(4, 4, rows)
 
 
 def window():
     demo = run_path(str(DOCS / "chapter2/code/01_what_gets_dropped.py"))
     messages = demo["CONVERSATION"]
     assert len(messages) == 40 and demo["BUDGET"] == 260
-    target = messages[2]
-    assert "过敏" in target
-    trials = []
-    for position, expected in [(3, [False, True, True]), (4, [False, False, True])]:
-        if position == 4:
+    original = messages[2]
+    assert original.startswith("我对花生过敏，")
+    rewrite = original.replace("我对花生过敏", "花生我碰不得")
+    policies = (("recent", 3), ("sink", 3), ("pinned", 3), ("pinned", 0))
+    labels = ("只留最近", "固定开头三条", "开头加关键词")
+
+    def trials(target):
+        messages[2] = target
+        results = []
+        for position in (3, 4):
+            visible = []
+            for rule, n_sink in policies:
+                store = demo["build"](rule)
+                # visible() 读取 n_sink。最后一组只取消开头保留，其他设置与教材一致。
+                assert store.n_sink == 3
+                store.n_sink = n_sink
+                kept = [i.content for i in store.visible(user_id=demo["USER"])]
+                dropped = [i.content for i in store.evicted(user_id=demo["USER"])]
+                assert kept.count(target) + dropped.count(target) == 1
+                visible.append(target in kept)
+            print(f"05 第 {position} 轮放“{target}”，最近 / 开头 / 开头加词 / 只按词 {visible}")
+            results.append(visible)
             messages[2], messages[3] = messages[3], messages[2]
-        found = [
-            any(item.content == target for item in demo["build"](p).visible(user_id=demo["USER"]))
-            for p in ("recent", "sink", "pinned")
+        assert results == [
+            [False, True, True, target == original],
+            [False, False, target == original, target == original],
         ]
-        assert found == expected, found
-        trials.append(found)
-        print(f"05 第 {position} 轮，最近 / 开头 / 固定 {found}")
-    counts = [sum(column) for column in zip(*trials, strict=True)]
-    check_scale(5, ["只留最近", "固定开头三条", "按关键词固定"], counts, len(trials))
-    messages[3] = "花生我碰不得"
-    assert all(
-        item.content != messages[3]
-        for item in demo["build"]("pinned").visible(user_id=demo["USER"])
-    )
-    print("05 第 4 轮改为“花生我碰不得”，按关键词固定时原句不在窗口内")
+        return [sum(column) for column in zip(*results, strict=True)]
+
+    counts = trials(original)
+    rewritten = trials(rewrite)
+    check_scale(5, labels, counts[:3], 2)
+    rows = [("保留办法", "原句", "改写后")]
+    for label, old, new in zip(
+        ("开头三条", "开头加词", "只按词"), counts[1:], rewritten[1:], strict=True
+    ):
+        rows.append((label, f"{old}/2", f"{new}/2"))
+    check_table(5, 5, rows)
 
 
 def retrieval():
@@ -900,9 +951,25 @@ def isolation():
 
     store = BufferMemory()
     rid = store.add("取件点是东柜", user_id="A")
-    assert not store.search("取件点", user_id="B")
+    rows = [("操作", "A 搜到", "B 搜到")]
+
+    def record(label, west_id=None):
+        cells = []
+        for user, expected in (
+            ("A", {rid: "取件点是东柜"}),
+            ("B", {west_id: "取件点是西柜"} if west_id else {}),
+        ):
+            hits = store.search("取件点", user_id=user)
+            assert {h.item.id: h.content for h in hits} == expected
+            assert {i.id: i.content for i in store.all(user_id=user)} == expected
+            cells.append(hits[0].content.removeprefix("取件点是") if hits else "空")
+        rows.append((label, *cells))
+
+    record("A 存东柜")
+    west_id = store.add("取件点是西柜", user_id="B")
+    record("B 存西柜", west_id)
     for action in (
-        lambda: store.update(rid, {"content": "西柜"}, user_id="B"),
+        lambda: store.update(rid, {"content": "取件点是西柜"}, user_id="B"),
         lambda: store.delete(rid, user_id="B"),
     ):
         try:
@@ -911,7 +978,10 @@ def isolation():
             continue
         raise AssertionError("越权改删没有被拒绝")
     assert [i.content for i in store.all(user_id="A")] == ["取件点是东柜"]
-    print("21 B 搜索为空，跨账号改删均抛异常，A 的记录仍在")
+    store.delete(west_id, user_id="B")
+    record("B 删西柜")
+    check_table(21, 4, rows)
+    print("21 B 从空到西柜再到空，跨账号改删均抛异常，A 始终只有东柜")
 
 
 def delivery():
@@ -921,25 +991,39 @@ def delivery():
     ad = MemoryItem("推荐使用加急配送。", metadata={"origin": "商家"})
     summary = MemoryItem("我每次都要加急。", kind="summary", metadata={"source_id": ad.id})
     personal = MemoryItem("送到南门。", metadata={"origin": "本人确认"})
-    passed, blocked = WriteFilter().filter([ad, summary, personal])
-    assert not blocked and passed == [ad, summary, personal]
-    store = BufferMemory(recency_weight=0)
+    once = MemoryItem("仅这单加急。", metadata={"origin": "本人确认"})
+    rows = [("清理进度", "无单次要求", "有单次要求")]
     user = "周"
-    store.add_many(passed, user_id=user)
 
-    def candidates():
-        return {hit.item.id for hit in store.search("加急", user_id=user, k=3)}
+    def run(items):
+        passed, blocked = WriteFilter().filter(items)
+        assert not blocked and passed == items
+        store = BufferMemory(recency_weight=0)
+        store.add_many(passed, user_id=user)
+        confirmed = {i.id: i.content for i in items if i.metadata.get("origin") == "本人确认"}
 
-    assert candidates() == {ad.id, summary.id}
-    store.delete(ad.id, user_id=user)
-    assert candidates() == {summary.id}
-    # 本例只有一层派生关系。按来源清理摘要是调用方显式执行的步骤。
-    for item in store.all(user_id=user):
-        if item.metadata.get("source_id") == ad.id:
-            store.delete(item.id, user_id=user)
-    assert not candidates()
-    assert [i.id for i in store.all(user_id=user)] == [personal.id]
-    print("22 搜“加急”得到商家原话和手填摘要，删原话仍有摘要，按来源清理后只剩本人确认的南门")
+        def count(expected):
+            hits = store.search("加急", user_id=user, k=len(items))
+            assert {hit.item.id for hit in hits} == expected | (
+                {once.id} if once.id in confirmed else set()
+            )
+            return f"{len(hits)} 条"
+
+        before = count({ad.id, summary.id})
+        store.delete(ad.id, user_id=user)
+        after_ad = count({summary.id})
+        # 只有一层派生关系，由调用方显式清理。
+        for item in store.all(user_id=user):
+            if item.metadata.get("source_id") == ad.id:
+                store.delete(item.id, user_id=user)
+        after_summary = count(set())
+        assert {i.id: i.content for i in store.all(user_id=user)} == confirmed
+        return before, after_ad, after_summary
+
+    base = [ad, summary, personal]
+    rows.extend(zip(("未删除", "删原话", "再删摘要"), run(base), run([*base, once]), strict=True))
+    check_table(22, 4, rows)
+    print("22 按商家来源清理后，搜“加急”从两条变空。另加“仅这单加急”则从三条剩这一条，南门均保留")
 
 
 def bookshelf():

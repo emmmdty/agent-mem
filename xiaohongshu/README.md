@@ -6,7 +6,7 @@
 
 ## 从这三篇开始
 
-1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　再存一条点餐记录，看同一句“照旧”还能不能搜回偏好。
+1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　把偏好和订单换个顺序写入，看看同一句“照旧”能搜回什么。
 2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两张工单编号相邻，核对哪一笔退款真的到账。
 3. [03 入职当天，怎么查出两家雇主？](agent-memory-series/03-time.md)　两个库都写入确认句，其中一个还写入了入职计划。对照两边的任职表。
 
@@ -14,6 +14,7 @@
 
 | 遇到的现象 | 先看哪篇 | 动手试一次 |
 |---|---|---|
+| 换了取件点，怎么知道旧值还在不在 | [04 新增和更新](agent-memory-series/04-lifecycle.md) | 先只看首条，再取两条，最后删掉最初的编号 |
 | 对话变长，先前的要求消失了 | [05 窗口换位](agent-memory-series/05-long-context.md) · [15 摘要截断](agent-memory-series/15-paging.md) | 换两句的顺序，再查原句和编号 |
 | 两次搜索合起来，正确工单反而落榜 | [06 编号分词](agent-memory-series/06-dense-bm25.md) · [07 双榜合并](agent-memory-series/07-rrf-trap.md) | 给两个榜单中的同一条记录分别算分 |
 | 建了图，项目却连不上，或同名同事的职责混在一起 | [08 项目号和角色](agent-memory-series/08-multihop-graph.md) · [09 姓名和工号](agent-memory-series/09-entity-resolution.md) | 去掉项目号后的空格，再看验收单连上了哪个点 |
@@ -23,7 +24,8 @@
 | 导入件数也触发了保留工号的步骤 | [16 技能匹配](agent-memory-series/16-skill-memory.md) · [17 复盘窗口](agent-memory-series/17-reflection-trigger.md) | 给旧技能记一次成功，重试“导出本月件数” |
 | 搬家后两栋楼都能查到同一团队 | [18 反查旧名单](agent-memory-series/18-parametric-vs-external.md) | 分别查办公楼、办公地点、办公地址，再反查两栋楼 |
 | 搜到了关键词，答案却缺依据 | [19 手算指标](agent-memory-series/19-metrics.md) · [20 缺少返程](agent-memory-series/20-abstention.md) | 分别记录找到的证据和最后的回复 |
-| 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 用虚构订单检查谁能读、谁能改 |
+| 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 两人各存一个取件点。清理商家建议后，核对本人的单次要求 |
+| 想给读书笔记加搜索 | [23 书架查找](agent-memory-series/23-no-vector-db.md) | 用两个账号分别搜同一书号，比较读回的摘录 |
 | 想跟着教材继续做 | [24 十章排错索引](agent-memory-series/24-book-summary.md) | 选一条错例，改一个条件再测 |
 
 ## 按篇复算
@@ -35,11 +37,11 @@ cd xiaohongshu/agent-memory-series
 PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24
 ```
 
-第 01 篇只多写一条牛肉面记录，观察“照旧”搜回了什么。第 24 篇把搜索词从“香菜”换成“不加芫荽”，再换账号、撤回偏好。读结果时看返回了哪条记录，列表非空也可能只剩上次点的面。
+第 01 篇先只写偏好，再用两种顺序写入偏好与牛肉面订单。第 24 篇把搜索词从“香菜”换成“不加芫荽”，再换账号、撤回偏好。读结果时看返回了哪条记录，列表非空也可能只剩上次点的面。
 
 换成其他篇号可单独运行。第 03、08、09、10、11 篇需要教材的 `graph` 依赖。装好这些依赖的环境可运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py` 复算全部 24 篇。脚本只核对指定输入下的本机结果。手设向量、预设决策和事实表的模拟结果不能用来估计真实模型的表现。
 
-改动数字后，先复算对应篇号。脚本会逐行核对第 05、10、15、17 篇的刻度，以及第 02、03、06–08、10–20、23 篇的表格。第 09 篇另按图里的实体关系核对三条连线。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。装有 pytest 和 `graph` 依赖时，运行 `PYTHONPATH=../.. python3 -B -m pytest -q scripts` 会复跑全部 24 篇，并检查错填数字、列数和插画嵌入等情况。
+改动数字后，先复算对应篇号。脚本会逐行核对第 05、10、15、17 篇的刻度，以及第 01–08、10–24 篇的全部 24 张表格。第 09 篇另按图里的实体关系核对三条连线。例如第 05 篇每种说法只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。装有 pytest 和 `graph` 依赖时，运行 `PYTHONPATH=../.. python3 -B -m pytest -q scripts` 会复跑全部 24 篇，并检查错填数字、列数和插画嵌入等情况。
 
 ## 导出发布包
 

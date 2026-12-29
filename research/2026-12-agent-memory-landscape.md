@@ -113,6 +113,19 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 | [17](../xiaohongshu/agent-memory-series/17-reflection-trigger.md) 写出摘要后累计分归零 | 只多写一条 10 分记录，第二轮的来源仍包含首轮的两条旧记录。 | 查来源编号能发现窗口重叠。相同内容在两份摘要中出现，不足以当作两份独立证据。 |
 | [18](../xiaohongshu/agent-memory-series/18-parametric-vs-external.md) 白鹭组查到西楼 | 再问东楼名单，最后把登记过的“办公地点”换成“办公地址”。 | 旧名单和问法别名要分别检查。这次只改事实表，不涉及模型权重。 |
 
+### 本机对照，搜到一条就能验收吗
+
+从系列目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 04 05 21 22 24`。这六组[离线实验](../xiaohongshu/agent-memory-series/scripts/check_examples.py)分别核对返回名次、记录编号、窗口原句和来源。没有调用回答模型、登录服务或下单。
+
+| 看似通过的检查 | 只改一个条件 | 补查结果 |
+|---|---|---|
+| [01](../xiaohongshu/agent-memory-series/01-why-memory.md) 搜“照旧，来碗面。”能找到忌口 | 两条内容不变，把偏好从最后写改成最先写 | 偏好从第一名变成落选。[内存库](../minimem/buffer.py)按写入位置加分，只返回正分项。 |
+| [04](../xiaohongshu/agent-memory-series/04-lifecycle.md) 第一个取件点已经是西柜 | 把返回上限从一条提高到两条 | 新增那组还会返回东柜。删原编号后，新增那组留下西柜，原地更新那组清空。 |
+| [05](../xiaohongshu/agent-memory-series/05-long-context.md) 第三轮改说“花生我碰不得”，这句话依然可见 | 在同一个 [pinned 窗口](../minimem/window.py)策略下把 `n_sink` 从 3 调到 0 | 原句在第三、四轮都可见，改写后两次都不可见。先前第三轮靠位置保留，关键词没匹配上。 |
+| [21](../xiaohongshu/agent-memory-series/21-user-isolation.md) B 搜不到 A 的东柜 | 给 B 写入西柜，再搜同一个词 | B 能查到并删除自己的西柜。B 按 A 的编号改删均报错，A 的东柜始终在。只测传入账号编号后的行为。 |
+| [22](../xiaohongshu/agent-memory-series/22-memory-poisoning.md) 删商家原话和一层摘要后，“加急”搜空 | 额外加入本人确认的“仅这单加急” | 仍按来源编号清理，最后应搜到这一条。按关键词全删会误伤单次授权。 |
+| [24](../xiaohongshu/agent-memory-series/24-book-summary.md) 撤回后搜“香菜”仍有结果 | 将 `recency_weight` 从默认的 0.1 调到 0 | 搜索结果由牛肉面变为空。两组清单都只剩订单，按编号查不到已撤回的偏好。 |
+
 ## 复核教材的入口
 
 - 第一次跑代码可从[入门路线](../docs/入门路线.md)和[离线练习](../exercises/README.md)开始。看懂存取后，试着撤回一条记录，再换账号查一遍。
