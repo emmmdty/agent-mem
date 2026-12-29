@@ -2,6 +2,13 @@
 
 ## 最新交接
 
+- 监督轮换，台北时间 2026-12-30 06:57 +0800。W4 lead，swarm/xhs，接 b26f553。已暂停新任务。交接前工作树干净，本次只读核对，无其他改稿或代码待提交。本席未创建 schedule 或定时任务，无待取消项。无在跑的本席本地验证，未操作远端实验，未合并、发布或 push。
+- 本次复跑 `PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py`，main 72225f1，90 处跨目录引用的 43 个目标都在，24 篇复算 64 行一致。前次 491 项测试、试读页和发布包验收见下条。
+- 未决 15-paging.md 的“教材曲线”仍指向 docs/images/fig-7-2-summary-decay-light.svg。旧图第 3121 行声称 LLM 退化更慢，离线规则实验没有验证该结论。main 第 7 章 7.4.1 已改引 chapter7/images/summary-limits.svg，本支没有该文件。只查路径存在无法发现此问题。两组五轮实际命中数分别为 5、5、5、5、5 和 5、5、5、3、2。尚未改图和稿件。
+- 下一步 先核对 git 和 main，再将第 15 篇旧曲线引用换为本系列可复算的固定与递减上限对照图，保留章节和摘要实验入口。核对图文说明、复算测试、发布包与 main 兼容性。仅写 xiaohongshu、research 和本文件，不动 docs。08:30 收尾、09:00 前停，监督指令优先。
+
+## 前次复核
+
 - 2026-12-30 06:54 +0800（台北），W4 lead，swarm/xhs，接 c19d2ee。新增系列 scripts/check_main.py 和 test_check_main.py，xiaohongshu/README.md 补复核命令。接棒或主分支变化时从仓库根目录运行 `PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py`。它固定本地 main 提交号，检查外部目录文件路径，再将同一套 24 篇分别对工作树和临时教材副本复算，报告字节差异。无需切分支，不读别的工作树未提交修改。
 - 实测 main 72225f1，90 处跨目录引用，43 个目标均存在，64 行复算输出一致。系列目录相对 PYTHONPATH=outputs/libs:../.. 也通过。系列 Ruff 两项通过。根目录使用上述 PYTHONPATH，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 491 passed。tools/check_content.py 为 69 篇、666 引用、154 SVG 无错。reader.py --check 24 题、publish.py --png --check 144 图及 216 项发布包通过。
 - 本轮另完成 5efb793 试读题表和 c19d2ee 离线试读页，浏览器验收见下条。无在跑进程、远端实验或定时任务。下一步 主分支若有变更，用新命令先定位差异。它只查文件存在和本机输出，涉及正文含义仍要按图核读。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
