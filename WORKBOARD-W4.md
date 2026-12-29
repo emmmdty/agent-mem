@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:41 +08，swarm/xhs。
+- 正在做与已完成 在 a67213f 上补第 15 篇固定上限的反例。改第 3、5 张卡片和正文，刷新 PUBLISH.md，research/2026-12-agent-memory-landscape.md 记录对照和恢复步骤。确定性规则下连续截取和每轮从原文重做逐轮文本一致，固定 78/30 字符时每轮命中 5/2 个关键词。上限放回 78，读短摘要仍是 XR-2，重读原文则是 XR-2049。未测生成式摘要。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 -B scripts/check_layout.py、python3 scripts/publish.py --png 和 --png --check 均通过。已看新版 15 缩图。根 python3 tools/check_content.py 为 69 篇、589 引用、154 SVG、0 错。无在跑浏览器、实验或定时任务。
+- 下一步 第 03、11 篇的日期和来源例子还停在手工推演，可在系列目录补成隔离的离线对照，勿改教材。另核对第 13 篇模拟器与四种动作，留意图文复核的负例。W4 仅允许改 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，以监督消息为准。
+
+## 前次记录
+
 - 时间 2026-12-30 01:40 +08，swarm/xhs。
 - 正在做与已完成 基于 ba3c2c8 分离封面图标和文案，更新 24 份 SVG 的 desc 和 ZIP 内图文对照，避免把“问·”“纸·”读成正文。发布图未改。
 - 验证 系列目录 ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 scripts/check_layout.py、python3 scripts/publish.py --png 和 --png --check 均通过。sha256sum --quiet -c outputs/png-prev.sha256 核对 144 PNG 未变。逐篇对比封面三标签、SVG 描述和文本，24 份相符；截掉图标、分隔符或标签均拒绝，正文间隔号保留。根 python3 tools/check_content.py 为 69 篇 586 引用 154 SVG 0 错。无在跑任务。
 - 下一步 已在系列目录用 run_path 载入第 7 章 02_summary_decay.py。逐轮缩到 30 字符与每轮从原文按同上限处理均得 5/5/5/3/2，固定 78 字符连压五次均 5，固定 30 均 2。将此纳入 scripts/check_examples.py 与第 15 篇。W4 限 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停。
-
-## 前次记录
 
 - 时间 2026-12-30 01:39 +08，swarm/xhs。
 - 正在做与已完成 接 fe008e2。Chrome 实测第 11 篇封面超画布 20 px，第 17 篇第 5 图、第 24 篇第 2 图超预留行宽。中文引号在本机占满一格，已按全宽估算引号和间隔号并更新 4 张 SVG（含 24 第 6 图）。新增 scripts/check_layout.py 和 README 复测命令。

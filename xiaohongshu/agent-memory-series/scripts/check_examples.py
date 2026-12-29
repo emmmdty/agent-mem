@@ -85,14 +85,36 @@ def purge():
 
 def summary():
     demo = run_path(str(DOCS / "chapter7/code/02_summary_decay.py"))
-    current = demo["ORIGINAL"]
-    counts = [demo["coverage"]("\n".join(current))[0]]
-    for round_no in range(1, 6):
-        result = demo["summarize_by_rule"](current, max_chars=max(20, 90 - round_no * 12))
-        current = [result]
-        counts.append(demo["coverage"](result)[0])
-    assert counts == [8, 5, 5, 5, 3, 2] and current[0].endswith("XR-2")
-    print("15 关键词命中", counts, "末尾 XR-2")
+    original = demo["ORIGINAL"]
+    summarize = demo["summarize_by_rule"]
+    coverage = demo["coverage"]
+    assert len(original) == 5 and coverage("\n".join(original))[0] == 8
+
+    def repeated(limits):
+        current = original
+        results = []
+        for limit in limits:
+            result = summarize(current, max_chars=limit)
+            results.append(result)
+            current = [result]
+        return results
+
+    limits = [78, 66, 54, 42, 30]
+    chain = repeated(limits)
+    direct = [summarize(original, max_chars=limit) for limit in limits]
+    assert chain == direct and chain[-1].endswith("XR-2")
+    counts = [coverage(s)[0] for s in chain]
+    assert counts == [5, 5, 5, 3, 2]
+    print("15 原文 8 个关键词，逐轮缩短后", counts, "每轮都与原文直接压到同上限的结果相同")
+    for limit, expected, suffix in [(78, 5, "XR-2049"), (30, 2, "XR-2")]:
+        fixed = repeated([limit] * 5)
+        assert len(set(fixed)) == 1 and coverage(fixed[0])[0] == expected
+        assert suffix in fixed[0]
+        print(f"15 固定 {limit} 字符，五轮均命中 {expected} 个，项目号保留 {suffix}")
+
+    restored = summarize([chain[-1]], max_chars=78)
+    assert restored == chain[-1] and "XR-2049" in direct[0]
+    print("15 把上限调回 78，只读短摘要仍是 XR-2，重读原件能取回 XR-2049")
 
 
 def reflection():
