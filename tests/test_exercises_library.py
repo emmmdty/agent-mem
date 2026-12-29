@@ -78,6 +78,15 @@ def test_exercises_readme_relative_links_exist():
     assert all((ROOT / link).resolve().exists() for link in links)
 
 
+def test_each_readme_run_command_targets_its_local_test():
+    for readme in sorted(ROOT.glob("*/README.md")):
+        match = re.search(r"运行：`python(?:3)? ([^`]+)`", readme.read_text())
+        assert match, f"{readme.parent.name} README 缺少可执行的运行命令"
+        target = ROOT.parent / match.group(1)
+        assert target.is_file(), f"{readme.parent.name} 运行目标不存在：{target}"
+        assert target.parent == readme.parent
+
+
 def _public_api(source: str) -> dict[str, set[str]]:
     tree = ast.parse(source)
     api: dict[str, set[str]] = {
