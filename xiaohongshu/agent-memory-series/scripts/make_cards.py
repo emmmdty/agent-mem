@@ -32,8 +32,21 @@ class Card:
     note: str
     icons: tuple[str, ...] = ()
 
+    def pairs(self):
+        pairs = [tuple(line.split(" ↔ ")) for line in self.lines]
+        if (
+            len(pairs) != 3
+            or len(set(pairs)) != 3
+            or any(len(pair) != 2 or not all(s.strip() for s in pair) for pair in pairs)
+            or any(len(set(side)) != 2 for side in zip(*pairs, strict=True))
+        ):
+            raise ValueError(f"{self.path.name} 连线图需要两种称呼、两个工号和三条不同的线")
+        return pairs
+
     def reading_lines(self) -> list[str]:
         """纯文本没有列对齐，逐行补上表头，避免把相邻两格读作先后步骤。"""
+        if self.kind == "连线":
+            return [f"称呼“{name}”与工号 {code} 同句出现" for name, code in self.pairs()]
         if self.kind != "表格":
             return self.lines
         rows = [line.split(" → ") for line in self.lines]
@@ -230,12 +243,27 @@ class Art:
                 color = WHITE if j == 0 else TEXT if k == 0 else INK
                 self.text(x, y + 106, value, 52 if j == 0 else 60, 282, color, 700, "middle")
 
+    def connections(self):
+        pairs = self.card.pairs()
+        names, codes = zip(*pairs, strict=True)
+        left = dict(zip(dict.fromkeys(names), (584, 920), strict=True))
+        right = dict(zip(dict.fromkeys(codes), (584, 920), strict=True))
+        for name, code in pairs:
+            self.line(383, left[name], 697, right[code], BLUE, 12)
+        for x, title, nodes in [(239, "称呼", left), (841, "工号", right)]:
+            self.text(x, 413, title, 48, 260, MUTED, 700, "middle")
+            for label, y in nodes.items():
+                self.rect(x - 148, y - 95, 296, 190, INK, 36)
+                self.text(x, y + 23, label, 70, 255, WHITE, 800, "middle")
+
     def diagram(self):
         kind = self.card.kind
         rows = [s.split(" → ") for s in self.card.lines]
         self.text(70, 285, self.card.title, 73, 940, INK, 800)
         if kind == "表格":
             self.table(rows)
+        elif kind == "连线":
+            self.connections()
         elif kind == "对照":
             for j, (label, value, reason) in enumerate(rows):
                 y = 368 + j * 366

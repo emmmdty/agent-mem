@@ -8,7 +8,7 @@
 
 1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　再存一条点餐记录，看同一句“照旧”还能不能搜回偏好。
 2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两张工单编号相邻，核对哪一笔退款真的到账。
-3. [03 下月才入职，今天在哪上班？](agent-memory-series/03-time.md)　把听到计划的那天和真正入职的那天分开。
+3. [03 入职当天，怎么查出两家雇主？](agent-memory-series/03-time.md)　两个库都写入确认句，其中一个还写入了入职计划。对照两边的任职表。
 
 ## 按问题找图
 
@@ -18,6 +18,7 @@
 | 两次搜索合起来，正确工单反而落榜 | [06 编号分词](agent-memory-series/06-dense-bm25.md) · [07 双榜合并](agent-memory-series/07-rrf-trap.md) | 给两个榜单中的同一条记录分别算分 |
 | 建了图，项目却连不上，或同名同事的职责混在一起 | [08 项目号和角色](agent-memory-series/08-multihop-graph.md) · [09 姓名和工号](agent-memory-series/09-entity-resolution.md) | 去掉项目号后的空格，再看验收单连上了哪个点 |
 | 查不到原话，旧信息还在冒出来 | [10 清理派生事实](agent-memory-series/10-invalidation.md) · [11 回查来源](agent-memory-series/11-provenance.md) | 按消息编号找出从中提取的事实 |
+| 改完一页笔记，只能从旧页点过去 | [12 双向链接](agent-memory-series/12-agentic.md) | 从试用页点回评审页，再删掉试用页复查 |
 | 搜到了关键词，答案却缺依据 | [19 手算指标](agent-memory-series/19-metrics.md) · [20 缺少返程](agent-memory-series/20-abstention.md) | 分别记录找到的证据和最后的回复 |
 | 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 用虚构订单检查谁能读、谁能改 |
 | 想跟着教材继续做 | [24 十章排错索引](agent-memory-series/24-book-summary.md) | 选一条错例，改一个条件再测 |
@@ -35,7 +36,7 @@ PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24
 
 换成其他篇号可单独运行。第 03、08、09、10、11 篇需要教材的 `graph` 依赖。装好这些依赖的环境可运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py` 复算全部 24 篇。脚本只核对指定输入下的本机结果。手设向量、预设决策和事实表的模拟结果不能用来估计真实模型的表现。
 
-改动数字后，先复算对应篇号。脚本会逐行核对第 05、10、15、17 篇的刻度，以及第 02、06、07、19、20、23 篇的表格。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。装有 pytest 和 `graph` 依赖时，运行 `PYTHONPATH=../.. python3 -B -m pytest -q scripts` 可检查错填数字、列数和插画嵌入等情况。
+改动数字后，先复算对应篇号。脚本会逐行核对第 05、10、15、17 篇的刻度，以及第 02、03、06、07、08、10、11、12、19、20、23 篇的表格。第 09 篇另按图里的实体关系核对三条连线。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。装有 pytest 和 `graph` 依赖时，运行 `PYTHONPATH=../.. python3 -B -m pytest -q scripts` 可检查错填数字、列数和插画嵌入等情况。
 
 ## 导出发布包
 

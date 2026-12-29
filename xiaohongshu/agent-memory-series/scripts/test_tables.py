@@ -13,13 +13,23 @@ import pytest
 from make_cards import IMG, Art, pages
 
 
+@pytest.mark.parametrize("number", [3, 8, 9, 10, 11, 12])
+def test_time_and_relation_cards(number):
+    check_examples.CHECKS[number]()
+
+
 @pytest.mark.parametrize(
     "number,index,old,new",
     [
         (2, 4, "2.079", "2.097"),
+        (3, 4, "长风、长风", "长风"),
         (6, 3, "xr-2050.", "xr-2050"),
         (7, 3, "工单 C", "模板 B"),
         (7, 5, "0.032266", "0.032258"),
+        (8, 4, "P7 交付", "P7交付"),
+        (10, 5, "7 月 29 日", "7 月 30 日"),
+        (11, 3, "1 → 0", "0 → 0"),
+        (12, 5, "能 → 不能", "不能 → 能"),
         (19, 3, "1/2", "1"),
         (20, 5, "1/2", "0"),
         (23, 2, "无结果", "找到原句"),
@@ -69,3 +79,31 @@ def test_scenes_embedded():
         )
         sources.add(source)
     assert sources == set((IMG / "scenes").glob("*.jpg"))
+
+
+@pytest.mark.parametrize("last", ["小林 → E17", "林青 ↔ E17", "小林 ↔ E18", " ↔ E17"])
+def test_invalid_connections(last):
+    _, _, _, cards = next(pages([9]))
+    card = cards[3]
+    with pytest.raises(ValueError, match="连线图"):
+        replace(card, lines=[*card.lines[:2], last]).reading_lines()
+
+
+def test_wrong_person_with_same_edge_count(monkeypatch):
+    n, path, post, cards = next(pages([9]))
+    card = cards[3]
+    cards[3] = replace(card, lines=[*card.lines[:2], "小林 ↔ E42"])
+    monkeypatch.setattr(check_examples, "pages", lambda _: iter([(n, path, post, cards)]))
+    with pytest.raises(ValueError, match="连线与实测不符"):
+        check_examples.names()
+
+
+def test_connection_endpoints_and_description():
+    n, _, post, cards = next(pages([9]))
+    svg = ET.fromstring(Art(cards[3]).render(n, 4, post["栏目"]))
+    assert "称呼“小林”与工号 E17 同句出现" in svg.findtext("{*}desc")
+    assert {edge.get("d") for edge in svg.findall("{*}path")} == {
+        "M383 584 L697 584",
+        "M383 584 L697 920",
+        "M383 920 L697 920",
+    }

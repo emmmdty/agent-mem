@@ -135,6 +135,10 @@ def day(month, date):
     return datetime(2026, month, date, tzinfo=timezone.utc)
 
 
+def date_label(when):
+    return f"{when.month} 月 {when.day} 日"
+
+
 def employment():
     from minimem.temporal import TemporalGraphMemory
 
@@ -145,6 +149,8 @@ def employment():
         return sorted(f.object for f in store.facts_at(when, user_id=user, predicate="雇主"))
 
     # 本例约定只任职一处。对照组由人先挑出确认句，代码不会自行识别计划。
+    dates = (day(3, 20), confirmed, estimated)
+    rows = [[date_label(when)] for when in dates]
     for include_plan in (True, False):
         store = TemporalGraphMemory(embedder=get_embedder("fake"))
         store.add(MemoryItem("我在星辰工作。", created_at=recorded), user_id=user)
@@ -161,14 +167,18 @@ def employment():
         facts = store.all_facts(user_id=user)
         assert facts[-1].source_episode == actual_id and facts[-1].valid_from == confirmed
         assert employers(day(3, 20)) == ["星辰"]
+        for when, row in zip(dates, rows, strict=True):
+            row.append("、".join(employers(when)))
         if include_plan:
             assert facts[0].valid_to == estimated
+            assert employers(estimated - timedelta(microseconds=1)) == ["星辰", "长风"]
             assert employers(confirmed) == ["星辰", "长风"] and employers(estimated) == ["长风"] * 2
             print("03 3 月 5 日的计划按 30 天推到 4 月 4 日。补确认后，1 日两家，4 日两条长风")
         else:
             assert facts[0].valid_to == confirmed
             assert employers(confirmed) == employers(estimated) == ["长风"]
             print("03 另建空库，只写两句已确认的话，3 月 20 日星辰，4 月 1 日和 4 日仅一条长风")
+    check_table(3, 4, [("查询日期", "三句全写", "只写确认句"), *rows])
 
 
 def pickup():
@@ -301,7 +311,7 @@ def fusion():
 
 
 def project_links():
-    from minimem.graph import GraphMemory
+    from minimem.graph import ENT, MEM, GraphMemory
 
     rules = RuleExtractor(extra_terms={"小林", "小王"})
     owner = "小林负责 P7。"
@@ -311,17 +321,26 @@ def project_links():
         assert {edge.subject, edge.object} == {person, "p7"} and edge.predicate == "相关"
     print("08 补入两个人名后，负责和评审抽出的关系都是“相关”")
 
-    for receipt, missing in [("P7 交付对账工具。", 0), ("P7交付对账工具。", 1)]:
+    rows = [("验收单开头", "分隔符", "抽出编号")]
+    for separator, label in [(" ", "空格"), ("", "无"), ("，", "中文逗号")]:
+        prefix = f"P7{separator}交付"
+        receipt = prefix + "对账工具。"
         store = GraphMemory(mode="ppr", extractor=rules)
-        store.add_many([owner, reviewer, receipt], user_id="林")
+        _, _, receipt_id = store.add_many([owner, reviewer, receipt], user_id="林")
         stats = store.stats(user_id="林")
-        assert stats["记忆节点"] == 3 and stats["没抽到实体的记忆"] == missing
-        assert {e.name for e in rules.extract(receipt)} == (set() if missing else {"p7"})
-    print("08 去掉 P7 后的空格，验收单仍在图里，但没有连到任何实体")
+        assert stats["记忆节点"] == 3 and stats["没抽到实体的记忆"] == int(not separator)
+        graph = store._graphs["林"]
+        neighbors = set(graph.neighbors((MEM, receipt_id)))
+        assert neighbors == ({(ENT, "p7")} if separator else set())
+        for person in ("小林", "小王"):
+            assert graph.edges[(ENT, person), (ENT, "p7")]["predicate"] == "相关"
+        rows.append((prefix, label, "、".join(name.upper() for _, name in neighbors) or "没抽到"))
+    check_table(8, 4, rows)
+    print("08 P7 后接空格或中文逗号都能连上项目号，紧贴汉字时验收单没有连到任何实体")
 
 
 def names():
-    from minimem.graph import GraphMemory
+    from minimem.graph import ENT, GraphMemory
 
     rules = RuleExtractor(extra_terms={"林青", "小林"})
     store = GraphMemory(mode="ppr", extractor=rules)
@@ -334,6 +353,24 @@ def names():
         assert {e.name for e in rules.extract(text)} == expected
         store.add(text, user_id="林")
         assert store.stats(user_id="林")["实体节点"] == total
+    # 直接核对图里的实体边，排除每句原文到实体的边。展示时工号恢复为大写。
+    graph = store._graphs["林"]
+    edges = {
+        frozenset((a, b)) for (kind_a, a), (kind_b, b) in graph.edges if kind_a == kind_b == ENT
+    }
+    _, _, _, cards = next(pages([9]))
+    card = cards[3]
+    if card.kind != "连线":
+        raise ValueError(f"{card.path.name} 需要一张连线图")
+    drawn = card.pairs()
+    expected = {
+        (name, code.upper())
+        for name in ("林青", "小林")
+        for code in ("e17", "e42")
+        if frozenset((name, code)) in edges
+    }
+    if len(edges) != 3 or set(drawn) != expected:
+        raise ValueError(f"{card.path.name} 连线与实测不符，图中 {drawn}，实测 {sorted(expected)}")
     assert {e.name for e in rules.extract("小林 到场。")} == {"小林"}
     print("09 两个工号共用一个林青节点，同一工号的昵称小林另占一个节点。去掉工号只剩昵称")
 
@@ -353,10 +390,12 @@ def purge():
     def remaining():
         return [f for f in store.all_facts(user_id=user) if f.source_episode == rid]
 
+    dates = (BASE_DATE - timedelta(days=1), BASE_DATE)
+
     def valid_counts():
         return tuple(
             sum(f.source_episode == rid for f in store.facts_at(when, user_id=user))
-            for when in (BASE_DATE, BASE_DATE - timedelta(days=1))
+            for when in dates
         )
 
     def search_ids():
@@ -367,7 +406,8 @@ def purge():
     before = remaining()
     (fact,) = before
     assert (fact.predicate, fact.object, fact.valid_to) == ("过敏原", "花生", None)
-    assert valid_counts() == (1, 1)
+    before_valid = valid_counts()
+    assert before_valid == (1, 1)
     assert rid in search_ids()
     store.delete(rid, user_id=user)
     assert rid not in search_ids()
@@ -375,14 +415,22 @@ def purge():
     after = remaining()
     assert len(after) == 1 and after[0].valid_to == BASE_DATE
     after_valid = valid_counts()
-    assert after_valid == (0, 1)
+    assert after_valid == (1, 0)
     assert store.purge_facts_of(rid, user_id=user) == 1
     purged = remaining()
-    assert not purged and valid_counts() == (0, 0)
+    purged_valid = valid_counts()
+    assert not purged and purged_valid == (0, 0)
     counts = [len(before), len(after), len(purged)]
     check_scale(10, ["操作前", "执行 delete 后", "再清除派生事实"], counts, len(before))
+    assert day(7, 30) == BASE_DATE
+    rows = [("操作", *map(date_label, dates))]
+    for label, (yesterday, today) in zip(
+        ("操作前", "删原话后", "再清事实"), (before_valid, after_valid, purged_valid), strict=True
+    ):
+        rows.append((label, f"{yesterday} 条", f"{today} 条"))
+    check_table(10, 5, rows)
     print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
-    print(f"10 删除原话后，按今天、昨天查询有效事实分别为 {after_valid}，清除后均为 0")
+    print(f"10 删除原话后，按 7 月 29 日、30 日查询有效事实分别为 {after_valid}，清除后均为 0")
 
 
 def provenance():
@@ -401,9 +449,28 @@ def provenance():
     assert fact.valid_from == day(4, 4) and fact.source_episode == second_id
     assert not store.facts_at(day(4, 3), user_id=user)
     assert store.facts_at(day(4, 4), user_id=user) == [fact]
+    rows = [("查询日期", "表内总行数", "有效行数")]
+    for when in (recorded, day(4, 3), day(4, 4)):
+        rows.append(
+            (
+                date_label(when),
+                len(store.all_facts(user_id=user)),
+                len(store.facts_at(when, user_id=user)),
+            )
+        )
+    check_table(11, 3, rows)
     sources = {item.id: item.content for item in store.all(user_id=user)}
     assert sources[first_id] == first and sources[fact.source_episode] == second
     print("11 “搬去”未抽出事实，“搬到”使城东在 4 月 4 日生效，按来源回查仍有“可能”")
+
+
+def link_row(label, store, review_id, trial_id):
+    trial = store.note_of(trial_id)
+    forward = trial_id in store.note_of(review_id).links
+    if trial is None:
+        assert not forward
+        return label, "已移除", "页已删"
+    return label, "能" if forward else "不能", "能" if review_id in trial.links else "不能"
 
 
 def note_links():
@@ -424,15 +491,22 @@ def note_links():
             )
             a = store.add(review, user_id=user)
             b = store.add(trial, user_id=user)
+            rows = [("操作", "评审到试用", "试用到评审")]
+
             linked = threshold == 0.4
             assert store.note_of(a).links == ([b] if linked else [])
             assert store.note_of(b).links == ([a] if linked else [])
+            rows.append(link_row("新增试用页", store, a, b))
             store.update(b, {"content": revised}, user_id=user)
             assert store.note_of(b).summary == revised and not store.note_of(b).links
             assert store.note_of(a).links == ([b] if linked else [])
+            rows.append(link_row("改写试用页", store, a, b))
             store.delete(b, user_id=user)
             assert store.note_of(b) is None and not store.note_of(a).links
             assert [i.content for i in store.all(user_id=user)] == [review]
+            rows.append(link_row("删除试用页", store, a, b))
+            if code == "P7" and linked:
+                check_table(12, 5, rows)
             state = "双向 → 仅评审指向试用 → 无链接" if linked else "始终无链接"
             print(f"12 P7 评审和 {code} 试用，门槛 {threshold}，新增、改写、删除后{state}")
 

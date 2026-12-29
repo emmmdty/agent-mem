@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>调高门槛能分开吗？</title>
-<desc>门槛设为 0.4 → 两组都连，P8 被当作 P7 的后续。门槛升到 0.61 → 两组都不连，P7 的后续也没连上。给这项业务加一道检查 → 先核对项目号，再挑相似笔记。两组同分，光调门槛分不开</desc>
+<title>改完试用页，还能回去吗？</title>
+<desc>操作 新增试用页，评审到试用 能，试用到评审 能。操作 改写试用页，评审到试用 能，试用到评审 不能。操作 删除试用页，评审到试用 已移除，试用到评审 页已删。同为 P7，门槛 0.4。改写后只剩一个方向</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   12   自组织</text>
@@ -11,16 +11,23 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">调高门槛能分开吗？</text>
-<rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
-<text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">门槛设为 0.4</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两组都连，P8 被当作 P7 的后续</text>
-<rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">门槛升到 0.61</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两组都不连，P7 的后续也没连上</text>
-<rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">给这项业务加一道检查</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">先核对项目号，再挑相似笔记</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">改完试用页，还能回去吗？</text>
+<rect x="70" y="366" width="940" height="174" rx="18" fill="#102849"/>
+<text x="228" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">操作</text>
+<text x="540" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">评审到试用</text>
+<text x="852" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">试用到评审</text>
+<rect x="70" y="556" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="662" font-size="56" font-weight="700" text-anchor="middle" fill="#184da7">新增试用页</text>
+<text x="540" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">能</text>
+<text x="852" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">能</text>
+<rect x="70" y="746" width="940" height="174" rx="18" fill="#ffffff"/>
+<text x="228" y="852" font-size="56" font-weight="700" text-anchor="middle" fill="#184da7">改写试用页</text>
+<text x="540" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">能</text>
+<text x="852" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">不能</text>
+<rect x="70" y="936" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="1042" font-size="56" font-weight="700" text-anchor="middle" fill="#184da7">删除试用页</text>
+<text x="540" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">已移除</text>
+<text x="852" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">页已删</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">两组同分，光调门槛分不开</text>
+<text x="540" y="1282" font-size="44" font-weight="700" text-anchor="middle" fill="#ffffff">同为 P7，门槛 0.4。改写后只剩一个方向</text>
 </svg>
