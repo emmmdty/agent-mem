@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 01:22（Asia/Taipei）
+- 正在做什么：完成接棒后的仓库状态与发布前静态验收，未发现需要继续修改的正文或图片问题。
+- 已完成+证据：当前分支为 `swarm/wechat`，工作树干净，最新提交为 `755fb59`。已实际运行 `uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q`，均通过。对 16 篇 `wechat/*.md` 重新扫描本地链接和 fenced code 外的一级标题，缺失目标 0 个且每篇只有 1 个一级标题；6 张 PNG 均为 1600×900。
+- 未决项：真正的公众号后台上传、手机编辑器预览和评论区反馈仍需人工完成。未运行在线 API 或 GPU 实验，未把外部论文数字写成本机复现结果。
+- 下一步：按 `wechat/PUBLISH_CHECKLIST.md` 完成真实后台上传与手机预览，并记录发布日期、版本、图片和读者反馈。
+
 - 本次轮换确认时间：2026-12-30 01:21（Asia/Taipei）
 - 时间：2026-12-30 01:19（Asia/Taipei）
 - 本次轮换确认时间：2026-12-30 01:18（Asia/Taipei）
