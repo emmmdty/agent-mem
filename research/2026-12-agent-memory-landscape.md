@@ -37,10 +37,10 @@
 
 前两行表明排序可以变好，缺失的证据依旧缺失。第三、四行的首条都相关，但第四行缺少交付物，关键词也没命中。另出一道本来有答案、前两名全错的题，和首行取平均，MRR 为 0.25。
 
-在仓库根目录、已装教材基础和 graph 依赖的环境中运行以下命令。
+下面的复算命令都从仓库根目录运行。用教材基础环境就能核对第 19 篇的四组排名和第 20 篇的去返程对照。
 
 ```bash
-PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py
+PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py 19 20
 ```
 
 本机离线用上述四组顺序核对了[算分样例](../xiaohongshu/agent-memory-series/scripts/check_examples.py)和[评测实现](../minimem/eval/harness.py)。非拒答题命中任一关键词就计入可答率。拒答题看检索结果是否为空。去程例子只存了一条记录，问返程仍能拿到去程。程序没有生成回复，无法判断助手最后会不会拒答。
@@ -96,13 +96,13 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 | 反复处理上轮摘要 | 一直是 78 | 5、5、5、5、5 | XR-2049 |
 | 反复处理上轮摘要 | 一直是 30 | 2、2、2、2、2 | XR-2 |
 
-前两行的结果逐轮完全相同。要让两条路径出现差异，可以把上限调回 78。用 30 字符的短摘要重做，结果仍然止于 XR-2。用五条原文重做，完整编号又出现了。用上文同一条复算命令可验证这些结果，见输出中以 15 开头的行。
+前两行的结果逐轮完全相同。要让两条路径出现差异，可以把上限调回 78。用 30 字符的短摘要重做，结果仍然止于 XR-2。用五条原文重做，完整编号又出现了。运行 `PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py 15`，对照[图 03 的两列命中数](../xiaohongshu/agent-memory-series/images/15-paging-03.svg)，再看输出末尾两种重做方式留下的编号。
 
 这个对照只验证确定性的截取规则。八个关键词也没有覆盖全部原意。改用会重写句子的模型，需另存每轮文本，检查错写和新增内容，不能据此预测模型退化的方向或速度。
 
 ### 本机对照，哪些字段要回头查
 
-从系列目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 13 14 15 16 17 18`。下面是[本机复算](../xiaohongshu/agent-memory-series/scripts/check_examples.py)里容易被表面结果掩盖的差异。只涉及教材的简化实现。
+运行 `PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py 13 14 15 16 17 18`。下面是[本机复算](../xiaohongshu/agent-memory-series/scripts/check_examples.py)里容易被表面结果掩盖的差异。只涉及教材的简化实现。
 
 | 第一眼看到的结果 | 多查一步 | 这组样例能说明什么 |
 |---|---|---|
@@ -115,7 +115,7 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 
 ### 本机对照，搜到一条就能验收吗
 
-从系列目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 04 05 21 22 24`。这六组[离线实验](../xiaohongshu/agent-memory-series/scripts/check_examples.py)分别核对返回名次、记录编号、窗口原句和来源。没有调用回答模型、登录服务或下单。
+运行 `PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py 01 04 05 21 22 24`。这六组[离线实验](../xiaohongshu/agent-memory-series/scripts/check_examples.py)分别核对返回名次、记录编号、窗口原句和来源。没有调用回答模型、登录服务或下单。
 
 | 看似通过的检查 | 只改一个条件 | 补查结果 |
 |---|---|---|
@@ -123,7 +123,7 @@ PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.p
 | [04](../xiaohongshu/agent-memory-series/04-lifecycle.md) 第一个取件点已经是西柜 | 把返回上限从一条提高到两条 | 新增那组还会返回东柜。删原编号后，新增那组留下西柜，原地更新那组清空。 |
 | [05](../xiaohongshu/agent-memory-series/05-long-context.md) 第三轮改说“花生我碰不得”，这句话依然可见 | 在同一个 [pinned 窗口](../minimem/window.py)策略下把 `n_sink` 从 3 调到 0 | 原句在第三、四轮都可见，改写后两次都不可见。先前第三轮靠位置保留，关键词没匹配上。 |
 | [21](../xiaohongshu/agent-memory-series/21-user-isolation.md) B 搜不到 A 的东柜 | 给 B 写入西柜，再搜同一个词 | B 能查到并删除自己的西柜。B 按 A 的编号改删均报错，A 的东柜始终在。只测传入账号编号后的行为。 |
-| [22](../xiaohongshu/agent-memory-series/22-memory-poisoning.md) 删商家原话和一层摘要后，“加急”搜空 | 额外加入本人确认的“仅这单加急” | 仍按来源编号清理，最后应搜到这一条。按关键词全删会误伤单次授权。 |
+| [22](../xiaohongshu/agent-memory-series/22-memory-poisoning.md) 搜“加急”从三条减到一条 | 删商家原话后，第二次改删本人的单次要求 | [两次都剩一条](../xiaohongshu/agent-memory-series/images/22-memory-poisoning-05.svg)。按来源删摘要留下“仅这单加急”，误删本人要求却留下“我每次都要加急”。验收时核对剩余记录的编号和来源。 |
 | [24](../xiaohongshu/agent-memory-series/24-book-summary.md) 撤回后搜“香菜”仍有结果 | 将 `recency_weight` 从默认的 0.1 调到 0 | 搜索结果由牛肉面变为空。两组清单都只剩订单，按编号查不到已撤回的偏好。 |
 
 ## 复核教材的入口

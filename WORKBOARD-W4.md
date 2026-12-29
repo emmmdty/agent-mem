@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 07:13 +0800（台北），W4 lead，swarm/xhs，接 d6e5bfe。research/2026-12-agent-memory-landscape.md 五条复算命令统一从仓库根目录执行。19 和 20 只跑对应篇号，第 15 篇补独立命令和图 03 链接，第 22 篇补相同条数、不同剩余原句的图 05 对照。未改稿件、图卡或发布包。
+- 验收 从笔记提取五条命令，用 PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py 逐组运行。19 20、20、15、13 至 18、01 04 05 21 22 24 各输出 9、4、5、23、14 行，输出篇号与命令一致。python3 -B tools/check_content.py 为 69 篇、670 引用、154 SVG 无错。main 仍为 72225f1，89 处引用、42 个目标、24 篇复算 65 行一致。上一批 505 项测试见下条。
+- 下次教材更新后，在根目录运行 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py --since 72225f1，按输出核读稿件和调研的引用位置。未测真实模型、平台裁切和读者反馈。无遗留本席实验或定时任务，未合并、发布或 push。仅写 xiaohongshu、research 和本文件，08:30 收尾、09:00 前停，监督指令优先。
+
+## 教材版本对照
+
 - 2026-12-30 07:12 +0800（台北），W4 lead，swarm/xhs，接 e87e434。接棒时工作树干净。系列 scripts/check_main.py 新增可选 --since，附 test_check_main.py 和 xiaohongshu/README.md 说明。下次从根目录运行 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py --since 72225f1。比较本地已提交的教材版本，列出直接引用文件有变化的稿件与行号，仍需核读正文。无参数用法不变。
 - 实测 1125f16 到 72225f1 命中三份教材、六篇稿件。第 6 章改过渡句、附录 B 改节号，第 7 章的归档与摘要实验与 14、15 一致，六篇无需改稿。传 72225f1 无变化，传 db1ba41 能定位到调研笔记第 90 行，传全零提交号退出 2。系列 Ruff 两项、reader.py --check、publish.py --check 通过。根目录按上条 PYTHONPATH 跑 python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 505 passed。tools/check_content.py 69 篇、668 引用、154 SVG 无错。89 处引用、42 个目标，24 篇复算 65 行一致。
 - 未决与下一步 调研笔记第 99 行“用上文同一条复算命令”最近的命令只跑 20，不能复算 15。补可单独执行的命令，对齐 22 的误删对照并重跑文中各组命令。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
