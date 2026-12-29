@@ -1,0 +1,40 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from importlib.util import module_from_spec, spec_from_file_location
+
+_spec = spec_from_file_location("solution_ex01", Path(__file__).with_name("solution.py"))
+assert _spec and _spec.loader
+_solution = module_from_spec(_spec)
+sys.modules[_spec.name] = _solution
+_spec.loader.exec_module(_solution)
+MemoryStore = _solution.MemoryStore
+
+
+def test_crud_and_isolation() -> None:
+    store = MemoryStore()
+    a = store.add("我喜欢 Python 和蓝色", user_id="alice")
+    store.add("我喜欢 Java", user_id="bob")
+    assert [x.content for x in store.search("Python", user_id="alice")] == [a.content]
+    assert store.search("Java", user_id="alice") == []
+    store.delete(a, user_id="alice")
+    assert store.search("Python", user_id="alice") == []
+
+
+def test_validation() -> None:
+    store = MemoryStore()
+    try:
+        store.add("x", user_id=" ")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("空 user_id 应被拒绝")
+
+
+if __name__ == "__main__":
+    test_crud_and_isolation()
+    test_validation()

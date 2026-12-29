@@ -1,4 +1,5 @@
 - [首页](/)
+- [30 分钟入门路线](入门路线.md)
 - [前言](前言.md)
 - [学习方法](学习方法.md)
 - [学习与环境准备](学习与环境准备.md)
@@ -28,5 +29,7 @@
   - [附录 D 术语表](附录/附录D-术语表.md)
 
 - **项目**
+  - [离线练习总览](https://github.com/emmmdty/agent-mem/blob/main/exercises/README.md)
+  - [调研笔记](https://github.com/emmmdty/agent-mem/blob/main/research/2026-12-agent-memory-landscape.md)
   - [开发路线图](https://github.com/emmmdty/agent-mem/blob/main/ROADMAP.md)
   - [参与贡献](https://github.com/emmmdty/agent-mem/blob/main/CONTRIBUTING.md)

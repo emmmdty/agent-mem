@@ -1,0 +1,16 @@
+"""🟡 题目 03：实现一个最多两跳的关系检索。"""
+
+from collections import defaultdict
+
+
+class RelationGraph:
+    def __init__(self) -> None:
+        self.edges: dict[str, set[str]] = defaultdict(set)
+
+    def link(self, left: str, right: str) -> None:
+        """建立无向关系。"""
+        raise NotImplementedError
+
+    def within_hops(self, start: str, hops: int = 2) -> set[str]:
+        """返回 start 出发 hops 跳内的节点，不包含 start。"""
+        raise NotImplementedError
