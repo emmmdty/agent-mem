@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#fbf8f1"/><rect x="50" y="45" width="1500" height="810" rx="28" fill="none" stroke="#14181f" stroke-width="4"/>
+<text x="110" y="130" font-family="Noto Sans CJK TC" font-size="34" fill="#66748d">AGENT-MEM · 安全图</text><text x="110" y="205" font-family="Noto Sans CJK TC" font-size="56" font-weight="700" fill="#14181f">一条恶意记忆会走多远？</text>
+<g font-family="Noto Sans CJK TC" text-anchor="middle"><rect x="120" y="380" width="220" height="140" rx="18" fill="#f9dedb"/><text x="230" y="440" font-size="28">输入</text><text x="230" y="480" font-size="20">来源与意图</text>
+<rect x="440" y="380" width="220" height="140" rx="18" fill="#fff0c9"/><text x="550" y="440" font-size="28">写入</text><text x="550" y="480" font-size="20">抽取与审核</text>
+<rect x="760" y="380" width="220" height="140" rx="18" fill="#dce8ff"/><text x="870" y="440" font-size="28">检索</text><text x="870" y="480" font-size="20">证据与信任</text>
+<rect x="1080" y="380" width="220" height="140" rx="18" fill="#e4f3e4"/><text x="1190" y="440" font-size="28">工具</text><text x="1190" y="480" font-size="20">权限与确认</text>
+<path d="M340 450 H440 M660 450 H760 M980 450 H1080" stroke="#66748d" stroke-width="6" marker-end="url(#a)"/><text x="800" y="670" font-size="30" fill="#14181f">每一层都要可拒绝、可审计、可回滚</text></g><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#66748d"/></marker></defs></svg>

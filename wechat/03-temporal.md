@@ -123,11 +123,11 @@ facts = memory.search(
 - 教材：[第五章 时间感知与知识演化](../docs/chapter5/第五章%20时间感知与知识演化.md)
 - 练习：[时间衰减题](../exercises/02_time_decay/ANSWER.md)
 - 图卡：`../xiaohongshu/agent-memory-series/images/03-time-01.svg` 至 `06.svg`
-- 📄 Graphiti 的时序知识图说明，见[官方文档](https://help.getzep.com/graphiti/getting-started/welcome)
+- 📄 Graphiti 的时序知识图说明，见[官方文档](https://help.getzep.com/graphiti/getting-started/welcome)（访问日期：2026-12-30）
 
 本文的日期是可复现实例，不是外部系统的当前数据。没有 API Key 时，仓库脚本只运行规则式离线实验。
 
-## 时点查询的四个边界
+## 8. 时点查询的四个边界
 
 实际产品还要明确四件事。第一，日期是否含时区。第二，`valid_to` 是闭区间还是开区间。第三，“下个月”按自然月还是 30 天计算。第四，只有月份没有日期时，系统是否允许给出精确到日的答案。
 

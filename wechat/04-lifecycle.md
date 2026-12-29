@@ -126,7 +126,7 @@ python -m pytest exercises/01_minimal_store -q
 
 这些文章和练习只报告仓库内的离线验证结果，没有声称运行真实 LLM API。
 
-## 用状态机记录失败恢复
+## 9. 用状态机记录失败恢复
 
 生命周期接口可以再加一层状态：`pending`、`indexed`、`degraded`、`deleted`。主记录写成功但向量服务超时时，记为 `degraded` 并放入重试队列；重试成功再变成 `indexed`。删除请求进入 `deleted` 后，后台继续清理派生数据，但查询接口先按状态屏蔽它。
 
