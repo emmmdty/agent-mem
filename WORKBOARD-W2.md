@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:53（Asia/Taipei）
+- 当前进展：完成收尾状态核对，当前发布候选与 manifest 快照一致，仓库侧没有新的可独立完成事项。
+- 关键证据：当前 HEAD 为 `1399f79`，分支 `swarm/wechat`，工作树干净；`git diff --check` 通过；相对内容快照的唯一变更仍是 `wechat/PUBLISH_MANIFEST.md` 自身。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录、评论反馈、第 9 章 GPU 编辑实验和在线 API 都依赖外部环境。
+- 明确下一步：进入人工发布流程时使用 `wechat/PUBLISH_CHECKLIST.md` 和当前 `wechat/PUBLISH_MANIFEST.md`；收到外部反馈后再开内容修订批次。
+
 - 本次轮换确认时间：2026-12-30 05:49（Asia/Taipei）
 - 当前进展：核对发布 manifest 的内容快照与当前分支，确认正文和图片资源没有漂移，当前 manifest 无需重锁。
 - 关键证据：`git diff --name-only 1bc41af..HEAD -- wechat xiaohongshu` 只列出 `wechat/PUBLISH_MANIFEST.md` 自身，排除 manifest 后 `content_drift_after_snapshot=0`；当前 manifest 33 项仍为 `hash_errors=0`，工作树干净。
