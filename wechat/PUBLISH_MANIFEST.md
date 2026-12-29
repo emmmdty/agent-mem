@@ -1,13 +1,13 @@
 # 微信公众号 / GitHub 发布候选清单
 
-- 内容快照：`3dc482ad6570830e6646e7c83fa9358f04e4f485`（生成本清单前的 Git 提交）
-- 生成时间：2026-12-30 04:57 CST
+- 内容快照：`499973d9913ccc805b99e306e6809fc9846db01f`（生成本清单前的 Git 提交）
+- 生成时间：2026-12-30 05:08 CST
 - 用途：上传前核对正文、图像和复用图卡是否仍来自同一份本地快照。
 - 说明：公众号后台上传、真实手机编辑器预览和评论反馈不在本清单的自动验收范围内。
 
 | 文件 | SHA-256 | 尺寸 |
 | --- | --- | --- |
-| `wechat/01-agent-memory-basics.md` | `be156ebd7d1e7d0a467af545ecf01677ab196efa0660695c3cfaa3987f5fc0b4` |  |
+| `wechat/01-agent-memory-basics.md` | `4d73159659d0e44c53a871ab805acccef08b2583b6169f7d3fe54541e92f2135` |  |
 | `wechat/02-retrieval.md` | `a5e29c5020b5fb3854f8cbcaa9b6713d999293267e9e5433cb670645b3ed0154` |  |
 | `wechat/03-temporal.md` | `0aa881c6c264e023a92e35659c9b685fe1415996cafb4fdf9f7ccbda4fc450c6` |  |
 | `wechat/04-lifecycle.md` | `49ffe1ecb3898cd577a81380f44bbf9737e3ae1778c84867b2741359e73135ab` |  |
