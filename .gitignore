@@ -16,6 +16,7 @@ venv/
 env/
 ENV/
 .conda/
+uv.lock
 
 # ---- 测试与工具缓存 ----
 .pytest_cache/

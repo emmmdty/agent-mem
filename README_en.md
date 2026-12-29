@@ -61,13 +61,17 @@ Vendor-reported scores on LoCoMo / LongMemEval contradict each other and are har
 
 ## Quick start
 
+Recommended: [uv](https://docs.astral.sh/uv/) sets up the venv and installs everything in one command (Python 3.10+).
+
 ```bash
 git clone https://github.com/emmmdty/agent-mem.git
 cd agent-mem
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-python docs/chapter1/code/01_goldfish_agent.py
+
+uv sync --all-extras   # no uv yet? curl -LsSf https://astral.sh/uv/install.sh | sh
+uv run python docs/chapter1/code/01_goldfish_agent.py
 ```
+
+Prefer plain pip? `python -m venv .venv && source .venv/bin/activate && pip install -e .` works the same way.
 
 ## License
 

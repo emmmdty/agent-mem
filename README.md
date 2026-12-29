@@ -81,20 +81,31 @@
 
 ## 快速开始
 
+推荐用 [uv](https://docs.astral.sh/uv/)，一条命令建环境 + 装齐全书依赖（Python 3.10+）：
+
 ```bash
-# 1. 克隆
 git clone https://github.com/emmmdty/agent-mem.git
 cd agent-mem
 
-# 2. 建环境（Python 3.10+）
+uv sync --all-extras   # 没装 uv？curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv run python docs/chapter1/code/01_goldfish_agent.py   # 让无记忆的对话「失忆」，再给它装上记忆
+```
+
+<details>
+<summary>不想装 uv？用传统 pip + venv</summary>
+
+```bash
+git clone https://github.com/emmmdty/agent-mem.git
+cd agent-mem
+
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e .                                     # 第 1~2 章只需核心依赖
 
-# 3. 安装主线包（第 1~2 章只需核心依赖）
-pip install -e .
-
-# 4. 跑通第一个例子：让一个无记忆的对话「失忆」，再给它装上记忆
 python docs/chapter1/code/01_goldfish_agent.py
 ```
+
+</details>
 
 ## 交互式学习
 
@@ -125,13 +136,13 @@ python -m minimem.learn review   # 今日复习（间隔重复）
 > 为什么把这些原理明写出来而不是偷偷用？因为元认知本身就是有效的学习干预。
 > 完整说明见 [docs/学习方法.md](./docs/学习方法.md)。
 
-各章依赖**按章拆分**，需要时再装：
+各章依赖**按章拆分**，需要时再装（`uv sync --extra vector` 或 `pip install -e ".[vector]"`，以此类推）：
 
 ```bash
-pip install -e ".[vector]"   # 第 3 章
-pip install -e ".[graph]"    # 第 4~5 章
-pip install -e ".[llm]"      # 第 6~8 章
-pip install -e ".[eval]"     # 第 10 章
+uv sync --extra vector   # 第 3 章
+uv sync --extra graph    # 第 4~5 章
+uv sync --extra llm      # 第 6~8 章
+uv sync --extra eval     # 第 10 章
 ```
 
 详细的环境、API Key 与国内镜像配置见 [docs/学习与环境准备.md](./docs/学习与环境准备.md)。

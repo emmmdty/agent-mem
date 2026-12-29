@@ -12,7 +12,7 @@
 ## 提交前的检查清单
 
 ```bash
-pip install -e ".[dev]"
+uv sync --extra dev     # 或：pip install -e ".[dev]"
 ruff check .            # 代码风格
 ruff format --check .   # 格式
 pytest                  # 测试（不含 slow / needs_api / needs_gpu 标记）
