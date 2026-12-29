@@ -256,3 +256,21 @@ class TestRunnerSmoke:
 
         runner.cmd_overview(LESSONS, Progress.load(tmp_path))
         assert "进度" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "script, explanation",
+    [
+        ("chapter3/code/01_semantic_vs_literal.py", "第三组重复哈希对照"),
+        ("chapter10/code/01_harness.py", "仅验证流程"),
+    ],
+)
+def test_显式离线配置不标为真实向量(script, explanation, monkeypatch, capsys):
+    import runpy
+
+    monkeypatch.setenv("AGENT_MEM_EMBED_MODEL", "fake")
+    runpy.run_path(str(REPO_ROOT / "docs" / script), run_name="__main__")
+    output = capsys.readouterr().out
+    assert "FakeEmbedder" in output and explanation in output
+    assert "Vector + 真实向量" not in output
+    assert "读法" in output

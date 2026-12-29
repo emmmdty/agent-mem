@@ -5,12 +5,12 @@
 
 ## 最新交接
 
-- **时间**：2026-12-30 00:10 CST（台北）
-- **正在做什么**：全仓离线基线已验收，下一块是教材。
-- **已完成及证据**：uv run --no-sync 下 ruff check . 和 format --check . 通过，pytest 404 通过，pytest exercises 6 通过。python tools/check_content.py 检查 65 篇、137 处本地引用、154 个 SVG，无错误。23 个 offline-ok 章节脚本逐个通过（AGENT_MEM_EMBED_MODEL=fake）。临时重生成 21 篇和 126 张卡逐字节一致，另生成并解析 10 张教材图。
-- **未决项与明确下一步**：按 CHAPTER_GUIDE 改第 1–10 章，随后公众号 02–04、练习扩充。
-- **关键路径**：tools/check_content.py、xiaohongshu/agent-memory-series/04-lifecycle.md 和 scripts/make_remaining.py；临时日志 outputs/lead-offline/。
-- **失败/踩坑**：修正第 04 篇及生成源的多余空格，格式化脚本。仓库 .venv 无 matplotlib，改用文档环境在临时目录执行 tools/make_figures.py。静态检查不含外链与锚点，fake 结果不代表语义效果。
+- **时间**：2026-12-30 00:12 CST（台北）
+- **正在做什么**：第 3、10 章离线演示已消除 fake 标签误导。
+- **已完成及证据**：基线 3bdcc1c。新增两例回归测试，uv run python -m pytest -q 共 406 通过，ruff check . 通过；显式 fake 模式重跑两章实验一确认提示。
+- **未决项与明确下一步**：先改第 1–3 章，再改 4–10 章、公众号 02–04、扩充练习。特别核对第 6 章 fake 下的 ADD 数。
+- **关键路径**：docs/chapter3/code/01_semantic_vs_literal.py、docs/chapter10/code/01_harness.py、tests/test_learn.py。
+- **失败/踩坑**：显式 fake 不触发 RuntimeWarning，已按实际对象类型判断；未测真实模型表现。
 - **运行边界**：仅本地 CPU 离线验证，无真实 API 或 GPU 实验，无远端任务。按批查 git 状态，保留并发改动。
 
 ## 总体规划看板

@@ -1,7 +1,7 @@
 # offline-ok
 """第 3 章实验一：语义检索到底解决了什么。
 
-    pip install fastembed          # 或 pip install -e ".[vector]"
+    # 离线演示可在运行前设置 AGENT_MEM_EMBED_MODEL=fake
     python docs/chapter3/code/01_semantic_vs_literal.py
 
 三个方案在同一份 MiniBench 上比召回：
@@ -18,8 +18,6 @@
 """
 
 from __future__ import annotations
-
-import warnings
 
 from minimem import BufferMemory
 from minimem.eval import CAPABILITIES, MINI_QUERIES, as_memory_items, recall_at_k
@@ -55,22 +53,19 @@ def evaluate(store, *, label: str) -> dict[str, object]:
 
 
 def main() -> None:
-    print("\n第 3 章实验一：字面匹配 vs 哈希向量 vs 真实句向量")
+    print("\n第 3 章实验一：字面匹配 vs 哈希向量 vs 当前配置")
     print(f"数据：MiniBench 30 条记忆 / {len(MINI_QUERIES)} 个查询，k={K}\n")
 
     items = as_memory_items()
 
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        real_embedder = get_embedder()
-        degraded = any(issubclass(w.category, RuntimeWarning) for w in caught)
-
+    configured_embedder = get_embedder()
+    degraded = isinstance(configured_embedder, FakeEmbedder)
+    configured_label = "配置组（fake）" if degraded else "Vector + 真实向量"
     if degraded:
-        print("  ⚠️  未能加载真实句向量模型，第三组已降级为 FakeEmbedder。")
-        print("     安装后重跑可看到真实差距：pip install fastembed")
-        print("     国内如下载失败，可先配置代理或 HF_ENDPOINT。\n")
+        print("  ⚠️  当前配置使用 FakeEmbedder。第三组重复哈希对照，无法检验语义效果。")
+        print("     要比较语义效果，请取消 fake 设置并按环境准备章节加载句向量模型。\n")
     else:
-        print(f"  使用的句向量模型：{real_embedder.name}（{real_embedder.dim} 维）\n")
+        print(f"  使用的句向量模型：{configured_embedder.name}（{configured_embedder.dim} 维）\n")
 
     runs = []
     for label, store in [
@@ -79,7 +74,7 @@ def main() -> None:
             "Vector + fake（哈希）",
             VectorMemory(embedder=FakeEmbedder(), mode="dense", meter=Meter()),
         ),
-        ("Vector + 真实向量", VectorMemory(embedder=real_embedder, mode="dense", meter=Meter())),
+        (configured_label, VectorMemory(embedder=configured_embedder, mode="dense", meter=Meter())),
     ]:
         build(store, items)
         runs.append(evaluate(store, label=label))
@@ -115,8 +110,8 @@ def main() -> None:
             lambda: VectorMemory(embedder=FakeEmbedder(), mode="dense", meter=Meter()),
         ),
         (
-            "Vector + 真实向量",
-            lambda: VectorMemory(embedder=real_embedder, mode="dense", meter=Meter()),
+            configured_label,
+            lambda: VectorMemory(embedder=configured_embedder, mode="dense", meter=Meter()),
         ),
     ]:
         store = make()
@@ -145,13 +140,18 @@ def main() -> None:
         print(f"\n    Q: {q.text}")
         for label, store in [
             ("字面", BufferMemory(recency_weight=0.0, meter=Meter())),
-            ("向量", VectorMemory(embedder=real_embedder, mode="dense", meter=Meter())),
+            ("向量", VectorMemory(embedder=configured_embedder, mode="dense", meter=Meter())),
         ]:
             store.add_many(as_memory_items(), user_id=USER)
             hits = store.search(q.text, user_id=USER, k=1)
             top = hits[0].content if hits else "（无结果）"
             ok = hits and hits[0].item.metadata.get("rid") in q.gold
             print(f"      {label}：{top[:32]:<34}{'✅' if ok else '❌'}")
+
+    if degraded:
+        print("\n  读法：比较两组哈希结果是否一致，再观察 k 改变时召回的变化。")
+        print("  拒答题的标注集合为空，召回率按约定记 1，不能据此判断拒答能力。")
+        return
 
     print(
         """

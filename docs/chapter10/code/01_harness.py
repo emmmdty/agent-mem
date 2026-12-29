@@ -13,8 +13,6 @@
 
 from __future__ import annotations
 
-import warnings
-
 from minimem import BufferMemory, VectorMemory
 from minimem.eval import EvalHarness
 from minimem.utils.embedding import FakeEmbedder, get_embedder
@@ -23,14 +21,10 @@ from minimem.utils.embedding import FakeEmbedder, get_embedder
 def main() -> None:
     print("\n第 10 章实验一：统一评测")
 
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        embedder = get_embedder()
-        degraded = any(issubclass(w.category, RuntimeWarning) for w in caught)
-
-    if degraded:
-        print("  ⚠️  未加载到真实句向量模型，向量方案的结果不具参考价值。")
-        print('     国内：pip install -e ".[vector]" && python -m minimem.utils.fetch_model\n')
+    embedder = get_embedder()
+    if isinstance(embedder, FakeEmbedder):
+        print("  ⚠️  当前使用 FakeEmbedder。dense 和 hybrid 使用哈希向量，仅验证流程。")
+        print("     vector-fake 与默认的 hybrid 同配置，请勿据此比较模型能力。\n")
     else:
         print(f"  句向量模型：{embedder.name}\n")
 
@@ -67,15 +61,14 @@ def main() -> None:
 
   · 「可答」列（answerable）**不是端到端准确率**。
     它只回答「答案的关键词有没有出现在召回的文本里」，
-    不回答「模型有没有用好这些文本」。真实的端到端准确率总是更低，
+    不回答「模型有没有用好这些文本」。两项结果可能不同，
     差距来自：模型没注意到、被噪声带偏、或者召回里有互相矛盾的内容。
 
   · 把「召回」和「ctx token」并排看。如果一个方案召回率高 3 个百分点，
     但 token 多一倍，那不是改进，是换了个花钱方式。
 
   · 成本列在这里全是 0，因为本章的实现都不调 LLM。
-    到第 6~8 章，这一列会变成主角——那时你会看到某些「聪明」的方案
-    每写一条记忆要花掉几千 token。
+    若换用第 6 章的抽取流程，还需单独统计写入时的模型用量。
 """
     )
 
