@@ -9,6 +9,8 @@ class RelationGraph:
 
     def link(self, left: str, right: str) -> None:
         """建立无向关系。"""
+        # TODO: 为两个方向各加入一条边。
+        # TODO: 用队列记录节点和当前深度。
         raise NotImplementedError
 
     def within_hops(self, start: str, hops: int = 2) -> set[str]:

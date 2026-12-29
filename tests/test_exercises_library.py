@@ -34,3 +34,20 @@ def test_run_all_discovers_every_exercise():
             (12, "security_regression"),
         ]
     ]
+
+
+def test_readmes_and_starters_keep_course_contract():
+    for directory in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        readme = (directory / "README.md").read_text()
+        starter = (directory / "starter.py").read_text()
+        for marker in ("难度", "预计", "运行", "提示"):
+            assert marker in readme, f"{directory.name} README 缺少 {marker}"
+        assert "TODO" in starter, f"{directory.name} starter 缺少 TODO"
+
+
+def test_new_scripts_declare_offline_mode():
+    for number in range(5, 13):
+        starter = ROOT / f"{number:02d}_"
+        directory = next(path for path in ROOT.iterdir() if path.name.startswith(starter.name))
+        for filename in ("starter.py", "solution.py"):
+            assert (directory / filename).read_text().splitlines()[0] == "# offline-ok"
