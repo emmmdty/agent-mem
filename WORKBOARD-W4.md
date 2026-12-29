@@ -2,6 +2,7 @@
 
 ## 最新交接
 
+- 本次轮换确认时间 2026-12-30 02:00:23 +0800。
 - 时间 2026-12-30 01:58 +0800，swarm/xhs，接 c37cbc0。更新 16-skill-memory 稿件与图卡、PUBLISH.md 和 scripts/check_examples.py。
 - 实验 监督交接，已暂停新任务。前批 3c6f8ec 完成 02、06 退款 BM25，a26a22f 完成 07 双榜，c37cbc0 完成 14 周报归档。本批 16 预设 ScriptedLLM 技能“导入固定宽度的员工编号”。导入位数不固定的员工编号、导入本月件数都误命中，统计本月件数未命中。漏填位数时原样保留占位符，未实际导表或调用真实模型。python3 -B -m pytest -p no:cacheprovider tests/test_skill.py 通过 24 项。本席未创建 schedule 或定时任务，无待取消项。浏览器和本地验证均已结束，未发起或终止远端实验，未 push。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看该篇六张缩图。根 python3 -B tools/check_content.py 为 69 篇 599 引用 154 SVG 0 错。
