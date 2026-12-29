@@ -34,4 +34,23 @@ python3 -m pytest exercises tests/test_exercises_library.py -q
 - **会写 Python**：做 03、06、07、08，把队列、排名和时间条件补全。
 - **想做工程设计**：做 09、10、11、12，重点看 `ANSWER.md` 里的失败边界、成本和审计。
 
-每题 README 先用一个小问题说明动机，starter 只留必要接口，答案末尾指向 `minimem/` 的完整实现。章节正文、图卡和公众号文章沿用同一组概念，具体延伸阅读见各题的教材对应章节。
+## 配套内容
+
+练习和发布稿件使用同一组例子，先做代码再读卡片会更容易发现取舍。
+
+| 练习 | 小红书卡片 | 公众号长文 |
+|---|---|---|
+| 01 最小记忆库 | [01 为什么需要记忆](../xiaohongshu/agent-memory-series/01-why-memory.md) | [Agent memory basics](../wechat/01-agent-memory-basics.md) |
+| 02 时间衰减 | [03 时间感知](../xiaohongshu/agent-memory-series/03-time.md) | — |
+| 03、07 图检索 | [08 多跳图](../xiaohongshu/agent-memory-series/08-multihop-graph.md) | — |
+| 04 评测指标 | [19 指标](../xiaohongshu/agent-memory-series/19-metrics.md) | — |
+| 05、10 窗口与换页 | [05 长上下文](../xiaohongshu/agent-memory-series/05-long-context.md)、[15 分页](../xiaohongshu/agent-memory-series/15-paging.md) | — |
+| 06 BM25 + RRF | [06 dense/BM25](../xiaohongshu/agent-memory-series/06-dense-bm25.md)、[07 RRF 陷阱](../xiaohongshu/agent-memory-series/07-rrf-trap.md) | — |
+| 08 双时间轴 | [10 失效](../xiaohongshu/agent-memory-series/10-invalidation.md)、[11 provenance](../xiaohongshu/agent-memory-series/11-provenance.md) | — |
+| 09 Agentic 更新 | [12 agentic](../xiaohongshu/agent-memory-series/12-agentic.md)、[13 extract-update](../xiaohongshu/agent-memory-series/13-extract-update.md) | — |
+| 11 技能与反思 | [16 技能记忆](../xiaohongshu/agent-memory-series/16-skill-memory.md)、[17 反思触发](../xiaohongshu/agent-memory-series/17-reflection-trigger.md) | — |
+| 12 安全回归 | [22 记忆投毒](../xiaohongshu/agent-memory-series/22-memory-poisoning.md) | — |
+
+公众号目录目前只有一篇基础长文，新增长文时再把对应链接补到这一表，不把不存在的稿件写成已发布。
+
+每题 README 先用一个小问题说明动机，starter 只留必要接口，答案末尾指向 `minimem/` 的完整实现。
