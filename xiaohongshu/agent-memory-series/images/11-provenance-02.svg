@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>从错误回答往回查</title>
-<desc>助手回答 → “小林已经搬到城东。”。本轮取出的事实 F8 → 现住地为城东，来源 M3。原消息 M3 → “下个月可能搬去城东。”。原话里少不了“可能”，还带着时间</desc>
+<title>同一天，只换一个字</title>
+<desc>3 月 5 日，第一句 → “下个月可能搬去城东。” → 存了原文，没抽出居住地。3 月 5 日，第二句 → “下个月可能搬到城东。” → 存了原文，还多了一条居住地。教材的规则能认出“搬到”</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   11   溯源</text>
@@ -11,24 +11,15 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">从错误回答往回查</text>
-<path d="M130 464 L130 960" stroke="#3f7ef0" stroke-width="7" stroke-linecap="round"/>
-<circle cx="130" cy="465" r="48" fill="#3f7ef0"/>
-<text x="130" y="480" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">1</text>
-<text x="223" y="457" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">助手回答</text>
-<text x="223" y="541" font-size="46" font-weight="500" text-anchor="start" fill="#102849">“小林已经搬到城东。”</text>
-<path d="M112 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
-<path d="M148 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="130" cy="714" r="48" fill="#3f7ef0"/>
-<text x="130" y="729" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">2</text>
-<text x="223" y="706" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">本轮取出的事实 F8</text>
-<text x="223" y="790" font-size="46" font-weight="500" text-anchor="start" fill="#102849">现住地为城东，来源 M3</text>
-<path d="M112 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
-<path d="M148 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="130" cy="963" r="48" fill="#3f7ef0"/>
-<text x="130" y="978" font-size="43" font-weight="800" text-anchor="middle" fill="#ffffff">3</text>
-<text x="223" y="955" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">原消息 M3</text>
-<text x="223" y="1039" font-size="46" font-weight="500" text-anchor="start" fill="#102849">“下个月可能搬去城东。”</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">同一天，只换一个字</text>
+<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
+<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">3 月 5 日，第一句</text>
+<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">“下个月可能搬去城东。”</text>
+<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">存了原文，没抽出居住地</text>
+<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
+<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">3 月 5 日，第二句</text>
+<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">“下个月可能搬到城东。”</text>
+<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">存了原文，还多了一条居住地</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">原话里少不了“可能”，还带着时间</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">教材的规则能认出“搬到”</text>
 </svg>

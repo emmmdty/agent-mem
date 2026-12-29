@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>错误第一次出现在哪</title>
-<desc>原句就错 → 请用户核对原话。事实变了 → 检查抽取规则。事实正确 → 查输入和最终回答。这次从 M3 到 F8 就变了意思</desc>
+<title>没有新消息，住址变了</title>
+<desc>3 月 5 日 → 规则把“下个月”算作 30 天后。4 月 3 日 → 没有有效的居住地记录。4 月 4 日 → 有效居住地里出现了城东。这期间没人确认搬家</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   11   溯源</text>
@@ -11,19 +11,27 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">错误第一次出现在哪</text>
-<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">原句就错</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">请用户核对原话</text>
-<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">事实变了</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">检查抽取规则</text>
-<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
-<rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">事实正确</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">查输入和最终回答</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">没有新消息，住址变了</text>
+<path d="M130 464 L130 960" stroke="#3f7ef0" stroke-width="7" stroke-linecap="round"/>
+<circle cx="130" cy="465" r="48" fill="#3f7ef0"/>
+<circle cx="130" cy="465" r="29" fill="#ffffff"/>
+<circle cx="130" cy="465" r="14" fill="#184da7"/>
+<text x="223" y="457" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">3 月 5 日</text>
+<text x="223" y="541" font-size="46" font-weight="500" text-anchor="start" fill="#102849">规则把“下个月”算作 30 天后</text>
+<path d="M112 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<path d="M148 595 L130 615" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="130" cy="714" r="48" fill="#3f7ef0"/>
+<circle cx="130" cy="714" r="29" fill="#ffffff"/>
+<circle cx="130" cy="714" r="14" fill="#184da7"/>
+<text x="223" y="706" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">4 月 3 日</text>
+<text x="223" y="790" font-size="46" font-weight="500" text-anchor="start" fill="#102849">没有有效的居住地记录</text>
+<path d="M112 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<path d="M148 844 L130 864" stroke="#3f7ef0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="130" cy="963" r="48" fill="#3f7ef0"/>
+<circle cx="130" cy="963" r="29" fill="#ffffff"/>
+<circle cx="130" cy="963" r="14" fill="#184da7"/>
+<text x="223" y="955" font-size="58" font-weight="800" text-anchor="start" fill="#184da7">4 月 4 日</text>
+<text x="223" y="1039" font-size="46" font-weight="500" text-anchor="start" fill="#102849">有效居住地里出现了城东</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">这次从 M3 到 F8 就变了意思</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">这期间没人确认搬家</text>
 </svg>

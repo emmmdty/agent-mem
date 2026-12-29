@@ -2,13 +2,18 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:47 +08，swarm/xhs，接 d5d2bf2。接棒时工作树干净，无遗留实验，旧样本与 216 项发布包复核通过。
+- 已完成 第 03、11 篇换成可复算的离线实验，更新 11 张图、PUBLISH.md 和 scripts/check_examples.py。3 月 5 日的计划被按 30 天推到 4 月 4 日。补入 4 月 1 日的确认，1 日同时有两家、4 日出现两条长风。另建空库手动只写确认句，两个日期都只有一条长风。“可能搬去”未抽出居住地，“可能搬到”生成城东，按 source_episode 读回第二句，原话仍有“可能”。未改 minimem，未测真实模型。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1503 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过。已看两篇 12 张缩图并复看调整后的 4 张。根 python3 -B tools/check_content.py 得 69 篇 592 引用 154 SVG 0 错；PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -q -p no:cacheprovider tests/test_temporal.py 通过 30 项。
+- 下一步 第 08、09 篇核对项目号空格和同名消歧。已试 RuleExtractor，P7 紧贴中文时漏掉，词表补人名也只得“相关”。仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
+
+## 前次记录
+
 - 本次轮换确认时间 2026-12-30 01:44:27 +08。
 - 时间 2026-12-30 01:43 +08，swarm/xhs。
 - 监督交接 已暂停新任务。本席 swarm-xhs 的 lead，分支 swarm/xhs，接 0fbd3f2。第 13 篇改用四句糖度偏好演示真实存储行为，更新稿件、03/05/06 图、PUBLISH.md 与 scripts/check_examples.py。放宽候选阈值至 -1 并用 ScriptedLLM 预设动作，NOOP 未增行，UPDATE 后原话少糖而摘要无糖，DELETE 后旧编号移除、新编号保留撤回请求。未测真实模型。仅改 W4，不改 minimem。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图、1503 文本）、python3 scripts/publish.py --png 和 --png --check（216 项）均通过。复看第 13 篇三张缩图。根 python3 tools/check_content.py 为 69 篇 590 引用 154 SVG 0 错。未创建 schedule 或定时任务，无待取消项，浏览器和本地验证均结束，无远端实验，未 push。
 - 未决与下一步 先看第 03、11 篇日期与来源例子，对照 minimem/temporal.py 用离线样本核对有效时间和记录时间、原消息追溯。已有 README、调研、全量缩图、图文导出与 05/10/13/15/19 复测记录见下方。W4 只写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 01:41 +08，swarm/xhs。
 - 正在做与已完成 在 a67213f 上补第 15 篇固定上限的反例。改第 3、5 张卡片和正文，刷新 PUBLISH.md，research/2026-12-agent-memory-landscape.md 记录对照和恢复步骤。确定性规则下连续截取和每轮从原文重做逐轮文本一致，固定 78/30 字符时每轮命中 5/2 个关键词。上限放回 78，读短摘要仍是 XR-2，重读原文则是 XR-2049。未测生成式摘要。

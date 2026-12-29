@@ -4,14 +4,55 @@
 用仓库的实际实现核对图卡中的数字和边界。只用本机 CPU，约两秒。
 """
 
+from datetime import datetime, timezone
 from pathlib import Path
 from runpy import run_path
 
-from minimem import BufferMemory
+from minimem import BufferMemory, MemoryItem
+from minimem.temporal import TemporalGraphMemory
 from minimem.utils.bm25 import tokenize
+from minimem.utils.embedding import get_embedder
 from minimem.vector import reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
+
+
+def day(month, date):
+    return datetime(2026, month, date, tzinfo=timezone.utc)
+
+
+def employment():
+    user = "林"
+    recorded, confirmed, estimated = day(3, 5), day(4, 1), day(4, 4)
+
+    def employers(when):
+        return sorted(f.object for f in store.facts_at(when, user_id=user, predicate="雇主"))
+
+    # 本例约定只任职一处。对照组由人先挑出确认句，代码不会自行识别计划。
+    for include_plan in (True, False):
+        store = TemporalGraphMemory(embedder=get_embedder("fake"))
+        store.add(MemoryItem("我在星辰工作。", created_at=recorded), user_id=user)
+        if include_plan:
+            plan_id = store.add(
+                MemoryItem("我下个月准备入职长风。", created_at=recorded), user_id=user
+            )
+            old, plan = store.all_facts(user_id=user)
+            assert plan.source_episode == plan_id and plan.recorded_at == recorded
+            assert plan.valid_from == old.valid_to == estimated
+            assert old.invalidated_by == plan.fid
+            assert employers(confirmed) == ["星辰"] and employers(estimated) == ["长风"]
+        actual_id = store.add(MemoryItem("我今天入职长风。", created_at=confirmed), user_id=user)
+        facts = store.all_facts(user_id=user)
+        assert facts[-1].source_episode == actual_id and facts[-1].valid_from == confirmed
+        assert employers(day(3, 20)) == ["星辰"]
+        if include_plan:
+            assert facts[0].valid_to == estimated
+            assert employers(confirmed) == ["星辰", "长风"] and employers(estimated) == ["长风"] * 2
+            print("03 3 月 5 日的计划按 30 天推到 4 月 4 日。补确认后，1 日两家，4 日两条长风")
+        else:
+            assert facts[0].valid_to == confirmed
+            assert employers(confirmed) == employers(estimated) == ["长风"]
+            print("03 另建空库，只写两句已确认的话，3 月 20 日星辰，4 月 1 日和 4 日仅一条长风")
 
 
 def pickup():
@@ -57,8 +98,6 @@ def retrieval():
 
 
 def purge():
-    from minimem.utils.embedding import get_embedder
-
     demo = run_path(str(DOCS / "chapter5/code/02_provenance.py"))
     user = demo["USER"]
     store = demo["build"](get_embedder("fake"))
@@ -83,11 +122,29 @@ def purge():
     print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
 
 
+def provenance():
+    user = "林"
+    recorded = day(3, 5)
+    store = TemporalGraphMemory(embedder=get_embedder("fake"))
+    first = "下个月可能搬去城东。"
+    second = "下个月可能搬到城东。"
+    first_id = store.add(MemoryItem(first, created_at=recorded), user_id=user)
+    assert store.all_facts(user_id=user) == []
+    second_id = store.add(MemoryItem(second, created_at=recorded), user_id=user)
+    (fact,) = store.all_facts(user_id=user)
+    assert (fact.predicate, fact.object, fact.recorded_at) == ("居住地", "城东", recorded)
+    assert fact.valid_from == day(4, 4) and fact.source_episode == second_id
+    assert not store.facts_at(day(4, 3), user_id=user)
+    assert store.facts_at(day(4, 4), user_id=user) == [fact]
+    sources = {item.id: item.content for item in store.all(user_id=user)}
+    assert sources[first_id] == first and sources[fact.source_episode] == second
+    print("11 “搬去”未抽出事实，“搬到”使城东在 4 月 4 日生效，按来源回查仍有“可能”")
+
+
 def preference():
     import json
 
     from minimem.agentic import AgenticMemory
-    from minimem.utils.embedding import get_embedder
     from minimem.utils.llm import ScriptedLLM
 
     # 只留一条候选，放宽阈值，预设模型输出。此处检查动作的后果，不评判语义。
@@ -150,9 +207,7 @@ def summary():
 
 
 def reflection():
-    from minimem import MemoryItem
     from minimem.skill import SkillMemory
-    from minimem.utils.embedding import get_embedder
 
     store = SkillMemory(reflect_threshold=10, embedder=get_embedder("fake"))
     for score, kind, expected in [
@@ -233,10 +288,12 @@ def isolation():
 
 
 if __name__ == "__main__":
+    employment()
     pickup()
     window()
     retrieval()
     purge()
+    provenance()
     preference()
     summary()
     reflection()
