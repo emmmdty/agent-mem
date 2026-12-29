@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:35（Asia/Taipei）
+- 当前进展：继续完成发布入口独立回归，当前发布候选未发现仓库内可修复问题。
+- 关键证据：对 16 篇正文扫描 Markdown 正文内可解析链接、图片 alt、标题层级和 fenced code 中的仓库 Python 路径，结果为 `errors=0`；扫描到 32 个本地链接、2 个图片链接和 28 个代码路径。4 个去重外部 URL 请求均成功。按 `wechat/PUBLISH_MANIFEST.md` 的原样 `sha256sum` 命令得到 33 行，格式错误数为 0；`git diff --check` 通过。
+- 未决项：公众号后台上传、真实手机编辑器预览、发布日期记录和评论反馈仍需人工环境；第 9 章 GPU 编辑实验和在线 API 仍未运行。
+- 明确下一步：继续保持当前发布候选，人工上传时按 `wechat/PUBLISH_CHECKLIST.md` 做手机预览，并用 manifest 核对文件版本。
+
 - 本次轮换确认时间：2026-12-30 05:30（Asia/Taipei）
 - 当前进展：接棒后重新核对当前 HEAD 与发布候选，仓库内可执行验收仍全部通过，未发现需要修改的正文、图片或代码问题。
 - 关键证据：当前分支 `swarm/wechat`，工作树干净。实际运行 `uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q`、`uv run python docs/chapter6/code/02_cost_and_failure.py`、`uv run python docs/chapter9/code/02_why_editing_is_hard.py` 和 `uv run python exercises/run_all.py`，均成功；章节 6 输出为 30 次调用、4,744 个写入 token、约 1,105 次检索打平，4 个练习均 PASS。`wechat/PUBLISH_MANIFEST.md` 逐项校验 33 个文件，`hash_errors=0`。
