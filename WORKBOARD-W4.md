@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:43 +08，swarm/xhs。
+- 监督交接 已暂停新任务。本席 swarm-xhs 的 lead，分支 swarm/xhs，接 0fbd3f2。第 13 篇改用四句糖度偏好演示真实存储行为，更新稿件、03/05/06 图、PUBLISH.md 与 scripts/check_examples.py。放宽候选阈值至 -1 并用 ScriptedLLM 预设动作，NOOP 未增行，UPDATE 后原话少糖而摘要无糖，DELETE 后旧编号移除、新编号保留撤回请求。未测真实模型。仅改 W4，不改 minimem。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图、1503 文本）、python3 scripts/publish.py --png 和 --png --check（216 项）均通过。复看第 13 篇三张缩图。根 python3 tools/check_content.py 为 69 篇 590 引用 154 SVG 0 错。未创建 schedule 或定时任务，无待取消项，浏览器和本地验证均结束，无远端实验，未 push。
+- 未决与下一步 先看第 03、11 篇日期与来源例子，对照 minimem/temporal.py 用离线样本核对有效时间和记录时间、原消息追溯。已有 README、调研、全量缩图、图文导出与 05/10/13/15/19 复测记录见下方。W4 只写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 01:41 +08，swarm/xhs。
 - 正在做与已完成 在 a67213f 上补第 15 篇固定上限的反例。改第 3、5 张卡片和正文，刷新 PUBLISH.md，research/2026-12-agent-memory-landscape.md 记录对照和恢复步骤。确定性规则下连续截取和每轮从原文重做逐轮文本一致，固定 78/30 字符时每轮命中 5/2 个关键词。上限放回 78，读短摘要仍是 XR-2，重读原文则是 XR-2049。未测生成式摘要。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 -B scripts/check_layout.py、python3 scripts/publish.py --png 和 --png --check 均通过。已看新版 15 缩图。根 python3 tools/check_content.py 为 69 篇、589 引用、154 SVG、0 错。无在跑浏览器、实验或定时任务。
 - 下一步 第 03、11 篇的日期和来源例子还停在手工推演，可在系列目录补成隔离的离线对照，勿改教材。另核对第 13 篇模拟器与四种动作，留意图文复核的负例。W4 仅允许改 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，以监督消息为准。
-
-## 前次记录
 
 - 时间 2026-12-30 01:40 +08，swarm/xhs。
 - 正在做与已完成 基于 ba3c2c8 分离封面图标和文案，更新 24 份 SVG 的 desc 和 ZIP 内图文对照，避免把“问·”“纸·”读成正文。发布图未改。

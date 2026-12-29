@@ -83,6 +83,38 @@ def purge():
     print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
 
 
+def preference():
+    import json
+
+    from minimem.agentic import AgenticMemory
+    from minimem.utils.embedding import get_embedder
+    from minimem.utils.llm import ScriptedLLM
+
+    # 只留一条候选，放宽阈值，预设模型输出。此处检查动作的后果，不评判语义。
+    inputs = ["以后都少糖，记一下。", "以后还是少糖。", "以后改成无糖。", "不要保存糖度了。"]
+    notes = iter(inputs)
+    decisions = iter(["NOOP", "UPDATE", "DELETE"])
+    llm = ScriptedLLM(strict=True)
+    llm.register("加工成一条结构化记忆笔记", lambda _: json.dumps({"summary": next(notes)}))
+    llm.register(
+        "判断新信息与已有记忆的关系", lambda _: json.dumps({"action": next(decisions), "target": 0})
+    )
+    store = AgenticMemory(llm=llm, embedder=get_embedder("fake"), link_threshold=-1.0)
+    user = "林"
+    original = store.add(inputs[0], user_id=user)
+    store.add(inputs[1], user_id=user)
+    assert [i.id for i in store.all(user_id=user)] == [original]
+    updated = store.add(inputs[2], user_id=user)
+    assert updated == original
+    (hit,) = store.search("糖度", user_id=user)
+    assert hit.content == inputs[0] and hit.debug["summary"] == inputs[2]
+    withdrawal = store.add(inputs[3], user_id=user)
+    assert [d.action for d in store.decisions] == ["ADD", "NOOP", "UPDATE", "DELETE"]
+    assert withdrawal != original and store.note_of(original) is None
+    assert [(i.id, i.content) for i in store.all(user_id=user)] == [(withdrawal, inputs[3])]
+    print("13 预设动作，重复不增行，更新后原文少糖、摘要无糖，删除后仅剩撤回请求")
+
+
 def summary():
     demo = run_path(str(DOCS / "chapter7/code/02_summary_decay.py"))
     original = demo["ORIGINAL"]
@@ -205,6 +237,7 @@ if __name__ == "__main__":
     window()
     retrieval()
     purge()
+    preference()
     summary()
     reflection()
     evaluation()
