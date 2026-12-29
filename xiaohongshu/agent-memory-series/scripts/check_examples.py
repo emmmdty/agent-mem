@@ -39,6 +39,12 @@ def window():
         ]
         assert found == expected, found
         print(f"05 第 {position} 轮，最近 / 开头 / 固定 {found}")
+    messages[3] = "花生我碰不得"
+    assert all(
+        item.content != messages[3]
+        for item in demo["build"]("pinned").visible(user_id=demo["USER"])
+    )
+    print("05 第 4 轮改为“花生我碰不得”，按关键词固定时原句不在窗口内")
 
 
 def retrieval():
@@ -61,12 +67,20 @@ def purge():
     def remaining():
         return [f for f in store.all_facts(user_id=user) if f.source_episode == rid]
 
-    assert len(remaining()) == 1 and remaining()[0].valid_to is None
+    def search_ids():
+        hits = store.search("过敏", user_id=user, k=3)
+        assert len(hits) == 3
+        return [h.item.id for h in hits]
+
+    (fact,) = remaining()
+    assert (fact.predicate, fact.object, fact.valid_to) == ("过敏原", "花生", None)
+    assert rid in search_ids()
     store.delete(rid, user_id=user)
+    assert rid not in search_ids()
     assert rid not in {item.id for item in store.all(user_id=user)}
     assert len(remaining()) == 1 and remaining()[0].valid_to is not None
     assert store.purge_facts_of(rid, user_id=user) == 1 and not remaining()
-    print("10 对应来源的事实数 1 → 1（失效）→ 0")
+    print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
 
 
 def summary():
