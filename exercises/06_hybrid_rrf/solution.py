@@ -35,7 +35,8 @@ def bm25_scores(docs: list[str], query: str) -> list[float]:
 
 
 def _rank(scores: list[float]) -> list[int]:
-    return sorted(range(len(scores)), key=lambda i: (-scores[i], i))
+    candidates = [index for index, score in enumerate(scores) if score > 0]
+    return sorted(candidates, key=lambda i: (-scores[i], i))
 
 
 def reciprocal_rank_fusion(rankings: list[list[int]], *, k: int = 60) -> list[int]:
