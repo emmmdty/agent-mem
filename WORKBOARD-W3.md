@@ -4,8 +4,8 @@
 
 - 本次轮换确认时间：2026-12-30 02:21（CST）
 - 时间：2026-12-30 02:21（CST）
-- 正在做什么：增加练习脚本标准库依赖回归，守住离线运行边界。
-- 已完成 + 关键证据：静态检查覆盖 12 组 starter、solution 和 test 脚本，确认导入模块全部来自 Python 标准库。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 59 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `git diff --check` 通过。提交后工作树应保持干净。
+- 正在做什么：完成标准库导入回归后的仓库级最终验收。
+- 已完成 + 关键证据：静态检查覆盖 12 组 starter、solution 和 test 脚本，确认导入模块全部来自 Python 标准库。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 59 passed。全仓 `PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 419 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。最终工作树干净。
 - 未决项：练习范围内无功能未决项。直接执行 `uv run pytest` 仍会命中全局 pytest 入口，仓库根目录未自动进入导入路径，交接中固定使用显式 `PYTHONPATH` 和 `python -m pytest` 命令。未创建 schedule/定时任务，也未启动远端实验。
 - 明确下一步：继续只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，优先审计题目文档与统一入口的一致性。每个增量复跑练习测试并小步提交。
 
