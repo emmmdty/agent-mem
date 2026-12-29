@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 本次接续复核时间：2026-12-30 07:50（CST）
+- 当前状态与实际证据：分支 `swarm/exercises`，HEAD `afcca63`，工作树干净。`python3 exercises/run_all.py` 通过 12/12，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q` 为 49 passed，`git diff --check` 通过。无正在运行的 pytest、练习运行器或其他本地长任务。
+- 未决项与下一步：本次复核未发现新功能缺口、并发漂移或失败实验。W3 继续保持关闭，仅在收到新的 exercises 题目或明确授权后增量修改。
+
 - 本次接棒复核时间：2026-12-30 07:47（CST）
 - 当前状态与实际证据：分支 `swarm/exercises`，HEAD `0aa8092`，工作树干净。无正在运行的 pytest、练习运行器、图表生成或内容检查进程。`python3 exercises/run_all.py` 通过 12/12，`python3 -m pytest tests/test_exercises_library.py tests/test_exercises_invariants.py -q` 为 49 passed，`uv run --extra graph --extra dev pytest -q`、Ruff、格式检查、`python3 tools/check_content.py`（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。
 - 实验与自动化状态：已核对 automation「推进 cdecr 逐章验收」，`is_enabled=false`、`schedule_status=paused`。本地无长跑实验，未启动、终止或覆盖任何远端任务。
