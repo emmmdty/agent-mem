@@ -2,6 +2,7 @@
 
 ## 最新交接
 
+- 本次轮换确认时间 2026-12-30 01:28:17 +08。
 - 时间 2026-12-30 01:26 +08，swarm/xhs。
 - 正在做与已完成 收到监督交接，W4 已暂停。基于 3d7a246，24 篇正文与 144 张 SVG 已重写，图片由稿件生成。已提交索引 PNG、VISUAL.md 提示词、离线复算和全系列迁移（7f1413f）。本批新增 PUBLISH.md、八周 CALENDAR.md 和 scripts/publish.py。未设 schedule 或定时任务，无远端或本地在跑实验，未 push。
 - 验证 在 xiaohongshu/agent-memory-series 下运行 python3 scripts/publish.py --png 和 python3 scripts/publish.py --png --check，都通过。outputs/agent-memory-series.zip 约 15 MB，216 文件，含 144 张 1080×1440 PNG 和每篇三份文本。outputs 被忽略，重新执行命令即可导出。ruff check scripts、ruff format --check scripts 通过，根目录 python3 tools/check_content.py 得 68 篇、553 本地引用、154 SVG、0 错。复算用 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py，已通过。
