@@ -43,6 +43,16 @@ def test_minimal_store_isolation_and_delete_boundary():
         raise AssertionError("跨用户删除必须失败")
 
 
+def test_minimal_store_rejects_blank_search_user():
+    module = _load_solution(1)
+    try:
+        module.MemoryStore().search("alpha", user_id=" ")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("空 user_id 检索必须失败")
+
+
 def test_time_decay_half_life_and_future_clamp():
     module = _load_solution(2)
     created = datetime(2026, 1, 1)
@@ -60,6 +70,16 @@ def test_graph_retrieval_excludes_start_and_respects_hops():
     assert graph.within_hops("a", 2) == {"b", "c"}
 
 
+def test_graph_retrieval_rejects_negative_hops():
+    module = _load_solution(3)
+    try:
+        module.RelationGraph().within_hops("a", -1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("负数 hops 必须失败")
+
+
 def test_metrics_stay_bounded_and_validate_k():
     module = _load_solution(4)
     assert 0 <= module.recall_at_k(["a", "x"], {"a", "b"}, 2) <= 1
@@ -72,6 +92,16 @@ def test_metrics_stay_bounded_and_validate_k():
         raise AssertionError("负数 k 必须失败")
 
 
+def test_metrics_reject_mismatched_mrr_inputs():
+    module = _load_solution(4)
+    try:
+        module.mean_reciprocal_rank([["a"]], [])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("MRR 输入长度不一致必须失败")
+
+
 def test_window_selection_obeys_budget():
     module = _load_solution(5)
     entries = [module.Entry("one", pinned=True), module.Entry("two words"), module.Entry("three")]
@@ -79,6 +109,16 @@ def test_window_selection_obeys_budget():
 
     assert entries[0] in selected
     assert sum(max(1, len(entry.text.split())) for entry in selected) <= 4
+
+
+def test_window_selection_rejects_unknown_policy():
+    module = _load_solution(5)
+    try:
+        module.select_window([], 1, policy="unknown")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("未知窗口策略必须失败")
 
 
 def test_hybrid_search_returns_only_matching_document_indexes():
@@ -101,6 +141,18 @@ def test_personalized_rank_preserves_probability_mass():
 
     assert set(scores) == {"a", "b", "c"}
     assert math.isclose(sum(scores.values()), 1.0, rel_tol=1e-9)
+
+
+def test_personalized_rank_rejects_invalid_steps():
+    module = _load_solution(7)
+    graph = module.Graph()
+    graph.link("a", "b")
+    try:
+        graph.personalized_rank({"a"}, steps=0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("非正 steps 必须失败")
 
 
 def test_temporal_timeline_selects_latest_valid_fact():
@@ -138,6 +190,16 @@ def test_layered_store_obeys_core_and_recall_limits():
     assert recall_count <= 1
 
 
+def test_layered_store_rejects_nonpositive_core_budget():
+    module = _load_solution(10)
+    try:
+        module.LayeredStore(core_budget=0, recall_capacity=1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("非正 core_budget 必须失败")
+
+
 def test_skill_success_rate_has_zero_cold_start():
     module = _load_solution(11)
     book = module.SkillBook()
@@ -146,6 +208,16 @@ def test_skill_success_rate_has_zero_cold_start():
     assert skill.success_rate == 0.0
     book.record_use(skill, success=True)
     assert skill.success_rate == 1.0
+
+
+def test_skill_book_rejects_nonpositive_reflection_threshold():
+    module = _load_solution(11)
+    try:
+        module.SkillBook(reflect_threshold=0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("非正反思阈值必须失败")
 
 
 def test_security_metrics_are_bounded_and_empty_cost_is_zero():
