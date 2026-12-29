@@ -20,11 +20,10 @@
 from __future__ import annotations
 
 import json
-import warnings
 
 from minimem.agentic import AgenticMemory, format_decisions
 from minimem.base import MemoryItem
-from minimem.utils.embedding import get_embedder
+from minimem.utils.embedding import Embedder, get_embedder
 from minimem.utils.llm import ScriptedLLM
 from minimem.utils.metering import Meter
 
@@ -96,16 +95,14 @@ def make_llm(meter: Meter) -> ScriptedLLM:
     return llm
 
 
-def main() -> None:
-    print("\n第 6 章实验一：extract-update 流水线")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        embedder = get_embedder()
-
+def demonstrate(embedder: Embedder, threshold: float) -> None:
     meter = Meter()
-    store = AgenticMemory(llm=make_llm(meter), embedder=embedder, meter=meter)
-
-    print("\n  按时间顺序写入 6 条消息：\n")
+    store = AgenticMemory(
+        llm=make_llm(meter), embedder=embedder, meter=meter, link_threshold=threshold
+    )
+    print(
+        f"\n  编码器 {embedder.name}，候选阈值 {threshold:.2f}，依次写入 {len(TIMELINE)} 条消息：\n"
+    )
     for text in TIMELINE:
         store.add(MemoryItem(text), user_id=USER)
 
@@ -120,21 +117,26 @@ def main() -> None:
         if note and note.tags:
             print(f"        标签 {note.tags}　链接 {len(note.links)} 条")
 
-    print(f"\n  {store.stats(user_id=USER)}")
+    stats = store.stats(user_id=USER)
+    print(f"\n  {stats}")
+    print(f"  共保留 {stats['记忆数']} 条，决策调用 {stats['LLM 调用'] - len(TIMELINE)} 次。")
 
+
+def main() -> None:
+    print("\n第 6 章实验一：先找候选，再决定是否更新")
+    embedder = get_embedder()
+    demonstrate(embedder, 0.40)
+    print("\n  对照：放开相似度门槛，仍只取前三条，用同样的模拟规则判断。")
+    demonstrate(embedder, -1.0)
     print(
         """
   读法：
 
-  · 6 条输入，库里只留下 3 条。一条被判为 NOOP（重复陈述），
-    两条触发了 UPDATE（雇主与住址被就地修正，不新增记录）。
+  · 没有候选时直接 ADD，决策规则根本看不到旧记录。比较两组的决策调用数。
+    第二组只为演示 NOOP 和 UPDATE。放开阈值也会引入无关记录，增加误改风险。
 
-    对比第 4 章：那时这 6 条会原样存下 6 条，检索「我在哪工作」时
-    「星辰银行」和「离职」会一起返回，让模型自己猜。
-
-  · **但请注意这个「干净」是有代价的**：UPDATE 是**就地覆盖**，
-    旧值没了。这意味着「我三个月前住哪」这个问题现在答不出来——
-    而第 5 章的做法（失效而非删除）是能答的。
+  · UPDATE 就地覆盖旧值。若要回答「我三个月前住哪」，还需要保留历史版本。
+    这里把离职计划当成状态更新，不能据此断言今天已离职。
 
     两种设计解决的是不同的问题：
       extract-update  → 让**当前状态**保持唯一和干净

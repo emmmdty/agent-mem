@@ -274,3 +274,26 @@ def test_显式离线配置不标为真实向量(script, explanation, monkeypatc
     assert "FakeEmbedder" in output and explanation in output
     assert "Vector + 真实向量" not in output
     assert "读法" in output
+
+
+def test_第六章先检索再决策(monkeypatch, capsys):
+    import runpy
+
+    monkeypatch.setenv("AGENT_MEM_EMBED_MODEL", "fake")
+    script = REPO_ROOT / "docs/chapter6/code/01_extract_update.py"
+    runpy.run_path(str(script), run_name="__main__")
+    output = capsys.readouterr().out
+    assert "共保留 6 条，决策调用 0 次" in output
+    assert "共保留 3 条，决策调用 5 次" in output
+
+
+def test_打平次数取整与无节省边界():
+    import runpy
+
+    script = REPO_ROOT / "docs/chapter6/code/02_cost_and_failure.py"
+    calculate = runpy.run_path(str(script))["break_even_queries"]
+    assert calculate(11, 2) == 6
+    assert calculate(11159, 5) == 2232
+    assert calculate(10, 5) == 2
+    assert calculate(11, 0) is None
+    assert calculate(11, -1) is None

@@ -14,7 +14,7 @@
 from __future__ import annotations
 
 import json
-import warnings
+import math
 
 from minimem import VectorMemory
 from minimem.agentic import AgenticMemory
@@ -71,6 +71,13 @@ def evaluate(store) -> tuple[float, float]:
     return sum(recalls) / len(recalls), sum(ctx) / len(ctx)
 
 
+def break_even_queries(write_tokens: int, saved_per_query: float) -> int | None:
+    """按相同 token 单价计算首次抵消写入开销的检索次数。"""
+    if saved_per_query <= 0:
+        return None
+    return math.ceil(write_tokens / saved_per_query)
+
+
 def part1_cost(embedder) -> None:
     print("\n  第一部分：账单")
     print("  " + "-" * 66)
@@ -102,26 +109,25 @@ def part1_cost(embedder) -> None:
         )
 
     write_tokens = rows[1][3].summary()["tokens_total"]
-    saved_per_query = max(rows[0][2] - rows[1][2], 0.001)
-    breakeven = write_tokens / saved_per_query
-
+    saved_per_query = c1 - c2
+    breakeven = break_even_queries(write_tokens, saved_per_query)
+    message = (
+        "每次检索没有节省 token，无法靠增加检索次数抵消写入成本。"
+        if breakeven is None
+        else f"按未舍入的平均值计算，至少要检索 {breakeven} 次才能抵消写入用量。"
+    )
+    notes = len(as_memory_items())
+    calls = m2.summary()["llm_calls"]
     print(
         f"""
   读法：
 
-  · 写入侧从 0 次 LLM 调用变成 {rows[1][3].summary()["llm_calls"]} 次
-    （30 条记忆 × 2 次：note 生成 + update 决策）。
+  · {notes} 次笔记加工，加上 {calls - notes} 次有候选的决策，共 {calls} 次模拟调用。
 
-  · 检索侧注入的是 summary 而不是原文，每次省下约
-    {rows[0][2] - rows[1][2]:.0f} token。
-
-  · **打平点**：写入的 {write_tokens} token，需要约 {breakeven:.0f} 次检索才能省回来。
-
-    也就是说，如果这批记忆总共被检索不到 {breakeven:.0f} 次，
-    自组织就是纯亏。**这就是「读写比」的具体算法**——
-    本书说了五次，这里给出它的公式：
-
-        打平所需检索次数 = 写入侧额外 token ÷ 每次检索省下的 token
+  · 写入额外消耗 {write_tokens} token，平均每次检索节省 {saved_per_query:.3f} token。
+    {message}
+    打平所需检索次数 = 写入侧额外 token ÷ 每次检索节省的 token，向上取整。
+    这里假设输入和输出每个 token 同价，表中金额仅按示例输入价估算。
 
   · 注意召回率的变化。summary 去掉了寒暄，理论上信噪比更高；
     但它也**丢掉了原文里的细节**，而有些细节正好是答案。
@@ -182,9 +188,8 @@ def part2_failure(embedder) -> None:
 
 def main() -> None:
     print("\n第 6 章实验二：成本与失败")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        embedder = get_embedder()
+    embedder = get_embedder()
+    print(f"  编码器 {embedder.name}，LLM 使用 ScriptedLLM 模拟。")
     part1_cost(embedder)
     part2_failure(embedder)
 
