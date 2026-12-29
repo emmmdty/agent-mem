@@ -50,8 +50,28 @@ def retrieval():
     print(f"07 A 与 C 各 {scores['A']:.4f}，B 得 {scores['B']:.4f}")
 
 
+def purge():
+    from minimem.utils.embedding import get_embedder
+
+    demo = run_path(str(DOCS / "chapter5/code/02_provenance.py"))
+    user = demo["USER"]
+    store = demo["build"](get_embedder("fake"))
+    rid = next(i.id for i in store.all(user_id=user) if "过敏" in i.content)
+
+    def remaining():
+        return [f for f in store.all_facts(user_id=user) if f.source_episode == rid]
+
+    assert len(remaining()) == 1 and remaining()[0].valid_to is None
+    store.delete(rid, user_id=user)
+    assert rid not in {item.id for item in store.all(user_id=user)}
+    assert len(remaining()) == 1 and remaining()[0].valid_to is not None
+    assert store.purge_facts_of(rid, user_id=user) == 1 and not remaining()
+    print("10 对应来源的事实数 1 → 1（失效）→ 0")
+
+
 if __name__ == "__main__":
     pickup()
     window()
     retrieval()
+    purge()
     print("读法：只验证列出的原句可见性、排序和存储行为，未请求真实模型。")

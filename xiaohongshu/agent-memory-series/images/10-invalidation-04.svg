@@ -1,6 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">03</text><text x="110" y="430" class="title">当前查询要过滤</text><text x="110" y="570" class="body">问“现在在哪”</text><text x="110" y="634" class="body">优先当前有效的事实</text><text x="110" y="698" class="body">无效历史可以降权或排除</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">04/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>这条来源还剩几条事实？</title>
+<desc>操作前 → 1/1。执行 delete 后 → 1/1。再清除派生事实 → 0/1。本机离线，分母为原有派生事实数</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   10   删除</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">04  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">这条来源还剩几条事实？</text>
+<text x="77" y="453" font-size="50" font-weight="700" text-anchor="start" fill="#102849">操作前</text>
+<text x="1000" y="453" font-size="62" font-weight="800" text-anchor="end" fill="#184da7">1/1</text>
+<rect x="78" y="498" width="914" height="61" rx="9" fill="#3f7ef0"/>
+<text x="77" y="697" font-size="50" font-weight="700" text-anchor="start" fill="#102849">执行 delete 后</text>
+<text x="1000" y="697" font-size="62" font-weight="800" text-anchor="end" fill="#184da7">1/1</text>
+<rect x="78" y="742" width="914" height="61" rx="9" fill="#3f7ef0"/>
+<text x="77" y="941" font-size="50" font-weight="700" text-anchor="start" fill="#102849">再清除派生事实</text>
+<text x="1000" y="941" font-size="62" font-weight="800" text-anchor="end" fill="#184da7">0/1</text>
+<rect x="78" y="986" width="914" height="61" rx="9" fill="#d5deea"/>
+<rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">本机离线，分母为原有派生事实数</text>
+</svg>

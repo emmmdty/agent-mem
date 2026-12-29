@@ -254,7 +254,7 @@ def main(first=1):
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     targets = {}
-    for n, _, post, cards in pages(args.numbers or list(range(first, 8))):
+    for n, _, post, cards in pages(args.numbers or list(range(first, 14))):
         for i, card in enumerate(cards, 1):
             svg = Art(card).render(n, i, post["栏目"])
             ET.fromstring(svg)
@@ -262,7 +262,7 @@ def main(first=1):
     if (
         not args.numbers
         and first == 1
-        and (extra := set(IMG.glob("0[1-7]-*.svg")) - targets.keys())
+        and (extra := {f for f in IMG.glob("*.svg") if int(f.name[:2]) < 14} - targets.keys())
     ):
         raise ValueError(f"未引用 SVG {extra}")
     for path, data in targets.items():
