@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <title>只知道项目负责人，怎么找到上线效果？ · agent-mem</title>
 <style>
 *{box-sizing:border-box}
@@ -151,6 +152,8 @@ function render(){
   const edges=bad?[...links,[1,4]]:links;
   const {p,t,stable}=walk(seed,alpha,edges,solve?1000:count);
   count=t;
+  // 逐步点击也能到达稳态。此后改图或参数时，继续比较两张图的稳态。
+  solve=stable;
   $('round').textContent='第 '+t+' 步'+(stable?' · 已稳定':'');
   $('step').disabled=$('solve').disabled=stable;
   $('a').textContent=Math.round(alpha*100)+'%';

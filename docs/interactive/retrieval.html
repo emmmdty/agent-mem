@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>为什么正确编号排在第二？ · agent-mem</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<title>两条都写了 XR-2049，哪条回答了问题？ · agent-mem</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#182e33;--quiet:#4c6468;--line:#c8d5d2;--paper:#f6f7f1;--pane:#fff;--soft:#edf3ef;--accent:#086357;--tint:#dbf3e9;--hot:#a34218;--peach:#ffebd6;--grid:#18373109;--shadow:#133e3712}
@@ -91,7 +92,7 @@ footer a{font-weight:600;display:inline-block;padding:9px 0}
 <main class="wrap">
 <div class="intro">
 <div class="kicker">实验 03 / 06　混合检索</div>
-<h1>为什么正确编号排在第二？</h1><p>XR-2049 做什么？先只看向量，再换成两路融合。留意 m06 和 m07 谁排第一。把问题里的连字符去掉，再比一次。</p>
+<h1>两条都写了 XR-2049，哪条回答了问题？</h1><p>XR-2049 做什么？先读向量排在前两名的原文，找出哪条说了项目用途。再点“融合”，看看 m06 和 m07 的名次怎么变。</p>
 </div>
 <section class="lab" aria-label="混合检索演示">
 <div class="pair">
@@ -228,7 +229,7 @@ function render(){
   const missing=gold.filter(r=>!found.some(x=>x.rid===r));
   $('note').textContent=[pos,missing.length?missing.join('、')+' 没进入结果':''].filter(Boolean).join('，')+'。'+
     (mode===2&&top[0]?'第一名的票数来自 '+[top[0].dr?'1/'+(60+top[0].dr):'',top[0].br?'1/'+(60+top[0].br):''].filter(Boolean).join(' + ')+'。':
-    mode===1?'关键词得分受编号写法影响。':'注意看排在前面的原文能否回答问题。');
+    mode===1?'调高门槛，看看哪些记录会被筛掉。':'注意看排在前面的原文能否回答问题。');
 }
 [...$('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;render()});
 $('query').onchange=$('floor').oninput=render;

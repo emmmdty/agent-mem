@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <title>7 月 15 日，小明住在哪儿？ · agent-mem</title>
 <style>
 *{box-sizing:border-box}
@@ -76,6 +77,8 @@ footer a{font-weight:600;display:inline-block;padding:9px 0}
 @media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{text-align:center;padding:8px 0}header .wrap{padding:10px 0}.brand{font-size:16px}.brand svg{width:26px;height:26px}.intro{padding:20px 0 16px}.intro p{font-size:16px}.pair{display:block}.controls{border:0;border-bottom:1px solid var(--line);gap:12px}.scene{gap:12px}.finding{display:block}.finding b{display:block;margin-bottom:4px}.row{gap:6px}.actions{gap:6px}button{padding:8px 10px}.study{margin:20px auto}footer{gap:2px}.line{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #answer{font-size:26px;display:block;margin:4px 0}.ruler{display:flex;position:relative;margin:22px 0 6px;height:24px;gap:0}.ruler i{background:var(--line)}.ruler i.old{background:var(--accent)}.ruler i.new{background:var(--hot)}.ruler em{position:absolute;top:-8px;height:40px;border-left:3px solid var(--ink);box-shadow:0 0 0 1px var(--pane)}.ruler em:before{content:"";position:absolute;top:-3px;left:-6px;border:5px solid transparent;border-top-color:var(--ink)}#events .row{font-size:14px}#events .future{background:var(--paper);border-style:dashed;color:var(--quiet)}
+.dates{position:relative;display:flex;justify-content:space-between}
+.dates time{position:absolute;left:calc(100% * 31.5 / 51);transform:translateX(-50%)}
 </style>
 </head>
 <body>
@@ -105,7 +108,7 @@ footer a{font-weight:600;display:inline-block;padding:9px 0}
 </div>
 <div class="scene"><div class="line"><h2 id="question"></h2><span class="tag" id="cutoff"></span></div><div class="tile"><h3>按当时已知的消息推算</h3><strong id="answer"></strong>
 <div class="ruler" id="timeline"></div>
-<div class="line small"><span>7/1</span><span>8/1</span><span>8/20</span></div>
+<div class="dates small"><span>7/1</span><time datetime="2026-08-01">8/1</time><span>8/20</span></div>
 <p class="small" id="span"></p></div>
 <div class="stack" id="events"></div></div>
 </div>
@@ -159,7 +162,7 @@ function render(){
   $('timeline').innerHTML=Array.from({length:51},(_,i)=>{
     const row=atDay(rows,cut,i+1);
     return '<i style="flex:1" class="'+(!row[2]?'':row===rows[0]?'old':'new')+'"></i>';
-  }).join('')+'<em style="left:calc('+(day-.5)*100/51+'% - 1px)"></em>';
+  }).join('')+'<em style="left:calc('+(day-.5)*100/51+'% - 1.5px)"></em>';
   $('events').innerHTML=rows.map(([record,start,value,text],i)=>{
     const unseen=record>cut;
     const status=unseen?'还未记录':start>day?'尚未生效':rows[i]===active?(value?'查询命中':'结束旧值'):'已过期';
