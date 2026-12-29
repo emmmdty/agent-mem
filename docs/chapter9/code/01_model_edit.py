@@ -1,39 +1,11 @@
 # needs-gpu
 """第 9 章实验一：用 ROME 做一次模型编辑，并测量它的副作用。
 
-    ⚠️  这个脚本需要 GPU，且**本书作者未在 GPU 上验证过它的输出**。
-        正文引用的所有数字均来自论文，不来自这个脚本。
-        它写在这里是为了让有条件的读者能亲手跑一次——
-        如果你跑通了（或跑不通），欢迎提 Issue 告诉我们。
+    python docs/chapter9/code/01_model_edit.py
 
-前置条件
---------
-* GPU 显存 ≥ 16GB（GPT-2 XL 约需 12GB；换更大的模型要相应增加）
-* 单独的 Python 环境。模型编辑工具链对 torch / transformers 版本很敏感，
-  与本书其他章节容易冲突：
-
-      python -m venv .venv-ch9 && source .venv-ch9/bin/activate
-      pip install -r docs/chapter9/code/requirements.txt
-
-* 模型从 **ModelScope** 下载（国内 HuggingFace 不可达）：
-
-      python -m minimem.utils.fetch_model gpt2-xl
-
-预计耗时
---------
-下载约 6GB，编辑本身几十秒到几分钟（取决于显存与模型大小）。
-
-这个脚本做什么
---------------
-1. 记录编辑前模型对三类问题的回答：
-   - **目标问题**：要改的那条事实
-   - **改写问题**：同一件事换个问法（考察 generalization）
-   - **邻近问题**：与目标相关但不该被改的事实（考察 specificity / 涟漪效应）
-2. 执行一次 ROME 编辑
-3. 重新问一遍，对比三类问题的变化
-
-**三类问题必须一起看。** 只报告目标问题的成功率，等于只报告
-「我改的地方改成功了」——那几乎总是成功的。真正的难点在后两类。
+⚠️ GPU 示例，未跑通。准备模型、EasyEdit 和 ./hparams/ROME/gpt2-xl.yaml
+后，还需核对编辑器与原始提问加载的模型版本。耗时未测，下载时间另计。
+依赖见同目录 requirements.txt。9.6 节的历史记录来自 03_minimal_edit.py。
 """
 
 from __future__ import annotations
@@ -107,11 +79,7 @@ def probe_all(model, tok) -> dict[str, list[tuple[str, str]]]:
 def apply_rome(model, tok, request: dict):
     """执行一次 ROME 编辑。
 
-    这里用 EasyEdit 的接口。它把 ROME / MEMIT / MEND 等方法包在同一个 API 下，
-    是目前最省事的入口。
-
-    ⚠️ EasyEdit 的 API 在不同版本间变动较大。如果下面这段跑不通，
-    请对照你安装的版本的文档调整——**这本身就是这条技术路线不成熟的一个信号**。
+    编辑器从配置构造。核对其基础模型与传入的 model 一致后再比较。
     """
     try:
         from easyeditor import BaseEditor, ROMEHyperParams
@@ -146,14 +114,8 @@ def report(before: dict, after: dict) -> None:
 
     print(
         """
-  怎么读这张表：
-
-  · **目标问题**改变了 → 编辑生效（这一项几乎总是成功）
-  · **改写问题**没改变 → 泛化失败，用户换个问法就能拿到旧答案
-  · **邻近问题**改变了 → 副作用，编辑污染了不该动的知识
-
-  论文报告的「编辑成功率」通常主要反映第一项。
-  **后两项才是这条路线的真实难度所在。**
+  读法：先查原问是否改成 Lyon，再逐条核对改写。文本变化本身无法判对错。
+  邻近题请区分原本就错、答对后改错、表述不同但事实相同等情况。
 """
     )
 

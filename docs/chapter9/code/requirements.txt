@@ -1,35 +1,15 @@
-# 第 9 章：参数化记忆（模型编辑）
-#
-# ⚠️ 强烈建议为本章单独建一个环境。模型编辑工具链对 torch / transformers
-#    版本非常敏感，与本书其他章节容易冲突：
-#
-#      python -m venv .venv-ch9 && source .venv-ch9/bin/activate
-#      pip install -r docs/chapter9/code/requirements.txt
-#
-# 状态：
-#   03_minimal_edit.py  ✅ 已在单张 RTX 4090 上跑通（正文 9.6 节即为其实测数据）
-#   01_model_edit.py    ⚠️ EasyEdit/ROME 版，尚未跑通（需从源码装并配 hparams）
-#
-# ---- 02_why_editing_is_hard.py（概念演示） ----
-# 无依赖，纯标准库，任何环境都能跑：
+# 第 9 章 · CPU 主线只用 Python 标准库，无需安装本文件。
 #   python docs/chapter9/code/02_why_editing_is_hard.py
 #
-# ---- 03_minimal_edit.py（需要 GPU，推荐先跑这个） ----
-# 只需 torch + transformers + modelscope，显存 4GB（Qwen2.5-0.5B）
-# 实测可用 uv 装，不需要 sudo：
+# 可选 GPU 实验 03_minimal_edit.py（受约束微调）
 #   uv venv --python 3.11 .venv-ch9
-#   uv pip install --python .venv-ch9/bin/python torch transformers accelerate modelscope
+#   uv pip install --python .venv-ch9/bin/python -r docs/chapter9/code/requirements.txt
 #   CUDA_VISIBLE_DEVICES=0 .venv-ch9/bin/python docs/chapter9/code/03_minimal_edit.py
-#
-# ---- 01_model_edit.py（需要 GPU，EasyEdit 版） ----
-# 显存 ≥ 16GB（GPT-2 XL 约 12GB）
+# 默认从 ModelScope 下载，也可把 AGENT_MEM_EDIT_MODEL 指向本地模型目录。
+# 9.6 节为历史记录，以下依赖下限不等于当时的锁定版本，本轮未验证 GPU。
 torch>=2.0
 transformers>=4.40
-# EasyEdit 未发布到 PyPI，需从源码安装：
-#   git clone https://github.com/zjunlp/EasyEdit && pip install -e EasyEdit
-# 🕐 它的 API 在版本间变动较大——这本身就是这条技术路线不成熟的一个信号。
-
-# 模型下载走 ModelScope（国内 HuggingFace 不可达）：
-#   pip install modelscope
-#   python -m minimem.utils.fetch_model gpt2-xl
 modelscope>=1.9
+
+# 01_model_edit.py（EasyEdit / ROME）尚未跑通。还需要另行准备 EasyEdit、
+# ./models/gpt2-xl 和 ./hparams/ROME/gpt2-xl.yaml，并核对配置中的模型路径。

@@ -1,203 +1,109 @@
 # offline-ok
-"""第 9 章实验二：模型编辑难在哪（概念演示，不涉及真实模型）。
+"""第 9 章实验二。只改首都这一格，哪些题会答错？
 
     python docs/chapter9/code/02_why_editing_is_hard.py
 
-**重要声明**：这个脚本**不是**真实的模型编辑。它用一个玩具知识库 + 推理规则，
-模拟模型编辑的三个失败模式，好让你在没有 GPU 的情况下也能理解困难在哪。
-
-真实的模型编辑（ROME / MEMIT / MEND）修改的是 Transformer 里特定层的权重，
-行为比这个玩具复杂得多。但这三个失败模式是真实存在的，
-而且是当前这条路线尚不成熟的核心原因。
-
-三个失败模式：
-  1. **涟漪效应**：改了「A 的首都是 B」，模型未必知道「B 是 A 的首都」
-  2. **多编辑冲突**：编辑之间互相干扰，越改越乱
-  3. **跨域泛化失败**：改了一个说法，换个问法又打回原形
+纯标准库，预计不到一秒。用字典练习设计检查题，未加载模型。
+约定虚构情境中法国同一时刻只有一个首都，候选城市仅限下列三座。
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+CITIES = ("巴黎", "里昂", "马赛")
+IS_CAPITAL = "是法国首都吗"
+UNKNOWN = "（不知道）"
+
 
 @dataclass
 class ToyModel:
-    """一个玩具「模型」：事实表 + 几条推理规则。
+    """正向答案和反向判断各存一份，方便观察漏更新。"""
 
-    它和真实 LLM 唯一的共同点是：**知识以某种纠缠的方式存着**，
-    改一处会牵动别处。真实模型里这种纠缠发生在权重矩阵中，
-    这里用显式的规则模拟。
-    """
-
-    facts: dict[tuple[str, str], str] = field(default_factory=dict)
-    #: 反向规则：知道 (A, 首都) = B，就该知道 (B, 属于) = A
-    inverse: dict[str, str] = field(default_factory=dict)
-    #: 同义问法：「首都」和「首府」问的是同一件事
-    aliases: dict[str, str] = field(default_factory=dict)
-    edits: int = 0
+    facts: dict[tuple[str, str], str]
+    aliases: dict[str, str] = field(default_factory=lambda: {"首府": "首都"})
 
     def ask(self, subject: str, relation: str) -> str:
-        relation = self.aliases.get(relation, relation)
-        if (subject, relation) in self.facts:
-            return self.facts[(subject, relation)]
-        # 反向推理
-        inv = self.inverse.get(relation)
-        if inv:
-            for (s, r), o in self.facts.items():
-                if r == relation and o == subject:
-                    return s
-        return "（不知道）"
+        return self.facts.get((subject, self.aliases.get(relation, relation)), UNKNOWN)
 
-    def edit(self, subject: str, relation: str, new_value: str, *, ripple: bool = False) -> None:
-        """编辑一条事实。
-
-        Args:
-            ripple: 是否同时更新受影响的推论。
-                **真实的模型编辑默认做不到这件事**——这正是涟漪效应的来源。
-        """
-        self.edits += 1
-        self.facts[(subject, relation)] = new_value
-        if not ripple:
-            return
-        # 「理想中」的编辑：把所有派生结论一起更新
-        inv = self.inverse.get(relation)
-        if inv:
-            self.facts[(new_value, inv)] = subject
+    def edit(self, city: str, *, sync: bool = False) -> None:
+        if city not in CITIES:
+            raise ValueError(f"候选城市中没有{city}")
+        self.facts["法国", "首都"] = city
+        if sync:
+            # 重算全部判断，连前几次漏掉的旧答案也能纠正。
+            for candidate in CITIES:
+                self.facts[candidate, IS_CAPITAL] = "是" if candidate == city else "否"
 
 
 def build() -> ToyModel:
-    return ToyModel(
-        facts={
-            ("法国", "首都"): "巴黎",
-            ("巴黎", "位于"): "法国",
-            ("巴黎", "人口"): "两百万",
-        },
-        inverse={"首都": "位于"},
-        aliases={"首府": "首都", "capital": "首都"},
+    facts = {(city, "位于"): "法国" for city in CITIES}
+    facts["德国", "首都"] = "柏林"
+    model = ToyModel(facts)
+    model.edit("巴黎", sync=True)
+    return model
+
+
+def probe(model: ToyModel) -> tuple[str, ...]:
+    return (
+        model.ask("法国", "首都"),
+        model.ask("法国", "首府"),
+        model.ask("巴黎", IS_CAPITAL),
+        model.ask("里昂", IS_CAPITAL),
+        model.ask("巴黎", "位于"),
+        model.ask("德国", "首都"),
     )
 
 
 def demo_ripple() -> None:
-    print("\n  失败模式一：涟漪效应")
-    print("  " + "-" * 66)
+    model = build()
+    before = probe(model)
+    model.edit("里昂")
+    stale = probe(model)
+    model.edit("里昂", sync=True)
+    fixed = probe(model)
 
-    m = build()
-    print(f"\n    编辑前：法国的首都是 {m.ask('法国', '首都')}")
-    print(f"            巴黎位于 {m.ask('巴黎', '位于')}")
-
-    m.edit("法国", "首都", "里昂")
-    print("\n    执行编辑：法国的首都 → 里昂")
-    print(f"    编辑后：法国的首都是 {m.ask('法国', '首都')}  ✅")
-    print(f"            **里昂**位于 {m.ask('里昂', '位于')}  ← 问题在这")
-    print(f"            巴黎位于 {m.ask('巴黎', '位于')}  ← 旧推论还在")
-
-    print(
-        """
-    改了一条事实，但**由它推出的结论没跟着改**。
-    模型会同时相信「法国的首都是里昂」和「巴黎位于法国（且是首都）」。
-
-    📄 这个现象在模型编辑文献里叫 **ripple effect（涟漪效应）**，
-    是评估编辑质量的核心指标之一。要处理它，你得知道
-    「哪些结论依赖这条事实」——而在真实模型里，**没人知道**。
-"""
+    assert before == ("巴黎", "巴黎", "是", "否", "法国", "柏林")
+    assert stale == ("里昂", "里昂", "是", "否", "法国", "柏林")
+    assert fixed == ("里昂", "里昂", "否", "是", "法国", "柏林")
+    questions = (
+        "法国的首都？",
+        "法国的首府？",
+        "巴黎是法国首都吗？",
+        "里昂是法国首都吗？",
+        "巴黎位于哪个国家？",
+        "德国的首都？",
     )
+    print("问题 | 编辑前 | 只改首都 | 同步反向判断")
+    for row in zip(questions, before, stale, fixed, strict=True):
+        print(" | ".join(row))
+
+    model.aliases.clear()
+    assert probe(model) == ("里昂", UNKNOWN, "否", "是", "法国", "柏林")
+    print(f"清空别名后，法国的首府？{model.ask('法国', '首府')}")
 
 
 def demo_multi_edit() -> None:
-    print("\n  失败模式二：多编辑冲突")
-    print("  " + "-" * 66)
+    model = build()
+    for city in ("里昂", "马赛"):
+        model.edit(city, sync=True)
+        assert model.ask("法国", "首都") == city
+        assert [c for c in CITIES if model.ask(c, IS_CAPITAL) == "是"] == [city]
+    print("依次同步到里昂、马赛，当前只有马赛被标为首都。")
 
-    m = build()
-    edits = [
-        ("法国", "首都", "里昂"),
-        ("里昂", "位于", "德国"),  # 与第一条冲突
-        ("法国", "首都", "马赛"),  # 推翻第一条
-    ]
-    print()
-    for subject, relation, value in edits:
-        m.edit(subject, relation, value)
-        print(f"    编辑 {m.edits}：{subject} 的 {relation} → {value}")
-
-    print("\n    三次编辑后的状态：")
-    for q in [("法国", "首都"), ("里昂", "位于"), ("马赛", "位于")]:
-        print(f"      {q[0]} 的 {q[1]}：{m.ask(*q)}")
-
-    print(
-        """
-    三条编辑互相干扰，得到一个自相矛盾的知识状态。
-
-    真实系统里这个问题更严重：**编辑是累积的，且不可逐条撤销**。
-    ROME 类方法每次编辑都在改权重，改了十次之后，
-    你既说不清模型现在相信什么，也没法回退到第五次编辑前的状态。
-
-    MEMIT 一类的批量编辑方法在这方面有改进（一次性求解多条编辑），
-    但 ⚠️ 编辑数量上到成百上千时，副作用仍然显著。
-"""
-    )
-
-
-def demo_generalization() -> None:
-    print("\n  失败模式三：跨域泛化失败")
-    print("  " + "-" * 66)
-
-    m = build()
-    m.edit("法国", "首都", "里昂")
-
-    print("\n    编辑：法国的首都 → 里昂")
-    print("    换几种问法：")
-    for relation in ["首都", "首府", "capital"]:
-        print(f"      问「法国的{relation}」→ {m.ask('法国', relation)}  ✅（别名表命中）")
-
-    print("\n    但这个玩具模型有一张**显式的别名表**。真实模型没有。")
-    m.aliases.clear()
-    print("    清空别名表后：")
-    for relation in ["首都", "首府", "capital"]:
-        answer = m.ask("法国", relation)
-        mark = "✅" if answer == "里昂" else "❌"
-        print(f"      问「法国的{relation}」→ {answer}  {mark}")
-
-    print(
-        """
-    ⚠️ 这正是模型编辑评估里的 **generalization** 维度：
-    编辑必须对**同义改写、换语言、间接提问**都生效，否则用户换个问法
-    就会得到旧答案。
-
-    文献报告的编辑成功率通常在「原样重问」这个最容易的设定下最高，
-    在改写和跨语言设定下明显下降。看到「编辑成功率 99%」这类数字时，
-    第一个要问的是：**在哪个设定下？**
-"""
-    )
+    # 故意把上一版的一个判断放回来，模拟旧缓存仍在生效。
+    model.facts["里昂", IS_CAPITAL] = "是"
+    capitals = [c for c in CITIES if model.ask(c, IS_CAPITAL) == "是"]
+    assert capitals == ["里昂", "马赛"]
+    print("恢复一条旧判断，同一时刻被标为首都的城市有" + "、".join(capitals) + "。")
 
 
 def main() -> None:
-    print("\n第 9 章实验二：模型编辑难在哪")
-    print("\n  ⚠️  这是**概念演示**，用玩具知识库模拟，不涉及任何真实模型。")
-    print("     它的作用是让你在没有 GPU 时也能理解困难所在。")
-
+    print("第 9 章 · 虚构迁都练习（字典演示，无模型）")
     demo_ripple()
     demo_multi_edit()
-    demo_generalization()
-
-    print(
-        """
-  三个失败模式合起来说明了什么：
-
-  · 知识在模型里是**纠缠**的，改一处会牵动别处，而你不知道牵动了哪些。
-  · 编辑是**累积且难以撤销**的，多次编辑后的状态无法审计。
-  · 编辑的**生效范围难以界定**，换个问法可能就失效。
-
-  对比前八章的上下文类记忆：
-
-      改一条记忆 → 改数据库里的一行 → 可审计、可回滚、可解释
-
-  这就是本书把参数化记忆放在第 9 章而不是主线的原因。
-  **不是它不重要，是它目前还不适合作为「用户告诉你什么，你记住什么」
-  这条主路径的实现方式。**
-
-  它合适的场景在正文 9.5 节：稳定的领域知识、风格适配、不常变的事实。
-"""
-    )
+    print("\n读法：对照后两列，找出应该翻转的两行。")
+    print("首府靠别名命中，地理位置应保持不变。这里测的是表格规则，无法估计模型出错率。")
 
 
 if __name__ == "__main__":
