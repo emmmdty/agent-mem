@@ -672,24 +672,32 @@ def summary():
             current = [result]
         return results
 
-    limits = [78, 66, 54, 42, 30]
+    limits = (78, 66, 54, 42, 30)
+    assert tuple(demo.get("LIMITS", limits)) == limits
     chain = repeated(limits)
     direct = [summarize(original, max_chars=limit) for limit in limits]
     assert chain == direct and chain[-1].endswith("XR-2")
     counts = [coverage(s)[0] for s in chain]
     assert counts == [5, 5, 5, 3, 2]
-    labels = [
-        "原文",
-        f"第 1 轮，上限 {limits[0]} 字符",
-        f"第 {len(limits)} 轮，上限 {limits[-1]} 字符",
-    ]
-    check_scale(15, labels, [original_hits, counts[0], counts[-1]], len(demo["PROBES"]))
+    assert len(chain[0]) == 54 and chain[:3] == [chain[0]] * 3
+    assert chain[3].endswith("安排在下") and "沿江花园" not in chain[3]
+    assert "星辰银行" in chain[4] and "花生" in chain[4]
+    fixed = repeated([limits[0]] * len(limits))
+    assert fixed == [chain[0]] * len(limits)
+    rows = ["轮次 → 固定上限 → 递减上限"]
+    for i, (limit, text, count) in enumerate(zip(limits, fixed, counts, strict=True), 1):
+        rows.append(
+            f"第 {i} 轮 → {limits[0]} 字符 {coverage(text)[0]}/{original_hits}"
+            f" → {limit} 字符 {count}/{original_hits}"
+        )
+    _, _, _, cards = next(pages([15]))
+    assert cards[2].kind == "双刻度"
+    check_rows(cards[2], rows)
     print("15 原文 8 个关键词，逐轮缩短后", counts, "每轮都与原文直接压到同上限的结果相同")
-    for limit, expected, suffix in [(78, 5, "XR-2049"), (30, 2, "XR-2")]:
-        fixed = repeated([limit] * 5)
-        assert len(set(fixed)) == 1 and coverage(fixed[0])[0] == expected
-        assert suffix in fixed[0]
-        print(f"15 固定 {limit} 字符，五轮均命中 {expected} 个，项目号保留 {suffix}")
+    assert repeated([limits[-1]] * len(limits)) == [chain[-1]] * len(limits)
+    for pos in (0, -1):
+        project = chain[pos].split("项目代号是 ")[1].split("；")[0]
+        print(f"15 固定 {limits[pos]} 字符，五轮均命中 {counts[pos]} 个，项目号保留 {project}")
 
     restored = summarize([chain[-1]], max_chars=78)
     assert restored == chain[-1] and "XR-2049" in direct[0]

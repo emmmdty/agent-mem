@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 07:01 +0800（台北），W4 lead，swarm/xhs，接 7ef3f17。工作树起初干净，无遗留本席验证。第 15 篇已改引本系列图 03，保留第 7 章、摘要实验和换页代码入口。新增双刻度排版、图文对照和复算测试。原文 8 个关键词，首轮摘要长 54 字符，固定 78 组命中 5、5、5、5、5，递减组命中 5、5、5、3、2。第四轮截在“下”，第五轮截在 XR-2。未测生成模型。
+- 系列目录用 PYTHONPATH=outputs/libs:../.. TMPDIR=outputs。Ruff 两项、python3 -B scripts/check_examples.py 15、make_cards.py 15、check_layout.py（144 图 1663 个文本）、publish.py --png 和 --png --check（216 项）、unzip -tq 通过，复看图 03 缩图和图文对照。根目录用 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:.，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 498 passed。tools/check_content.py 69 篇、666 引用、154 SVG 无错，reader.py --check 24 题通过。check_main.py 对 main 72225f1 核对 89 处引用和 42 个目标，24 篇复算 64 行一致。
+- 下一步 第 22 篇“安全图示”展示第 10 章前五名的副本占比，图卡讲按来源删除。标清两个实验的区别，核对第 22 篇样例及链接。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
+
+## 轮换记录
+
 - 本次轮换二次确认时间 2026-12-30 06:58:33 +0800（台北）。
 - 监督轮换，台北时间 2026-12-30 06:57 +0800。W4 lead，swarm/xhs，接 b26f553。已暂停新任务。交接前工作树干净，本次只读核对，无其他改稿或代码待提交。本席未创建 schedule 或定时任务，无待取消项。无在跑的本席本地验证，未操作远端实验，未合并、发布或 push。
 - 本次复跑 `PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py`，main 72225f1，90 处跨目录引用的 43 个目标都在，24 篇复算 64 行一致。前次 491 项测试、试读页和发布包验收见下条。

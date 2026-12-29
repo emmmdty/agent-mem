@@ -47,12 +47,12 @@ class Card:
         """纯文本没有列对齐，逐行补上表头，避免把相邻两格读作先后步骤。"""
         if self.kind == "连线":
             return [f"称呼“{name}”与工号 {code} 同句出现" for name, code in self.pairs()]
-        if self.kind != "表格":
+        if self.kind not in {"表格", "双刻度"}:
             return self.lines
         rows = [line.split(" → ") for line in self.lines]
         for j, row in enumerate(rows, 1):
             if len(row) != 3 or not all(s.strip() for s in row):
-                raise ValueError(f"{self.path.name} 表格第 {j} 行须有三列")
+                raise ValueError(f"{self.path.name} {self.kind}第 {j} 行须有三列")
         headers = rows[0]
         return [
             "，".join(f"{head} {cell}" for head, cell in zip(headers, row, strict=True))
@@ -110,6 +110,18 @@ def width(s: str) -> float:
         else 0.56
         for c in s
     )
+
+
+def scale_parts(label, value, where, span, gap):
+    if not label.strip() or not re.fullmatch(r"[0-9]+/[0-9]+", value):
+        raise ValueError(f"{where} 需写成 标签 → 次数/总数")
+    num, den = map(int, value.split("/"))
+    if den == 0 or num > den:
+        raise ValueError(f"{where} 总数须为正，次数不能超过总数")
+    block_width = span // den - gap
+    if block_width <= 0:
+        raise ValueError(f"{where} 格数过多，色块宽度须为正")
+    return num, den, block_width
 
 
 class Art:
@@ -243,6 +255,25 @@ class Art:
                 color = WHITE if j == 0 else TEXT if k == 0 else INK
                 self.text(x, y + 106, value, 52 if j == 0 else 60, 282, color, 700, "middle")
 
+    def paired_scales(self, rows):
+        self.rect(70, 357, 940, 100, INK, 18)
+        for x, heading in zip((166, 444, 816), rows[0], strict=True):
+            self.text(x, 424, heading, 46, 240, WHITE, 700, "middle")
+        for j, (label, *cells) in enumerate(rows[1:], 1):
+            y = 470 + (j - 1) * 134
+            self.rect(70, y, 940, 124, WHITE if j % 2 else PALE, 16)
+            self.text(166, y + 78, label, 43, 170, INK, 700, "middle")
+            for x, cell, color in zip((288, 660), cells, (TEXT, RUST), strict=True):
+                limit, _, value = cell.rpartition(" ")
+                where = f"{self.card.path.name} 双刻度第 {j + 1} 行「{cell}」"
+                num, den, block = scale_parts(limit, value, where, 320, 8)
+                self.text(x, y + 56, limit, 41, 192, INK, 600)
+                self.text(x + 312, y + 56, value, 46, 112, color, 800, "end")
+                for k in range(den):
+                    self.rect(
+                        x + 320 * k // den, y + 77, block, 26, color if k < num else "#d5deea", 6
+                    )
+
     def connections(self):
         pairs = self.card.pairs()
         names, codes = zip(*pairs, strict=True)
@@ -262,6 +293,8 @@ class Art:
         self.text(70, 285, self.card.title, 73, 940, INK, 800)
         if kind == "表格":
             self.table(rows)
+        elif kind == "双刻度":
+            self.paired_scales(rows)
         elif kind == "连线":
             self.connections()
         elif kind == "对照":
@@ -275,14 +308,7 @@ class Art:
             for j, line in enumerate(self.card.lines):
                 label, _, value = line.partition(" → ")
                 where = f"{self.card.path.name} 刻度第 {j + 1} 行「{line}」"
-                if not label.strip() or not re.fullmatch(r"[0-9]+/[0-9]+", value):
-                    raise ValueError(f"{where} 需写成 标签 → 次数/总数")
-                num, den = map(int, value.split("/"))
-                if den == 0 or num > den:
-                    raise ValueError(f"{where} 总数须为正，次数不能超过总数")
-                block_width = 924 // den - 10
-                if block_width <= 0:
-                    raise ValueError(f"{where} 格数过多，色块宽度须为正")
+                num, den, block_width = scale_parts(label, value, where, 924, 10)
                 y = 453 + j * 244
                 self.text(77, y, label, 50, 650, INK, 700)
                 self.text(1000, y, value, 62, 240, TEXT, 800, "end")
@@ -337,7 +363,7 @@ class Art:
 
     def render(self, n, i, topic):
         self.header(n, i, topic)
-        if len(self.card.lines) != {"对照": 2, "表格": 4}.get(self.card.kind, 3):
+        if len(self.card.lines) != {"对照": 2, "表格": 4, "双刻度": 6}.get(self.card.kind, 3):
             raise ValueError(self.card.path)
         if i == 1:
             self.cover(n)

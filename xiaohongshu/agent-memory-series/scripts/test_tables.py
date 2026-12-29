@@ -26,7 +26,7 @@ def test_post_against_example(monkeypatch, number):
 
     monkeypatch.setattr(check_examples, "check_rows", record_rows)
     check_examples.CHECKS[number]()
-    assert checked == {card.path for card in cards if card.kind in {"表格", "刻度"}}
+    assert checked == {card.path for card in cards if card.kind in {"表格", "刻度", "双刻度"}}
 
 
 @pytest.mark.parametrize(
