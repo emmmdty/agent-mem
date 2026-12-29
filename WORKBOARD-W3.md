@@ -2,6 +2,11 @@
 
 ## 最新交接
 
+- 本次监督交接时间：2026-12-30 07:46（CST）
+- 当前进展与关键证据：W3 练习增量已完成并关闭。分支 `swarm/exercises` 当前 HEAD `b67e713`，监督复核前工作树干净。12 个练习总入口 12/12 通过，专项回归 49 passed（invariants=30、library=19），全仓测试、Ruff、格式检查、内容引用检查（Markdown=86、本地引用=153、SVG=154、错误=0）和 `git diff --check` 均通过。24 个 starter/solution 脚本的离线标记与运行、问题、耗时说明均有结构回归保护。
+- 未决项：W3 范围内无功能未决项、无并发代码漂移、无正在运行的本地或远端长跑实验。starter 中的 TODO 是题目设计留白。已核对 automation `推进 cdecr 逐章验收`，状态为 `is_enabled=false`、`schedule_status=paused`，没有需要取消的活动 schedule。本次不终止远端任务。
+- 明确下一步：保持 W3 关闭状态。只有收到新的 exercises 题目或明确授权时，才在 `exercises/`、`tests/test_exercises_*.py` 和本交接文件范围内继续增量修改。
+
 - 本次接棒复核时间：2026-12-30 07:39（CST）
 - 当前状态：分支 `swarm/exercises`，HEAD `4434d6b`，工作树干净。`python3 exercises/run_all.py` 再次通过 12/12，未发现并发改动、新未决项或运行中的本地实验。
 - W3 已关闭并可交付。当前范围没有可继续实现的事项，不越界接手其他席位目录。
