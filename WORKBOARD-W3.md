@@ -2,6 +2,7 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 01:42（CST）
 - 时间：2026-12-30 01:22（CST）
 - 正在做什么：W3 练习库已完成，当前暂停开启新任务，等待席位轮换。
 - 已完成 + 关键证据：练习从 4 组扩展到 12 组。新增 05–12，补齐 01–04 的 README、统一入口、结构回归和小红书/公众号链接。`python3 exercises/run_all.py` 实测 12/12 通过。`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 47 passed。`uv run ruff check exercises tests/test_exercises_library.py` 与 `uv run ruff format --check exercises tests/test_exercises_library.py` 通过。starter/solution 公开 API AST 契约、README 字段、TODO、`# offline-ok` 和 Markdown 相对链接均有回归断言。最新提交为 `b4e24c9`、`b0c0069`、`bc2ea72`。
