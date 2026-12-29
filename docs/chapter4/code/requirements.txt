@@ -1,13 +1,11 @@
-# 第 4 章：图记忆
+# 第 4 章 · 在仓库根目录安装图依赖。NetworkX 调用 PageRank 时需要 SciPy。
+# python -m pip install -e ".[graph]"
 #
-#   pip install -e ".[graph]"    # networkx + scipy（pagerank 需要 scipy）
-#   pip install -e ".[vector]"   # 句向量（hybrid 模式需要）
-#   python -m minimem.utils.fetch_model
+# CPU 离线实验各需几秒。默认使用 fake，无需下载模型或配置 API Key。
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter4/code/01_multihop.py
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter4/code/02_ppr_and_the_trap.py
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter4/code/03_extraction_cost.py
 #
-#   python docs/chapter4/code/01_multihop.py            # 多跳查询：向量 vs 图
-#   python docs/chapter4/code/02_ppr_and_the_trap.py    # PPR 传播与融合陷阱
-#   python docs/chapter4/code/03_extraction_cost.py     # 建图的三块成本
-#
-# 三个脚本各几秒，全部离线可跑。
-# 未安装句向量模型时会降级为 FakeEmbedder，纯 ppr 模式的结论仍然成立，
-# 但 hybrid 模式的数字不具参考价值。
+# 01 对照两道多跳题，02 追踪门槛与排名，03 分开计量模拟写入和查询。
+# 比较真实向量时另装 vector 或 vector-onnx，见学习与环境准备第 3 节。
+# 即使换用真实向量，03 的三元组仍是预设的，不能当作真实 LLM 实测。

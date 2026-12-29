@@ -88,19 +88,19 @@
 
 ⭐ **14. Gutiérrez, B. J., et al. _HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models_. arXiv:2405.14831, NeurIPS 2024.**
 
-> **为什么必读**：本书第 4 章 PPR 检索的直接来源。它把「顺着关系走」变成了一次幂迭代，这是解决多跳问题最干净的一个思路。
-> 📄 论文报告相比当时基线「up to 20%」提升、「10-30 times cheaper and 6-13 times faster」，2WikiMultiHopQA 的 Recall@5 从 ColBERTv2 的 68.2 提升到 89.1。
-> 首次出现：第 4 章 4.3 节。
+> **对照读法**　先看查询节点如何获得重启权重，再看节点分数怎样映射回段落。本书直接给记忆建节点，读的是记忆节点分数。
+> 📄 [论文表 2](https://arxiv.org/pdf/2405.14831#page=6) 的单步检索中，ColBERTv2 与 HippoRAG（ColBERTv2）的 Recall@5 在 2WikiMultiHopQA 上分别为 68.2、89.1，在 HotpotQA 上分别为 79.3、77.7。作者自报，未独立复现。
+> 对应第 4 章 4.3、4.7 节和动手挑战。
 
 ### 选读
 
 15. Sarthi, P., et al. _RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval_. ICLR 2024. —— GMM 软聚类 + LLM 摘要建树。
 
-16. Edge, D., et al. _From Local to Global: A Graph RAG Approach to Query-Focused Summarization_. Microsoft, 2024. —— 实体图 + 社区检测 + 社区摘要。⚠️ 注意其 prompt 长度可达 10⁴ token 量级。
+16. Edge, D., et al. _From Local to Global: A Graph RAG Approach to Query-Focused Summarization_. Microsoft, 2024. —— 实体图 + 社区检测 + 社区摘要。[原文](https://arxiv.org/abs/2404.16130)讨论整批材料的全局问题。
 
 17. Guo, Z., et al. _LightRAG: Simple and Fast Retrieval-Augmented Generation_. 2024. —— 双层检索 + 增量更新。
 
-18. HippoRAG 2 —— dense-sparse 编码 + query-to-triple 匹配，锚定更准。
+18. [HippoRAG 2](https://arxiv.org/pdf/2502.14802) 用问题匹配三元组，检查关系筛选如何影响后续检索。
 
 19. Page, L., Brin, S., et al. _The PageRank Citation Ranking_. 1998. —— PPR 的源头。
 

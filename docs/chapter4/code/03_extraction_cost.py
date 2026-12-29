@@ -1,40 +1,31 @@
 # offline-ok
-"""第 4 章实验三：建图要花多少钱。
+"""第 4 章实验三。多连一个项目会怎样？模拟抽取的用量花在哪一步？
 
-    python docs/chapter4/code/03_extraction_cost.py
+    AGENT_MEM_EMBED_MODEL=fake python docs/chapter4/code/03_extraction_cost.py
 
-前两个实验只谈了效果。这个实验算账。
-
-图记忆的成本分三块：
-
-1. **抽取**：每条记忆抽一次实体。规则版免费但召回差，LLM 版召回好但每条一次调用。
-2. **检索**：PPR 每次要在整张图上做幂迭代。
-3. **人工**：规则版需要维护词表和模式——**这块最容易被忽略，因为它不出现在账单上**。
-
-本脚本用 ScriptedLLM 模拟 LLM 抽取（离线可跑），token 数如实记录，
-金额按 .env 里的占位价格估算。**它模拟的是格式和用量，不是 LLM 的判断力**——
-真实模型的抽取质量会更好也更不稳定。
+离线 CPU 预计几秒。预设三元组只模拟调用流程，不能推断实际模型的质量、延迟或账单。
 """
 
 from __future__ import annotations
 
 import json
-import time
-import warnings
+import os
+from statistics import mean
 
 from minimem.eval import MINI_MEMORIES, MINI_QUERIES, as_memory_items, recall_at_k
 from minimem.graph import GraphMemory
-from minimem.utils.embedding import get_embedder
+from minimem.utils.embedding import Embedder, get_embedder
 from minimem.utils.entities import LLMExtractor, RuleExtractor
 from minimem.utils.llm import ScriptedLLM
 from minimem.utils.metering import Meter
 from minimem.utils.tokens import TokenCost
+from minimem.vector import reciprocal_rank_fusion
 
 USER = "u_bench"
 K = 5
 
-# 手工标注的「理想抽取结果」，用来模拟一个抽得比规则版好的 LLM。
-# 重点是补上规则版抓不到的裸专有名词：毛毛、灵山、沿江花园……
+# 手工给部分记忆预设三元组。缺项时 LLMExtractor 会尝试规则抽取。
+# 预设项包括规则版容易漏掉的名字，例如毛毛、灵山。
 GOLD_TRIPLES: dict[str, list[tuple[str, str, str]]] = {
     "m01": [("用户", "叫", "小明")],
     "m02": [("小明", "就职于", "星辰银行"), ("小明", "职业", "信贷风控工程师")],
@@ -42,8 +33,7 @@ GOLD_TRIPLES: dict[str, list[tuple[str, str, str]]] = {
     "m04": [("小明", "即将离职", "星辰银行")],
     "m05": [("小明", "将入职", "长风科技"), ("小明", "新职位", "风控算法")],
     # 注意 ("XR-2049", "是", "项目") 这条：它把泛称「项目」也放进了图。
-    # 少了它，查询「我负责的那个项目」就找不到锚点——见本脚本末尾关于
-    # 「写入侧与查询侧的实体空间必须对齐」的讨论。
+    # 末组保留这条关系，只撤掉 m08 的同类关系。
     "m06": [
         ("小明", "负责", "XR-2049"),
         ("XR-2049", "类型", "反欺诈模型"),
@@ -69,7 +59,7 @@ GOLD_TRIPLES: dict[str, list[tuple[str, str, str]]] = {
 }
 
 
-def make_scripted_llm(meter: Meter) -> ScriptedLLM:
+def make_scripted_llm(meter: Meter, *, link_other: bool = True) -> ScriptedLLM:
     """注册一个按记忆内容返回预设三元组的模拟器。"""
     llm = ScriptedLLM(meter=meter, store_label="graph")
 
@@ -77,6 +67,8 @@ def make_scripted_llm(meter: Meter) -> ScriptedLLM:
         for rec in MINI_MEMORIES:
             if rec.text in prompt:
                 triples = GOLD_TRIPLES.get(rec.rid, [])
+                if rec.rid == "m08" and not link_other:
+                    triples = [t for t in triples if t != ("XR-2050", "是", "项目")]
                 return json.dumps(
                     {
                         "triples": [
@@ -91,122 +83,70 @@ def make_scripted_llm(meter: Meter) -> ScriptedLLM:
     return llm
 
 
-def evaluate(store) -> tuple[float, float]:
-    per: dict[str, list[float]] = {}
+def usage(meter: Meter, phase: str, cost: TokenCost) -> None:
+    records = meter.filter(op="extract_triples")
+    tin = sum(r.tokens_in for r in records)
+    tout = sum(r.tokens_out for r in records)
+    print(
+        f"  {phase}  {len(records)} 次模拟调用，输入 {tin}，输出 {tout}，估算 ${cost(tin, tout):.6f}"
+    )
+
+
+def trace_project(store: GraphMemory, expected: list[str]) -> None:
+    """沿用 k=5 时每通道的候选上限，展示第五名之外的排名。"""
+    query = next(q.text for q in MINI_QUERIES if q.qid == "q10")
+    channels = {}
+    for mode in ("ppr", "dense"):
+        hits = store.search(query, user_id=USER, k=max(4 * K, 20), mode=mode)
+        channels[mode] = [h.item.metadata["rid"] for h in hits]
+    fused = reciprocal_rank_fusion(channels, k=store.rrf_k, weights=store.weights)
+    order = sorted(fused, key=fused.get, reverse=True)
+    assert order[:K] == expected, "重放排名与原查询不一致，请核对候选上限和融合规则"
+    print(f"  q10 纯图前五 {channels['ppr'][:K]}，融合前六 {order[: K + 1]}")
+
+
+def experiment(label: str, embedder: Embedder, cost: TokenCost, *, link_other: bool | None) -> None:
+    meter = Meter()
+    if link_other is None:
+        extractor = RuleExtractor()
+    else:
+        extractor = LLMExtractor(make_scripted_llm(meter, link_other=link_other))
+    store = GraphMemory(extractor=extractor, embedder=embedder, meter=meter)
+    store.add_many(as_memory_items(), user_id=USER)
+    print(f"\n{label}  {store.stats(user_id=USER)}")
+    usage(meter, f"写入 {len(MINI_MEMORIES)} 条", cost)
+    print(f"  批量写入 {meter.summary(op='add')['latency_ms_mean']} ms")
+
+    meter.reset()
+    scores = {}
+    rankings = {}
     for q in MINI_QUERIES:
-        rids = [h.item.metadata.get("rid", "") for h in store.search(q.text, user_id=USER, k=K)]
-        per.setdefault(q.capability, []).append(recall_at_k(rids, q.gold, K))
-    allv = [v for vs in per.values() for v in vs]
-    return sum(allv) / len(allv), sum(per["多跳"]) / len(per["多跳"])
+        hits = store.search(q.text, user_id=USER, k=K)
+        rankings[q.qid] = [h.item.metadata["rid"] for h in hits]
+        scores[q.qid] = recall_at_k(rankings[q.qid], q.gold, K)
+    usage(meter, f"查询 {len(MINI_QUERIES)} 题", cost)
+    print(f"  检索均值 {meter.summary(op='search')['latency_ms_mean']} ms")
+    multi = mean(scores[q.qid] for q in MINI_QUERIES if q.capability == "多跳")
+    print(f"  Recall@{K} 总体 {mean(scores.values()):.1%}，多跳 {multi:.1%}")
+    # 重放会额外调用查询抽取器，放在记录费用之后。
+    trace_project(store, rankings["q10"])
 
 
 def main() -> None:
-    print("\n第 4 章实验三：建图的代价")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        embedder = get_embedder()
-
-    rows = []
-
-    # ---- 规则抽取 ----
-    meter = Meter()
-    store = GraphMemory(extractor=RuleExtractor(), embedder=embedder, meter=meter)
-    t0 = time.perf_counter()
-    store.add_many(as_memory_items(), user_id=USER)
-    write_s = time.perf_counter() - t0
-    total, multi = evaluate(store)
-    rows.append(("规则抽取", store.stats(user_id=USER), write_s, meter, total, multi))
-
-    # ---- LLM 抽取（模拟） ----
-    meter2 = Meter()
-    llm = make_scripted_llm(meter2)
-    store2 = GraphMemory(extractor=LLMExtractor(llm), embedder=embedder, meter=meter2)
-    t0 = time.perf_counter()
-    store2.add_many(as_memory_items(), user_id=USER)
-    write2_s = time.perf_counter() - t0
-    total2, multi2 = evaluate(store2)
-    rows.append(("LLM 抽取（模拟）", store2.stats(user_id=USER), write2_s, meter2, total2, multi2))
-
-    print(f"\n  {'抽取方式':<20}{'实体节点':>10}{'边':>8}{'没抽到实体':>12}")
-    print("  " + "-" * 52)
-    for label, stats, *_ in rows:
-        print(
-            f"  {label:<20}{stats['实体节点']:>10}{stats['边']:>8}{stats['没抽到实体的记忆']:>12}"
-        )
-
-    print(
-        f"\n  {'抽取方式':<20}{'总召回@5':>10}{'多跳':>8}{'写入耗时(s)':>14}{'LLM 调用':>10}{'token':>9}"
-    )
-    print("  " + "-" * 72)
+    embedder = get_embedder(os.getenv("AGENT_MEM_EMBED_MODEL") or "fake")
     cost = TokenCost()
-    for label, _, write_s, meter, total, multi in rows:
-        s = meter.summary()
-        print(
-            f"  {label:<20}{total:>9.1%}{multi:>8.0%}{write_s:>14.2f}"
-            f"{s['llm_calls']:>10}{s['tokens_total']:>9}"
-        )
-
-    llm_tokens = rows[1][3].summary()["tokens_total"]
-    print(
-        f"\n  按占位价格估算，抽取 {len(MINI_MEMORIES)} 条记忆的 LLM 成本：${cost(llm_tokens, 0):.6f}"
-    )
-    print(f"  折算到每万条记忆：约 ${cost(llm_tokens, 0) * 10000 / len(MINI_MEMORIES):.2f}")
-
-    print(
-        """
-  读法：
-
-  · **先看一个反直觉的结果**：LLM 抽取建了一张更密的图
-    （实体更多、边更多、没抽到实体的记忆更少），
-    但它的多跳召回率**比规则版还低**。
-
-    原因值得记住。查询「我负责的那个项目」的种子是「项目」这个泛称，
-    而 LLM 抽取把 XR-2049 和 XR-2050 **都**连到了「项目」节点上。
-    于是 PPR 从「项目」出发时，分数被两个项目均分；
-    m08（XR-2050，一跳就到记忆）反而压过了 m07（XR-2049 的效果，要走两跳）。
-
-    这是图检索的一个经典问题：**枢纽节点会稀释分数**。
-    连接越多的实体，从它出发的传播就越发散。
-    HippoRAG 用 node specificity（类似 IDF，给高频节点降权）缓解这个问题，
-    本章的挑战题里留了这个实现。
-
-  · 更一般的结论：**「更好的抽取」不等于「更好的检索」**。
-    图的效果取决于抽取质量、图结构、查询锚定三者的配合，
-    单独优化其中一个，另外两个可能反过来拖后腿。
-    这和第 3 章「换成向量检索这个架构动作本身不带来任何东西」是同一类教训。
-
-  · 成本是实打实的：每条记忆一次调用。上面的金额看着小，
-    因为只有 30 条记忆。**折算到每万条**那一行才是你要看的数字，
-    而真实系统里一个活跃用户一年就能产生上万条。
-
-  · 还有一块成本不在这张表里：**规则版需要人工维护词表和模式**。
-    本章的 RuleExtractor 里有一份领域词表、一份姓氏表、一份前缀噪声表，
-    换一个业务领域全都要重写。这份人力成本不出现在账单上，
-    但它是真实的，而且不会随规模摊薄。
-
-  · 一个实践建议：**混合用**。规则抽取兜底（免费、快、确定），
-    对「重要」的记忆再走一次 LLM 抽取。怎么判断重要？
-    第 8 章会讲 importance 打分——但那本身又是一次 LLM 调用。
-    这类「为了省钱而引入的判断，本身也要花钱」的循环，
-    在记忆系统里非常常见，判断依据仍然是读写比。
-
-  · 写这个实验时踩到过两个坑，都留在代码里了：
-
-      1. `_add` 里既调 extract_triples 又调 extract，用 LLM 抽取器时
-         等于每条记忆付两次钱——30 条记忆发了 84 次请求。
-         **在成本表出来之前，这个 bug 完全看不出来。**
-      2. `LLMExtractor.extract()` 从三元组反推实体，而**查询**通常只含
-         一个实体、构不成三元组，于是它静默返回空，
-         图检索连种子都没有就退化成了纯向量检索。
-
-    第二个坑尤其值得注意：它不报错、不崩溃，只是让你的图记忆
-    悄悄变回了向量检索。**没有分能力表，这种退化不会被发现。**
-
-  · 最后提醒：这里的 LLM 是**模拟的**。它按预设返回完美的三元组，
-    不会抽错、不会漏、不会返回非法 JSON。真实模型这三件事都会发生，
-    而且错误会**固化进图里**并影响未来所有检索。第 6 章专门处理这个问题。
-"""
-    )
+    print(f"第 4 章实验三 · 抽取与检索，编码器 {embedder.name}")
+    print(f"假设每百万 token 输入 ${cost.price_in}、输出 ${cost.price_out}。模拟无实际费用。")
+    experiment("规则", embedder, cost, link_other=None)
+    experiment("预设三元组", embedder, cost, link_other=True)
+    experiment("预设三元组，仅去掉 m08 的项目关系后重建", embedder, cost, link_other=False)
+    print("""
+读法
+  找 m07 在纯图、融合中的名次。对比后两组时，m08 原文和向量都保留。
+  写入时三元组为空且规则也没得到三元组，会再抽一次实体。查询也要抽种子。
+  两段分别按输入和输出估价，不含额外的 q10 排名重放、向量编码或生成答案。
+  耗时含本机初始化，计数随分词器变化。预设三元组和 fake 向量只供检验流程。
+""")
 
 
 if __name__ == "__main__":
