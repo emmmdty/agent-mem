@@ -24,6 +24,11 @@ def test_hybrid_returns_document_indexes():
     assert hybrid_search(docs, "XR-2049", limit=1) == [1]
 
 
+def test_unrelated_query_returns_no_result():
+    docs = ["蓝色咖啡杯", "订单 XR-2049 已完成"]
+    assert hybrid_search(docs, "火星探测器", limit=3) == []
+
+
 def test_invalid_rrf_k():
     try:
         reciprocal_rank_fusion([[0]], k=0)
@@ -37,4 +42,5 @@ if __name__ == "__main__":
     test_rare_identifier_gets_bm25_score()
     test_rrf_rewards_document_in_both_lists()
     test_hybrid_returns_document_indexes()
+    test_unrelated_query_returns_no_result()
     test_invalid_rrf_k()

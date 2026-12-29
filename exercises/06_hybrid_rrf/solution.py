@@ -54,6 +54,9 @@ def hybrid_search(docs: list[str], query: str, limit: int = 3) -> list[int]:
     if limit < 0:
         raise ValueError("limit 不能为负")
     query_terms = set(_tokens(query))
+    scores = bm25_scores(docs, query)
     overlap = [len(query_terms & set(_tokens(doc))) for doc in docs]
-    rankings = [_rank(bm25_scores(docs, query)), _rank(overlap)]
+    if not any(score > 0 for score in scores) and not any(overlap):
+        return []
+    rankings = [_rank(scores), _rank(overlap)]
     return reciprocal_rank_fusion(rankings)[:limit]
