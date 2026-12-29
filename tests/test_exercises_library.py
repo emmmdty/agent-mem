@@ -2,6 +2,7 @@
 
 import ast
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1] / "exercises"
@@ -110,6 +111,20 @@ def test_exercise_test_scripts_declare_offline_mode():
         assert source.splitlines()[0] == "# offline-ok"
         for marker in ("运行：", "问题：", "预计耗时："):
             assert marker in source, f"{test_file} 缺少模块说明字段 {marker}"
+
+
+def test_exercise_scripts_use_standard_library_only():
+    stdlib = sys.stdlib_module_names
+    for script in sorted(ROOT.glob("*/*.py")):
+        tree = ast.parse(script.read_text())
+        imported = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.extend(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imported.append(node.module.split(".")[0])
+        unexpected = sorted({name for name in imported if name not in stdlib})
+        assert not unexpected, f"{script} 引入了非标准库模块：{unexpected}"
 
 
 def _public_api(source: str) -> dict[str, set[str]]:
