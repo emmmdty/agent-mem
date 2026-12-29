@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 07:08 +0800（台北），W4 lead，swarm/xhs，接 faa966d。修改系列 scripts/make_cards.py 和 24 张封面 SVG，右下提示统一为“← 向左滑动”。逐张核对发布 PNG 的手势区，另按 git show HEAD 对比了改前的 SVG，24 张封面只改这一行，120 张内页逐字节不变。
+- 验收 系列目录 Ruff 两项、python3 -B scripts/make_cards.py 及 --check、TMPDIR=outputs python3 -B scripts/check_layout.py（144 图、1663 文本）、reader.py --check、publish.py --png 及 --png --check（216 项）、unzip -tq outputs/agent-memory-series.zip 全部通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 499 passed。tools/check_content.py 为 69 篇、668 引用、154 SVG 无错。check_main.py 对 main 72225f1 核查 89 处跨目录引用和 42 个目标，24 篇复算 65 行一致。
+- 发布包与大字版试读页分别在系列 outputs/agent-memory-series.zip 和 outputs/reader.html，按约定不提交。未验平台实际裁切或读者反馈。main 更新后重跑系列 scripts/check_main.py 并核读变化的章节。无遗留本席实验或定时任务，未合并、发布或 push。仅写 xiaohongshu、research 和本文件。08:30 收尾、09:00 前停，监督指令优先。
+
+## 离线试读大字版
+
 - 2026-12-30 07:08 +0800（台北），W4 lead，swarm/xhs，接 6c8c2b9。接棒时工作树干净，main 仍为 72225f1。按 320 像素视口和图宽估算，第 16、20、22 题图中部分字只有约 10 像素。已改系列 scripts/reader.html、reader.py、test_reader.py 和 xiaohongshu/README.md，提供可切换的大字版图文。逐行复用图卡读屏文案，表格保留列名，翻题保留大字模式并收起答案。不记录作答，不改发布压缩包。
 - 验收 系列目录 python3 -B scripts/reader.py 及 --check、Ruff 两项通过。Playwright 用 Chrome 在 320、390、768、1200 四种宽度逐题验收大字版，96 次都满足行文与原图说明一致、正文字号至少 19 像素、翻题收起理由和无横向溢出。另验空格切换、展开理由后切回原图，复看 22 手机和 15 桌面截图。临时预览和浏览器均关闭。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 499 passed。tools/check_content.py 为 69 篇、668 引用、154 SVG 无错。check_main.py 89 处引用、42 个目标、65 行输出一致。
 - 未决与下一步 复看 24 张封面缩图，发现所有封面右下角的“向左滑动”旁是向右箭头。统一手势提示与箭头方向，重验发布包。只写 xiaohongshu、research 和本文件，未发布、合并或 push。08:30 收尾、09:00 前停，监督指令优先。

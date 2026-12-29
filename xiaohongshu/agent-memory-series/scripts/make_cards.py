@@ -172,7 +172,7 @@ class Art:
         else:
             self.steps()
         self.text(72, 1330, "从零开始学 Agent 记忆", 38, 650, INK, 700)
-        self.text(1008, 1330, "向左滑动  →", 36, 300, TEXT, 700, "end")
+        self.text(1008, 1330, "←  向左滑动", 36, 300, TEXT, 700, "end")
 
     def scene(self, n):
         # 嵌入 JPEG，让离线预览、单独分享和 rsvg-convert 使用同一份图。

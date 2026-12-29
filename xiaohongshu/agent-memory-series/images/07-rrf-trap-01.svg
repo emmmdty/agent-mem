@@ -37,5 +37,5 @@
 <path d="M876 939 L911 974" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
 <text x="855" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">查误排</text>
 <text x="72" y="1330" font-size="38" font-weight="700" text-anchor="start" fill="#102849">从零开始学 Agent 记忆</text>
-<text x="1008" y="1330" font-size="36" font-weight="700" text-anchor="end" fill="#184da7">向左滑动  →</text>
+<text x="1008" y="1330" font-size="36" font-weight="700" text-anchor="end" fill="#184da7">←  向左滑动</text>
 </svg>
