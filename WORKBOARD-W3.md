@@ -2,12 +2,12 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 02:22（CST）
-- 时间：2026-12-30 02:22（CST）
-- 正在做什么：lead 轮换前收口 W3 练习库，并完成自动化任务清理核对。
-- 已完成 + 关键证据：静态检查覆盖 12 组 starter、solution 和 test 脚本，确认导入模块全部来自 Python 标准库。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 59 passed。全仓 `PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 419 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。发现的 automation `推进 cdecr 逐章验收` 已设为 `is_enabled=false`，复核状态为 paused。最新代码提交为 `43f770f`，当前工作树干净。
+- 本次轮换确认时间：2026-12-30 02:24（CST）
+- 时间：2026-12-30 02:24（CST）
+- 正在做什么：接棒后复核 W3 练习库、统一入口和自动化任务状态。
+- 已完成 + 关键证据：12 个练习目录均有 `README.md`、`starter.py`、`solution.py`、`ANSWER.md` 和独立测试，README 的 12 条运行命令均指向对应测试，答案引用的 `minimem/` 模块均存在。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -q` 实测通过，练习回归共 59 passed。全仓 `PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 419 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。automation `推进 cdecr 逐章验收` 仍为 `is_enabled=false`，复核状态为 paused。练习代码未发生新改动。
 - 未决项：练习范围内无功能未决项。直接执行 `uv run pytest` 仍会命中全局 pytest 入口，仓库根目录未自动进入导入路径，交接中固定使用显式 `PYTHONPATH` 和 `python -m pytest` 命令。没有正在运行的远端长跑实验，本轮未终止任何远端任务。
-- 明确下一步：席位轮换后先读取本文件和 `git status`，保持当前 W3 结果与停用的 automation 状态。若收到新题目，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，并按同样命令复验。
+- 明确下一步：保持当前 W3 结果与停用的 automation 状态。若收到新题目，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，并按同样命令复验。
 
 ## 练习清单
 
