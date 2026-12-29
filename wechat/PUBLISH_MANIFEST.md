@@ -1,7 +1,7 @@
 # 微信公众号 / GitHub 发布候选清单
 
-- 内容快照：`838ac40b062a3c0bd046c92d432cf973cd6e02f3`（生成本清单前的 Git 提交）
-- 生成时间：2026-12-30 04:53 CST
+- 内容快照：`3dc482ad6570830e6646e7c83fa9358f04e4f485`（生成本清单前的 Git 提交）
+- 生成时间：2026-12-30 04:57 CST
 - 用途：上传前核对正文、图像和复用图卡是否仍来自同一份本地快照。
 - 说明：公众号后台上传、真实手机编辑器预览和评论反馈不在本清单的自动验收范围内。
 
@@ -12,7 +12,7 @@
 | `wechat/03-temporal.md` | `0aa881c6c264e023a92e35659c9b685fe1415996cafb4fdf9f7ccbda4fc450c6` |  |
 | `wechat/04-lifecycle.md` | `49ffe1ecb3898cd577a81380f44bbf9737e3ae1778c84867b2741359e73135ab` |  |
 | `wechat/05-graph-multihop.md` | `fa72df248225a33e0c38a8042968736d0356ea6dc5cddf92f5c72069ddf7d993` |  |
-| `wechat/06-agentic-memory.md` | `1caf07591757747282c17aae4f2e883beeb88136ad0c0776b80849e6d71707c8` |  |
+| `wechat/06-agentic-memory.md` | `b8f6924894346da604efdf373e94585d2e4a16aa9a5cf70c68a2b5e3df178836` |  |
 | `wechat/07-memory-tiers.md` | `7bdb4cb2baa705e2b534b63ecc189df7b070c3473b3c688d626896a2a41d5009` |  |
 | `wechat/08-skill-memory.md` | `9193ce97a24c645f128e61cfa2ae6d9a5b6996989ea746dec5b9f0c96b4e5bcb` |  |
 | `wechat/09-parametric-memory.md` | `1c3e03842dd5ecfeb014623c985b1427190a1d9a4fd3506b8359bd39ca0b2c60` |  |
