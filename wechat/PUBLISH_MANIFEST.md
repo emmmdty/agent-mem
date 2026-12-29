@@ -1,7 +1,7 @@
 # 微信公众号 / GitHub 发布候选清单
 
-- 内容快照：`e8b940ce97c36a690a2bbc716aaa10f4ca209208`（生成本清单前的 Git 提交）
-- 生成时间：2026-12-30 04:51 CST
+- 内容快照：`838ac40b062a3c0bd046c92d432cf973cd6e02f3`（生成本清单前的 Git 提交）
+- 生成时间：2026-12-30 04:53 CST
 - 用途：上传前核对正文、图像和复用图卡是否仍来自同一份本地快照。
 - 说明：公众号后台上传、真实手机编辑器预览和评论反馈不在本清单的自动验收范围内。
 
@@ -15,7 +15,7 @@
 | `wechat/06-agentic-memory.md` | `1caf07591757747282c17aae4f2e883beeb88136ad0c0776b80849e6d71707c8` |  |
 | `wechat/07-memory-tiers.md` | `7bdb4cb2baa705e2b534b63ecc189df7b070c3473b3c688d626896a2a41d5009` |  |
 | `wechat/08-skill-memory.md` | `9193ce97a24c645f128e61cfa2ae6d9a5b6996989ea746dec5b9f0c96b4e5bcb` |  |
-| `wechat/09-parametric-memory.md` | `1b064872427cce7c00e7bb761e012ade7d95f97c4722437278af6738ca8eeaab` |  |
+| `wechat/09-parametric-memory.md` | `1c3e03842dd5ecfeb014623c985b1427190a1d9a4fd3506b8359bd39ca0b2c60` |  |
 | `wechat/10-evaluation-security.md` | `69bf2104bce2d4594829c409b994d7157db3997b1d7cef207c84a7477737b612` |  |
 | `wechat/11-framework-ecosystem.md` | `b66ea39973249d6f864c40af9dfa8738dfa83afafe06d57687e8c0d5cf47a220` |  |
 | `wechat/12-benchmark-audit.md` | `987ff8d00773e1426bc710b545db562751369a02db8c9943f7977758bf98a73f` |  |
