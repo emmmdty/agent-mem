@@ -2,10 +2,10 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 02:34（CST）
-- 时间：2026-12-30 02:34（CST）
-- 正在做什么：完成 W3 练习库与 pytest 配置收口，等待新题目。
-- 已完成 + 关键证据：12 个练习目录均有 `README.md`、`starter.py`、`solution.py`、`ANSWER.md` 和独立测试，README 的 12 条运行命令均指向对应测试，答案引用的 `minimem/` 模块均存在。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -q` 实测通过，练习回归共 59 passed。全仓 `PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 419 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。`python tools/make_figures.py` 实测生成 5 张图的 10 个主题文件，当前环境会重写 SVG 路径 ID 并带出生成器尾随空格，本次未保留这批无源数据变化的噪声改写。automation `推进 cdecr 逐章验收` 仍为 `is_enabled=false`，复核状态为 paused。练习代码未发生新改动。
+- 本次轮换确认时间：2026-12-30 06:06（CST）
+- 时间：2026-12-30 06:06（CST）
+- 正在做什么：完成 W3 练习库收口后的离线不变式审计，等待新题目。
+- 已完成 + 关键证据：12 个练习目录均有 `README.md`、`starter.py`、`solution.py`、`ANSWER.md` 和独立测试，README 的 12 条运行命令均指向对应测试，答案引用的 `minimem/` 模块均存在。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -q` 实测通过，练习回归共 59 passed。全仓 `PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 419 passed。`uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。`python tools/make_figures.py` 实测生成 5 张图的 10 个主题文件，当前环境会重写 SVG 路径 ID 并带出生成器尾随空格，本次未保留这批无源数据变化的噪声改写。新增离线不变式审计覆盖 12 题的用户隔离、时间衰减、图连通性、指标范围、窗口预算、RRF 索引、PPR 归一化、双时间轴、更新决策、分层容量、技能成功率和安全占比，实测 `invariants passed (12/12)`。automation `推进 cdecr 逐章验收` 仍为 `is_enabled=false`，复核状态为 paused。练习代码未发生新改动。
 - 未决项：练习范围内无功能未决项。裸跑 `uv run pytest -q` 已不再有仓库导入路径错误，但因默认不安装按章拆分的 `networkx` 而无法收集图记忆测试。全仓验收固定使用 `uv run --extra graph --extra dev pytest -q`，或临时注入 `networkx/scipy`。没有正在运行的远端长跑实验，本轮未终止任何远端任务。图表生成器的 SVG 非字节可复现问题已记录，未改变受控产物。`pyproject.toml` 增加 `pythonpath = ["."]` 后，`uv run --extra graph --extra dev pytest -q` 和临时注入 `networkx/scipy` 的 pytest 均通过。
 - 明确下一步：W3 当前增量已收口，保持停用的 automation 状态。若收到新题目，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，并按同样命令复验。
 
