@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>需要哪两条证据？</title>
-<desc>问题是“小林的项目交付了什么” → A 小林负责 P7 → B 项目 P7 交付了对账工具。检索只取前两条 → 第一条是别组的排期 → 第二条是 B，没有 A。看见了交付物，还没证明项目属于小林</desc>
+<title>小林的项目交付了什么？</title>
+<desc>证据 A → 小林负责 P7。证据 B → P7 交付对账工具。干扰项 X → 别组的排期。拿到 A 和 B，才能把人和交付物连起来</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   19   评测</text>
@@ -11,15 +11,19 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">需要哪两条证据？</text>
-<rect x="70" y="368" width="940" height="332" rx="24" fill="#e6efff"/>
-<text x="116" y="445" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">问题是“小林的项目交付了什么”</text>
-<text x="116" y="550" font-size="64" font-weight="800" text-anchor="start" fill="#102849">A 小林负责 P7</text>
-<text x="116" y="642" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">B 项目 P7 交付了对账工具</text>
-<rect x="70" y="734" width="940" height="332" rx="24" fill="#e4eee9"/>
-<text x="116" y="811" font-size="42" font-weight="700" text-anchor="start" fill="#165847">检索只取前两条</text>
-<text x="116" y="916" font-size="64" font-weight="800" text-anchor="start" fill="#102849">第一条是别组的排期</text>
-<text x="116" y="1008" font-size="45" font-weight="500" text-anchor="start" fill="#465d78">第二条是 B，没有 A</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">小林的项目交付了什么？</text>
+<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
+<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">证据 A</text>
+<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">小林负责 P7</text>
+<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
+<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">证据 B</text>
+<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">P7 交付对账工具</text>
+<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
+<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">干扰项 X</text>
+<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">别组的排期</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">看见了交付物，还没证明项目属于小林</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">拿到 A 和 B，才能把人和交付物连起来</text>
 </svg>

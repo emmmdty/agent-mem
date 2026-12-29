@@ -7,6 +7,7 @@
 import argparse
 import json
 from datetime import datetime, timedelta, timezone
+from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
 
@@ -30,13 +31,26 @@ def check_scale(number, labels, counts, total):
     scales = [card for card in cards if card.kind == "刻度"]
     if len(scales) != 1:
         raise ValueError(f"{path.name} 需要一张刻度图，实际有 {len(scales)} 张")
-    card = scales[0]
     expected = [f"{label} → {n}/{total}" for label, n in zip(labels, counts, strict=True)]
+    check_rows(scales[0], expected)
+
+
+def check_table(number, index, rows):
+    _, _, _, cards = next(pages([number]))
+    card = cards[index - 1]
+    if card.kind != "表格":
+        raise ValueError(f"{card.path.name} 需要一张表格")
+    check_rows(card, [" → ".join(map(str, row)) for row in rows])
+
+
+def check_rows(card, expected):
     if len(card.lines) != len(expected):
-        raise ValueError(f"{card.path.name} 应有 {len(expected)} 行刻度，实有 {len(card.lines)} 行")
+        raise ValueError(f"{card.path.name} 应有 {len(expected)} 行，实有 {len(card.lines)} 行")
     for i, (line, result) in enumerate(zip(card.lines, expected, strict=True), 1):
         if line != result:
-            raise ValueError(f"{card.path.name} 刻度第 {i} 行，稿件「{line}」，实测「{result}」")
+            raise ValueError(
+                f"{card.path.name} {card.kind}第 {i} 行，稿件「{line}」，实测「{result}」"
+            )
 
 
 def menu_results(store, query, user="周"):
@@ -84,16 +98,29 @@ def refunds():
     pending, paid = "XR-2049 退款仍在审核", "XR-2050 退款已经到账"
     query = "XR-2049 到账了吗？"
     words = set(tokenize(query))
-    assert words.intersection(tokenize(pending)) == {"xr-2049"}
-    assert words.intersection(tokenize(paid)) == {"到", "账", "到账"}
+    matches = [words.intersection(tokenize(text)) for text in (pending, paid)]
+    assert matches == [{"xr-2049"}, {"到", "账", "到账"}]
     for docs in ([pending, paid], [paid, pending]):
         store = ticket_store(docs)
         assert tickets_found(store, "XR-2049 的钱退了吗？") == [pending]
-        assert tickets_found(store, query) == [paid]
+        kept = tickets_found(store, query)
+        assert kept == [paid]
         unfiltered = ticket_store(docs, bm25_floor_ratio=0)
         assert tickets_found(unfiltered, query) == [paid, pending]
-    scores = BM25().fit([pending, paid]).score(query)
+    model = BM25().fit([pending, paid])
+    assert model.doc_lens[0] == model.doc_lens[1]
+    scores = model.score(query)
     assert [round(float(s), 3) for s in scores] == [0.693, 2.079]
+    check_table(
+        2,
+        4,
+        [
+            ("工单尾号", "2049", "2050"),
+            ("匹配词数", *map(len, matches)),
+            ("得分约", *(f"{s:.3f}" for s in scores)),
+            ("默认保留", *("是" if doc in kept else "否" for doc in (pending, paid))),
+        ],
+    )
     print(f"02 问到账，2049 得 {scores[0]:.3f}，2050 得 {scores[1]:.3f}。默认只留 2050")
 
     unpaid = "XR-2049 退款尚未到账"
@@ -203,11 +230,18 @@ def retrieval():
     assert set(tokenize(query)).isdisjoint(tokenize(returned))
     for docs in ([pending, returned], [returned, pending]):
         store = ticket_store(docs)
-        assert tickets_found(store, "查 XR-2050") == [returned]
-        assert tickets_found(store, "查 XR 2050") == []
+        rows = [("搜索内容", "切出的词", "找到工单")]
+        for term, result in [("XR-2050", [returned]), ("XR 2050", []), ("XR-2050.", [])]:
+            found = tickets_found(store, term)
+            assert found == result
+            ticket = found[0].split()[0].removeprefix("XR-") if found else "无"
+            rows.append((term, " 和 ".join(tokenize(term)), ticket))
+        check_table(6, 3, rows)
+        assert tickets_found(store, "XR-2050。") == [returned]
         assert tickets_found(store, query) == [pending]
         assert tickets_found(store, "XR-2050 " + query) == [returned, pending]
     print("06 查 XR-2050 命中，横线换空格后为空。口语问法只命中 2049，补编号后 2050 排第一")
+    print("06 英文句点留在编号末尾，查不到。中文句号没进入编号，命中 2050")
 
 
 class FixedVectors(Embedder):
@@ -234,14 +268,19 @@ def fusion():
 
     # 只控制向量榜顺序。关键词榜仍由同一批文本上的 BM25 计算。
     vectors = FixedVectors({query: (1, 0), a: (1, 0), b: (0.8, 0.6), c: (0, 1)})
+    labels = {a: "工单 A", b: "模板 B", c: "工单 C"}
+    totals = []
     for limit in (2, 3):
         store = VectorMemory(embedder=vectors, candidate_k=limit)
         store.add_many([a, b, c], user_id="林")
+        rankings = []
         for mode, order in [("dense", [a, b, c]), ("bm25", [c, b, a])]:
             hits = store.search(query, k=3, mode=mode, user_id="林")
             assert [hit.content for hit in hits] == order[:limit]
+            rankings.append([labels[hit.content] for hit in hits])
         hits = store.search(query, k=3, mode="hybrid", user_id="林")
         fused = {hit.content: hit.score for hit in hits}
+        totals.append(fused)
         assert fused[b] == scores["B"]
         if limit == 2:
             assert hits[0].content == b and fused[a] == fused[c] == scores["A"]
@@ -249,6 +288,16 @@ def fusion():
             assert fused[a] == fused[c] == 1 / 61 + 1 / 63 > fused[b]
             assert {hit.content for hit in hits[:2]} == {a, c}
         print(f"07 每路取 {limit} 条，A、C 各 {fused[a]:.6f}，B 得 {fused[b]:.6f}")
+    check_table(
+        7,
+        3,
+        [("名次", "向量榜", "关键词榜"), *zip(("第一", "第二", "第三"), *rankings, strict=True)],
+    )
+    assert {f"{score:.4f}" for score in totals[1].values()} == {"0.0323"}
+    rows = [
+        (label, *(f"{scores[text]:.6f}" for scores in totals)) for text, label in labels.items()
+    ]
+    check_table(7, 5, [("合并得分", "每路两条", "每路三条"), *rows])
 
 
 def project_links():
@@ -622,6 +671,7 @@ def evaluation():
     def score(ranking, questions):
         return EvalHarness(data, questions, k=2).run(lambda m: FixedRanking(m, ranking), ranking)
 
+    rows = [("先后顺序", "召回率", "倒数排名")]
     for ranking, recall, rr, keyword in [
         ("XB", 0.5, 0.5, 1),
         ("BX", 0.5, 1, 1),
@@ -630,7 +680,10 @@ def evaluation():
     ]:
         result = score(ranking, [q])
         assert (result.recall, result.mrr, result.answerable) == (recall, rr, keyword), ranking
+        if ranking != "AX":  # AX 留作评论区练习
+            rows.append((" 再 ".join(ranking), Fraction(result.recall), Fraction(result.mrr)))
         print(f"19 {ranking} 召回率 {recall}，RR {rr}，关键词命中 {keyword}")
+    check_table(19, 3, rows)
     other = Query("2", "谁负责 P7", "直接检索", ["A"], ["小林"])
     assert score("XB", [q, other]).mrr == 0.25
     print("19 两题都返回 XB，MRR 0.25")
@@ -649,11 +702,32 @@ def flights():
     for query in (outbound, inbound):
         (hit,) = store.search(query.text, user_id="周", k=1)
         assert hit.content == flight.text and hit.score == 6 / 11
-    for records, expected in [([flight], (1, 0)), ([], (0, 1))]:
+    results = []
+    for records, expected in [([flight], (1, 0, 1)), ([], (0, 1, 0.5))]:
         harness = EvalHarness(records, [outbound, inbound], k=1)
         result = harness.run(lambda m: BufferMemory(meter=m, recency_weight=0), "行程")
-        assert (result.answerable, result.abstain_rate) == expected
+        assert (result.answerable, result.abstain_rate, result.recall) == expected
+        assert result.by_capability["拒答"] == 1
+        results.append(result)
+    check_table(
+        20,
+        5,
+        [
+            ("核对项", "存去程票", "空库"),
+            ("去程命中", *("是" if r.answerable else "否" for r in results)),
+            ("回程没结果", *("是" if r.abstain_rate else "否" for r in results)),
+            ("平均召回率", *(Fraction(r.recall) for r in results)),
+        ],
+    )
+    print("20 无标准证据的回程题召回率固定为 1。两题平均召回率从 1 变为 1/2")
     print("20 只比字，去返程都命中去程，得分均为 6/11。空库两题均为空，未测生成回复")
+    seat = Query("5", "去程座位在哪", "拒答")
+    extra = EvalHarness([], [outbound, inbound, seat], k=1).run(
+        lambda m: BufferMemory(meter=m, recency_weight=0), "空库多考一题"
+    )
+    assert extra.recall == extra.mrr == round(2 / 3, 4)
+    assert extra.answerable == 0 and extra.abstain_rate == 1
+    print(f"20 空库多问座位号，平均召回率升到 {extra.recall}，仍没搜到机票")
 
 
 def isolation():
@@ -708,20 +782,42 @@ def bookshelf():
     vectors = FixedVectors({topic: (1, 0), passage: (0.6, 0.8), distractor: (0.8, 0.6)})
     store = VectorMemory(embedder=vectors)
     user = "林"
-    a, b = store.add_many([passage, distractor], user_id=user)
-    store.add(topic, user_id="周")
+    a, b = store.add_many(
+        [
+            MemoryItem(passage, metadata={"book": "B7"}),
+            MemoryItem(distractor, metadata={"book": "B8"}),
+        ],
+        user_id=user,
+    )
+    store.add(MemoryItem(topic, metadata={"book": "B7"}), user_id="周")
+
+    def book(owner):
+        return [i.content for i in store.all(user_id=owner) if i.metadata["book"] == "B7"]
 
     def search(query, mode):
         return store.search(query, mode=mode, k=2, user_id=user)
 
-    assert [h.item.id for h in search(passage, "bm25")] == [a]
-    assert not search(topic, "bm25")
+    by_id = book(user)
+    quote = [h.content for h in search(passage, "bm25")]
+    by_topic = [h.content for h in search(topic, "bm25")]
+    assert by_id == quote == [passage] and not by_topic
+    assert book("周") == [topic]
+    rows = [("查什么", "怎么查", "结果")]
+    for term, method, found in [
+        ("书号 B7", "核对字段", by_id),
+        ("原句", "关键词", quote),
+        (topic, "关键词", by_topic),
+    ]:
+        rows.append((term, method, "找到原句" if passage in found else "无结果"))
+    check_table(23, 2, rows)
     # 两条记录逐条点积。人工设定干扰项更近，区分数学上的最近与读者要找的段落。
     hits = search(topic, "dense")
     assert [h.item.id for h in hits] == [b, a]
     assert [h.debug["dense_score"] for h in hits] == [0.8, 0.6]
     store.delete(b, user_id=user)
     assert [h.item.id for h in search(topic, "dense")] == [a]
+    assert not search(topic, "bm25") and book("周") == [topic]
+    print("23 同查 B7，林的摘录是“迟迟不肯开始”，周的摘录是“拖延”")
     print("23 原句能搜到，BM25 查“拖延”为空。手设向量后火车晚点排第一，删后只剩目标段落")
 
 

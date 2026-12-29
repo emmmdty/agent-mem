@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 06:23 +0800，swarm/xhs，接 bdcd672。整批复核 02、06、07、19、20、23，改 6 篇和 19 张 SVG、发布稿、日历、README、VISUAL、调研笔记与系列脚本。内置 ImageGen 的 02 退款工单、20 去程票、23 书架无字插画转存 images/scenes/，嵌入封面。七张表格逐行对照实验，SVG 说明和图文对照逐行补表头。
+- 实验 XR-2050 后加英文句点搜空，换中文句号可命中。两路都取三条时，融合分数显示四位小数会掩盖名次差异。手排 XB、BX、BA 对照召回率与倒数排名。空库多加一道无证据的座位题，平均召回率从 1/2 升至 0.6667，注意 harness._mean 取四位小数。两个账号的 B7 各自返回不同摘录，未测试语义模型或近似索引。
+- 验证 复看六篇原图和 10 张新版缩图。系列目录 python3 -B scripts/make_cards.py 及 --check、TMPDIR=outputs python3 -B scripts/check_layout.py（144 图 1545 文本）、publish.py --png 和 --png --check（216 项）、unzip -tq 通过。根 PYTHONPATH 加载系列 outputs/libs 和根目录，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 434 passed，系列 Ruff 两项通过。tools/check_content.py 69 篇 616 引用 154 SVG 无错。main 72225f1 隔离快照与当前 24 篇复算 56 行一致，85 处指向外部目录的 43 个本地目标都在。
+- 下一步 整批复核 03、08、09、10、11、12 的时间线、关系和来源。视觉优先讲清日期、指向与缺边，保留本地实测边界。仅写 xiaohongshu、research、WORKBOARD-W4.md。无遗留实验，未发布、未 push，08:30 收尾、09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 06:15 +0800，swarm/xhs，接 6c86060。修复第 10、18 篇与 main 的接口冲突，修改复算脚本、两篇稿件、第 5 图各一张、PUBLISH.md 和 research 科普笔记。10 改为从教材数据集建时序库，按 m11 追来源。删原话后查当天与前一天分别为 0 和 1，清派生事实后均为 0。18 用 ToyModel.facts 手动改行，补西楼名单仍有东楼旧记录，另删旧行后东楼答不知道。未动模型权重。
 - 验证 通过 git archive 提取 main 72225f1 的 minimem 和章节脚本至本席 outputs 临时目录，两棵树的 check_examples.py 全 24 篇输出 52 行逐字节一致，83 处跨目录链接的 43 个目标均在 main。临时目录已清退。根 python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts/test_scales.py 为 422 passed。ruff check 和 format --check 通过，tools/check_content.py 69 篇 610 引用 154 SVG 0 错。
 - 导出 系列目录 make_cards.py 10 18、全量 --check、TMPDIR=outputs python3 -B scripts/check_layout.py 144 图 1497 文本、publish.py --png 和 --png --check 216 项均通过，已复看两张缩图。离线验证，未发布、未合并或 push，无遗留实验。
 - 下一步 按最新提醒整批推进。优先审校搜索与评测相关稿件的例子、术语、图文对照及版面，结合实际离线案例改图并整批验收。W4 限 xiaohongshu、research、WORKBOARD-W4.md，08:30 收尾、09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 06:14 +0800，swarm/xhs，接 c7327ee。接棒时工作树干净，无遗留实验。系列 scripts/make_cards.py 拦截分数越界、格式错误和宽度不足，scripts/check_examples.py 对照 05、10、15、17 的 12 行标签和实测计数。补 scripts/test_scales.py 与 xiaohongshu/README.md。未改图稿。
 - 验证 系列目录用 PYTHONPATH=outputs/libs:../.. 跑 python3 -B scripts/check_examples.py，24 篇 50 行。python3 -B -m pytest -p no:cacheprovider scripts/test_scales.py 通过 16 项，含 1/85 零宽、1/100 负宽、等比例错填、错标签。ruff check scripts、ruff format --check scripts、make_cards.py --check、publish.py --png --check 通过，144 张 SVG、216 个包内文件。TMPDIR 绝对路径太长导致 Chrome 套接字失败，改用 TMPDIR=outputs python3 -B scripts/check_layout.py 后 144 图 1497 文本通过。根 python3 -B tools/check_content.py 得 69 篇 610 引用 154 SVG 无错。

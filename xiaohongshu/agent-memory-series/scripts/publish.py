@@ -122,7 +122,9 @@ def export(series, check):
             "标题.txt": post["标题"],
             "正文.txt": caption(post),
             "图文对照.txt": "\n\n".join(
-                f"{i:02} {c.title.replace('<br>', '')}\n" + "\n".join(c.lines) + f"\n{c.note}"
+                f"{i:02} {c.title.replace('<br>', '')}\n"
+                + "\n".join(c.reading_lines())
+                + f"\n{c.note}"
                 for i, c in enumerate(cards, 1)
             ),
         }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>再删一条试试</title>
-<desc>删掉“火车晚点” → 再搜“拖延”，只剩目标段落。看另一个账号 → 那边有“拖延”原词，本人搜不到。换成共享服务后 → 另测并发时的等待和删除生效时间。这里只试了教材内存库，没跑近似索引</desc>
+<title>删一条，结果会变吗？</title>
+<desc>删掉“火车晚点” → 再用向量搜“拖延”，只剩目标段落。查另一个账号 → 同样的书号 B7，原文就是“拖延”。回到本人账号 → 用关键词搜“拖延”，仍然为空。这里只试了教材内存库，没跑近似索引</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   23   选型</text>
@@ -11,16 +11,16 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">再删一条试试</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">删一条，结果会变吗？</text>
 <rect x="70" y="374" width="940" height="213" rx="24" fill="#fbe6e1"/>
 <text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">删掉“火车晚点”</text>
-<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">再搜“拖延”，只剩目标段落</text>
+<text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">再用向量搜“拖延”，只剩目标段落</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">看另一个账号</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">那边有“拖延”原词，本人搜不到</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">查另一个账号</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">同样的书号 B7，原文就是“拖延”</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">换成共享服务后</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">另测并发时的等待和删除生效时间</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">回到本人账号</text>
+<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">用关键词搜“拖延”，仍然为空</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
 <text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">这里只试了教材内存库，没跑近似索引</text>
 </svg>

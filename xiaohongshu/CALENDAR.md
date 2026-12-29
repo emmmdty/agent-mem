@@ -7,7 +7,7 @@
 | 周次 | 本周问题 | 周一 | 周三 | 周五 |
 |---|---|---|---|---|
 | 1 | 先找到证据 | [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md) | [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md) | [03 下月才入职，今天在哪上班？](agent-memory-series/03-time.md) |
-| 2 | 追一条记录 | [04 改了取件点，为何还去旧柜？](agent-memory-series/04-lifecycle.md) | [05 同一句晚说一轮，怎么就忘了？](agent-memory-series/05-long-context.md) | [06 搜编号和搜意思，用同一招吗？](agent-memory-series/06-dense-bm25.md) |
+| 2 | 追一条记录 | [04 改了取件点，为何还去旧柜？](agent-memory-series/04-lifecycle.md) | [05 同一句晚说一轮，怎么就忘了？](agent-memory-series/05-long-context.md) | [06 工单号少一横，为什么搜不到？](agent-memory-series/06-dense-bm25.md) |
 | 3 | 排查搜索错误 | [07 两榜都排第二，合并却第一？](agent-memory-series/07-rrf-trap.md) | [08 只知道负责人，怎么查项目成果？](agent-memory-series/08-multihop-graph.md) | [09 两个小林，能合成一个人吗？](agent-memory-series/09-entity-resolution.md) |
 | 4 | 追查旧信息 | [10 查不到了，数据还在吗？](agent-memory-series/10-invalidation.md) | [11 “可能搬家”怎么变成了“已搬”？](agent-memory-series/11-provenance.md) | [12 新来一条笔记，旧笔记也要改？](agent-memory-series/12-agentic.md) |
 | 5 | 给记忆留位置 | [13 又说一次“少糖”，要再记一条吗？](agent-memory-series/13-extract-update.md) | [14 明天要交周报，什么该一直看见？](agent-memory-series/14-memory-tiers.md) | [15 越总结越短，项目号去哪了？](agent-memory-series/15-paging.md) |

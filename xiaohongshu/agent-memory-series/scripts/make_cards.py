@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from base64 import b64encode
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -30,6 +31,20 @@ class Card:
     lines: list[str]
     note: str
     icons: tuple[str, ...] = ()
+
+    def reading_lines(self) -> list[str]:
+        """纯文本没有列对齐，逐行补上表头，避免把相邻两格读作先后步骤。"""
+        if self.kind != "表格":
+            return self.lines
+        rows = [line.split(" → ") for line in self.lines]
+        for j, row in enumerate(rows, 1):
+            if len(row) != 3 or not all(s.strip() for s in row):
+                raise ValueError(f"{self.path.name} 表格第 {j} 行须有三列")
+        headers = rows[0]
+        return [
+            "，".join(f"{head} {cell}" for head, cell in zip(headers, row, strict=True))
+            for row in rows[1:]
+        ]
 
 
 def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
@@ -57,7 +72,7 @@ def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
             raise ValueError(f"{path.name} 图序有误 {link}")
         lines = diagram.split("<br>")
         icons = ()
-        if i == 1:
+        if i == 1 and kind == "封面":
             # “问·说过了”中的“问”只选择图标，读屏说明和发布文本只保留标签。
             parts = [line.partition("·") for line in lines]
             if any(not icon.strip() or not label.strip() for icon, _, label in parts):
@@ -65,7 +80,7 @@ def read_post(path: Path) -> tuple[dict[str, str], list[Card]]:
             icons = tuple(icon.strip() for icon, _, _ in parts)
             lines = [label.strip() for _, _, label in parts]
         cards.append(Card(target, kind, title, lines, note, icons))
-    if len(cards) != 6 or cards[0].kind != "封面" or cards[-1].kind != "清单":
+    if len(cards) != 6 or cards[0].kind not in ("封面", "插画封面") or cards[-1].kind != "清单":
         raise ValueError(f"{path.name} 需要封面、四张解说和清单")
     if cards[0].title.replace("<br>", "") != post["标题"] or cards[0].note != post["封面文案"]:
         raise ValueError(f"{path.name} 封面与标题或副题不一致")
@@ -90,7 +105,7 @@ class Art:
         self.parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="{FONT}" xml:lang="zh-CN" role="img">',
             "<title>" + escape(card.title.replace("<br>", "")) + "</title>",
-            "<desc>" + escape("。".join([*card.lines, card.note])) + "</desc>",
+            "<desc>" + escape("。".join([*card.reading_lines(), card.note])) + "</desc>",
         ]
         self.rect(0, 0, 1080, 1440, PAPER, 0)
 
@@ -122,12 +137,37 @@ class Art:
         for j in range(6):
             self.rect(72 + j * 158, 140, 146, 7, BLUE if j < i else "#cedaec", 3)
 
-    def cover(self):
+    def cover(self, n):
         a, b = self.card.title.split("<br>")
         self.text(70, 330, a, 104, 940, INK, 900)
         self.text(70, 470, b, 104, 940, TEXT, 900)
         self.text(73, 585, self.card.note, 49, 934, MUTED)
-        # 三个标签分别放在转折前、转折处和转折后。
+        if self.card.kind == "插画封面":
+            self.scene(n)
+        else:
+            self.steps()
+        self.text(72, 1330, "从零开始学 Agent 记忆", 38, 650, INK, 700)
+        self.text(1008, 1330, "向左滑动  →", 36, 300, TEXT, 700, "end")
+
+    def scene(self, n):
+        # 嵌入 JPEG，让离线预览、单独分享和 rsvg-convert 使用同一份图。
+        path = IMG / "scenes" / f"{n:02}.jpg"
+        data = path.read_bytes()
+        if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+            raise ValueError(f"封面插画需要完整的 JPEG：{path}")
+        self.parts.append(
+            '<image x="70" y="645" width="940" height="470" '
+            'xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'xlink:href="data:image/jpeg;base64,{b64encode(data).decode()}"/>'
+        )
+        self.rect(70, 1115, 940, 112, INK, 0)
+        for j, label in enumerate(self.card.lines):
+            x = 228 + j * 312
+            self.text(x, 1187, label, 48, 246, WHITE, 700, "middle")
+            if j:
+                self.text(x - 156, 1187, "→", 48, 60, "#99beff", 700, "middle")
+
+    def steps(self):
         self.rect(70, 695, 940, 513, INK, 40)
         self.line(215, 917, 865, 917, "#99beff", 7)
         for j, (icon, label) in enumerate(zip(self.card.icons, self.card.lines, strict=True)):
@@ -138,8 +178,6 @@ class Art:
             self.circle(x, 917, 102, BLUE if j == 1 else "#243f66")
             self.symbol(x, 917, icon)
             self.text(x, 1112, label, 50, 275, WHITE, 700, "middle")
-        self.text(72, 1330, "从零开始学 Agent 记忆", 38, 650, INK, 700)
-        self.text(1008, 1330, "向左滑动  →", 36, 300, TEXT, 700, "end")
 
     def symbol(self, x, y, icon):
         if icon == "查":
@@ -182,11 +220,23 @@ class Art:
         else:
             raise ValueError(icon)
 
+    def table(self, rows):
+        for j, row in enumerate(rows):
+            y = 366 + j * 190
+            fill = INK if j == 0 else PALE if j % 2 else WHITE
+            self.rect(70, y, 940, 174, fill, 18)
+            for k, value in enumerate(row):
+                x = 228 + k * 312
+                color = WHITE if j == 0 else TEXT if k == 0 else INK
+                self.text(x, y + 106, value, 52 if j == 0 else 60, 282, color, 700, "middle")
+
     def diagram(self):
         kind = self.card.kind
         rows = [s.split(" → ") for s in self.card.lines]
         self.text(70, 285, self.card.title, 73, 940, INK, 800)
-        if kind == "对照":
+        if kind == "表格":
+            self.table(rows)
+        elif kind == "对照":
             for j, (label, value, reason) in enumerate(rows):
                 y = 368 + j * 366
                 self.rect(70, y, 940, 332, PALE if j == 0 else "#e4eee9")
@@ -259,10 +309,10 @@ class Art:
 
     def render(self, n, i, topic):
         self.header(n, i, topic)
-        if len(self.card.lines) != (2 if self.card.kind == "对照" else 3):
+        if len(self.card.lines) != {"对照": 2, "表格": 4}.get(self.card.kind, 3):
             raise ValueError(self.card.path)
         if i == 1:
-            self.cover()
+            self.cover(n)
         else:
             self.diagram()
         return "\n".join([*self.parts, "</svg>", ""])

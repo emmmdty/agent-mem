@@ -35,7 +35,7 @@ PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24
 
 换成其他篇号可单独运行。第 03、08、09、10、11 篇需要教材的 `graph` 依赖。装好这些依赖的环境可运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py` 复算全部 24 篇。脚本只核对指定输入下的本机结果。手设向量、预设决策和事实表的模拟结果不能用来估计真实模型的表现。
 
-改过刻度图后，先运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py 05 10 15 17`。脚本会逐行核对稿件里的标签、分子和分母。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。
+改动数字后，先复算对应篇号。脚本会逐行核对第 05、10、15、17 篇的刻度，以及第 02、06、07、19、20、23 篇的表格。例如第 05 篇只试了两种顺序，写成 2/4 即使比例相同也会报错。制图命令另查刻度范围和色块宽度，不会重跑实验。装有 pytest 和 `graph` 依赖时，运行 `PYTHONPATH=../.. python3 -B -m pytest -q scripts` 可检查错填数字、列数和插画嵌入等情况。
 
 ## 导出发布包
 
@@ -53,7 +53,7 @@ python3 scripts/publish.py --png --check
 - 改稿只改对应的编号 Markdown 文件，再运行上面三条 Python 命令。只核对 SVG、日历和发布稿时可用 `python3 scripts/publish.py --check`。
 - 本机有 Chrome 或 Chromium 时，可另跑 `python3 scripts/check_layout.py`。它按稿件重新排版，测量各行宽度、画布边界和文字重叠。换字体后请重测，发布前仍需查看 PNG 缩图。
 - 解压 `outputs/agent-memory-series.zip`，按篇名打开文件夹。按 01 到 06 顺序发六张 1080 × 1440 PNG，复制 `标题.txt` 和 `正文.txt`。`图文对照.txt` 用于校对。导出目录和压缩包均不入库。
-- [图卡母版](agent-memory-series/images/) 共 144 张，封面图标和文字均由 SVG 绘制。[索引插画与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
+- [图卡母版](agent-memory-series/images/) 共 144 张。文字、表格和图标由 SVG 绘制，场景插画嵌入封面。表格的逐行说明会补上列名，可在包内的 `图文对照.txt` 校读。[插画来源与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
 
 ## 编辑核对
 
