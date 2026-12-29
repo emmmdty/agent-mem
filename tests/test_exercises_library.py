@@ -63,6 +63,14 @@ def test_run_all_keeps_offline_runner_contract():
         assert marker in source
 
 
+def test_answers_reference_existing_minimem_modules():
+    for answer in sorted(ROOT.glob("*/ANSWER.md")):
+        references = re.findall(r"`(minimem/[A-Za-z0-9_./-]+\.py)`", answer.read_text())
+        assert references, f"{answer.parent.name} ANSWER 缺少 minimem 实现对照"
+        for reference in references:
+            assert (ROOT.parent / reference).is_file(), f"{answer}: {reference} 不存在"
+
+
 def test_exercises_readme_relative_links_exist():
     readme = (ROOT / "README.md").read_text()
     links = re.findall(r"\]\((\.\./[^)]+)\)", readme)
