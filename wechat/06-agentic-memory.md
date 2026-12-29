@@ -57,6 +57,7 @@ Agentic memory 的想法是，在写入时先抽取候选事实，再拿候选�
 ```python
 VALID = {"ADD", "UPDATE", "NOOP", "DELETE"}
 
+
 def safe_decision(payload, new_text):
     if not isinstance(payload, dict):
         return {"action": "ADD", "content": new_text, "degraded": True}

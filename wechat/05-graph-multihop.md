@@ -127,7 +127,10 @@ def walk(graph, seeds, steps=3, damping=0.85):
 
 ```python
 memories = {
-    "m06": {"text": "我负责 XR-2049，这是一个反欺诈模型项目", "entities": ["XR-2049", "反欺诈模型"]},
+    "m06": {
+        "text": "我负责 XR-2049，这是一个反欺诈模型项目",
+        "entities": ["XR-2049", "反欺诈模型"],
+    },
     "m07": {"text": "XR-2049 上线后，人工复核量下降了约四成", "entities": ["XR-2049"]},
 }
 
@@ -135,6 +138,7 @@ by_entity = {}
 for mid, item in memories.items():
     for entity in item["entities"]:
         by_entity.setdefault(entity, set()).add(mid)
+
 
 def related(entity):
     return [memories[mid] for mid in by_entity.get(entity, set())]

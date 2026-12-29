@@ -10,6 +10,7 @@
 - [4. reflection 什么时候触发](#4-reflection-什么时候触发)
 - [5. 技能库的三个坑](#5-技能库的三个坑)
 - [6. 练习与延伸阅读](#6-练习与延伸阅读)
+- [7. 技能发布前的审核卡](#7-技能发布前的审核卡)
 
 ## 1. 事实和技能不是同一类记忆
 
@@ -61,11 +62,7 @@ source:
 
 ```python
 def should_reflect(run):
-    return (
-        run.succeeded and run.is_reusable
-        or run.failure_count >= 2
-        or run.user_corrected
-    )
+    return run.succeeded and run.is_reusable or run.failure_count >= 2 or run.user_corrected
 ```
 
 `is_reusable` 不能只由模型自评。应结合测试结果、用户反馈和任务范围。反思频率过高会产生大量低质量技能，过低又会错过稳定流程。每次反思都记录额外 token、耗时和最终采纳率，才能判断它是否值得。
@@ -114,10 +111,4 @@ python -m pytest -q
 
 技能库还应支持按版本检索。命中旧版本时，系统提示需要重新验证，不能静默套用过期命令。这个小约束通常比继续增加 embedding 维度更能减少误用。
 
-发布时把审核结果和验证日期一起保存。
-
-过期技能应降级为提示。
-
-读者可以先从一个小而明确的技能开始。
-
-验证通过后，再考虑让它进入自动调度路径。
+发布时把审核结果和验证日期一起保存。过期技能先降级为提示，不能自动执行。先从一个小而明确的技能开始，验证通过后再接入调度路径，并保留人工撤销入口。
