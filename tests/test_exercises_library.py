@@ -58,6 +58,14 @@ def test_new_scripts_declare_offline_mode():
             assert (directory / filename).read_text().splitlines()[0] == "# offline-ok"
 
 
+def test_solution_scripts_keep_run_problem_and_duration_metadata():
+    for solution in sorted(ROOT.glob("*/solution.py")):
+        tree = ast.parse(solution.read_text())
+        docstring = ast.get_docstring(tree) or ""
+        for marker in ("运行：", "问题：", "预计耗时："):
+            assert marker in docstring, f"{solution.parent.name} solution 缺少模块说明字段 {marker}"
+
+
 def test_run_all_keeps_offline_runner_contract():
     runner = ROOT / "run_all.py"
     source = runner.read_text()
