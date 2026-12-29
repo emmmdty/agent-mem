@@ -4,8 +4,8 @@
 
 - 本次轮换确认时间：2026-12-30 01:54（CST）
 - 时间：2026-12-30 01:54（CST）
-- 正在做什么：修复练习 10、11 的对象归属校验，并补充同值外部对象回归。
-- 已完成 + 关键证据：`LayeredStore.promote` 和 `SkillBook.record_use` 均按对象身份校验，避免外部同值对象被误接受。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 52 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `git diff --check` 通过。提交后工作树应保持干净。
+- 正在做什么：修复练习 01 的对象归属校验，并补充同值外部对象回归。
+- 已完成 + 关键证据：`MemoryStore.delete`、`LayeredStore.promote` 和 `SkillBook.record_use` 均按对象身份校验，避免外部同值对象被误接受。`python3 exercises/run_all.py` 实测 12/12 通过，`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 53 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `git diff --check` 通过。提交后工作树应保持干净。
 - 未决项：练习范围内无功能未决项。显式设置 `PYTHONPATH=.` 后，全仓测试仅在 `tests/test_base.py`、`tests/test_graph.py`、`tests/test_temporal.py` 收集阶段缺少 `networkx`。直接执行 `uv run pytest` 还会命中全局 pytest 入口，未把仓库根目录放入导入路径，不能作为依赖结论。未创建 schedule/定时任务，也未启动远端实验。
 - 明确下一步：继续只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，优先审计题目文档与统一入口的一致性。每个增量复跑练习测试并小步提交。
 

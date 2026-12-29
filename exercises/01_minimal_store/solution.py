@@ -41,4 +41,8 @@ class MemoryStore:
     def delete(self, memory: Memory, *, user_id: str) -> None:
         if memory.user_id != user_id:
             raise PermissionError("不能删除其他用户的记忆")
-        self._items.remove(memory)
+        for index, item in enumerate(self._items):
+            if item is memory:
+                del self._items[index]
+                return
+        raise ValueError("找不到这条记忆")
