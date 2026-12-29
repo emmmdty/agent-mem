@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 02:16 +0800，swarm/xhs，接 48e9852。收到监督轮换指令，已暂停新任务。仅补本交接，无未提交的代码或图稿改动。
+- 已核证据 接棒时 git 工作树干净。读取 main 的 db1ba41 快照，将 minimem 与 4 个直接调用的章节脚本复制到本席 outputs 下临时目录，搭配 W4 脚本和稿件离线复跑 24 篇。与当前分支的 50 行输出逐字节一致，83 处指向 W4 以外的本地引用均能在 main 树中找到。第 12 篇改写后单向链接、第 17 篇复盘窗口 2 条无产出和 3 条归零均未变。未合并其他分支，临时目录已清退。
+- 未决项 在内存里用 dataclasses.replace 替换第 05 篇第 4 图第一行的 0/2，Art.render 对 3/2、-1/2、1/0 均未报错，1/100 输出负宽度。未修改源文件。当前 05、10、15、17 四张刻度图尚未直接对照实验结果，现有复算只核代码。
+- 下一步 在系列 scripts/make_cards.py 的刻度分支检查分母为正、分子在 0 至分母之间、色块宽度为正。scripts/check_examples.py 将四组实测计数和稿件刻度逐行对照。复测前述反例及合法范围内误填，重跑全系列和发布校验。未创建 schedule 或定时任务，无待取消项，本席无在跑实验，未启动或终止任何远端任务，未 push。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 02:09 +0800，swarm/xhs，接 22deb52。更新 xiaohongshu/README.md 与系列 scripts/check_examples.py，支持指定一篇或多篇，原命令仍跑全套。01 和 24、19 和 20 已拆开，按需导入图模块。接棒后四批合计改 9 篇和 32 张图，24 篇均有可独立运行的离线样例。
 - 验证 系列目录 PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24 通过。逐篇用子进程核对，19 篇在无 networkx 环境通过，03、08、09、10、11 加载 outputs/libs 后通过，缺依赖时提示篇号。逐篇结果与全量一致，测试乱序、重复、错误篇号、-O。ruff check scripts、ruff format --check scripts、python3 -B scripts/publish.py --check 通过。根 python3 -B tools/check_content.py 为 69 篇 610 引用 154 SVG 0 错。
 - 产物 最近一次导出在 22deb52，后续只改复算入口和 README。outputs/agent-memory-series.zip 共 216 项，含 144 张 PNG，本地忽略未入库。全仓 406 测试及版面结果见下条。未跑真实 API、权重编辑、GPU 或远端任务，未发布、未 push，无在跑实验或定时任务。
 - 下一步 W4 图稿与离线样例已齐。合并教材改动后先在系列目录用 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py 重核，特别留意 12 的单向链接和 17 的复盘最少条数。若实现变动，先核实再改稿。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 02:08 +0800，swarm/xhs，接 a056a55。更新第 18、22、23 篇与 13 张 SVG、发布稿、scripts/check_examples.py。全系列 24 篇均有离线样例。
 - 实验 18 只用第 9 章 ToyModel 的事实表，两组都保留白鹭组在东楼的旧名单，未编辑模型权重。22 WriteFilter 放行商家原话和手填错误摘要，删原话后按来源另删摘要，保留本人确认的南门。23 BM25 搜“拖延”无结果，手设相似度 0.8 的干扰段排在 0.6 的目标段前面。未测语义模型、近似索引或外部服务。
