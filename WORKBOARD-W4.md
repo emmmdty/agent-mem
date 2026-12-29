@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 06:54 +0800（台北），W4 lead，swarm/xhs，接 c19d2ee。新增系列 scripts/check_main.py 和 test_check_main.py，xiaohongshu/README.md 补复核命令。接棒或主分支变化时从仓库根目录运行 `PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py`。它固定本地 main 提交号，检查外部目录文件路径，再将同一套 24 篇分别对工作树和临时教材副本复算，报告字节差异。无需切分支，不读别的工作树未提交修改。
+- 实测 main 72225f1，90 处跨目录引用，43 个目标均存在，64 行复算输出一致。系列目录相对 PYTHONPATH=outputs/libs:../.. 也通过。系列 Ruff 两项通过。根目录使用上述 PYTHONPATH，python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 491 passed。tools/check_content.py 为 69 篇、666 引用、154 SVG 无错。reader.py --check 24 题、publish.py --png --check 144 图及 216 项发布包通过。
+- 本轮另完成 5efb793 试读题表和 c19d2ee 离线试读页，浏览器验收见下条。无在跑进程、远端实验或定时任务。下一步 主分支若有变更，用新命令先定位差异。它只查文件存在和本机输出，涉及正文含义仍要按图核读。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
+
+## 试读页与前次验收
+
 - 2026-12-30 06:52 +0800，W4 lead，swarm/xhs，接 5efb793。已用 research/2026-12-xhs-science-writing.md 的同一张题表生成离线试读页。代码在 xiaohongshu/agent-memory-series/scripts/reader.py、reader.html、test_reader.py，命令见 xiaohongshu/README.md。成品是系列 outputs/reader.html，可单独复制，按约定忽略。与 216 项发布 ZIP 分开，未收集反馈或发布。
 - 验收 python3 -B xiaohongshu/agent-memory-series/scripts/reader.py 及 --check、publish.py --check、系列 Ruff 两项通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 487 passed。tools/check_content.py 检查 69 篇、666 引用、154 SVG 无错。用 Playwright 在 320、390、768、1200 宽度分别逐题核图、展开理由、翻页及查横向溢出，共 96 次通过。另验八周跳转、键盘、上一题与后退。Chrome 禁用域名解析后打开本地文件第 22 题。复看手机与桌面截图。临时预览和浏览器已关。
 - 下一步 main 仍为 72225f1，变动后需重跑两边的 24 篇输出和跨目录链接核对。试读题只改原调研表，换图先重建 SVG。Playwright CLI 不接受 file 协议，回环预览时 TMPDIR 用短路径。仅写 W4 范围，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
