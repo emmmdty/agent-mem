@@ -2,6 +2,10 @@
 
 ## 最新交接
 
+- 2026-12-30 06:52 +0800，W4 lead，swarm/xhs，接 5efb793。已用 research/2026-12-xhs-science-writing.md 的同一张题表生成离线试读页。代码在 xiaohongshu/agent-memory-series/scripts/reader.py、reader.html、test_reader.py，命令见 xiaohongshu/README.md。成品是系列 outputs/reader.html，可单独复制，按约定忽略。与 216 项发布 ZIP 分开，未收集反馈或发布。
+- 验收 python3 -B xiaohongshu/agent-memory-series/scripts/reader.py 及 --check、publish.py --check、系列 Ruff 两项通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 487 passed。tools/check_content.py 检查 69 篇、666 引用、154 SVG 无错。用 Playwright 在 320、390、768、1200 宽度分别逐题核图、展开理由、翻页及查横向溢出，共 96 次通过。另验八周跳转、键盘、上一题与后退。Chrome 禁用域名解析后打开本地文件第 22 题。复看手机与桌面截图。临时预览和浏览器已关。
+- 下一步 main 仍为 72225f1，变动后需重跑两边的 24 篇输出和跨目录链接核对。试读题只改原调研表，换图先重建 SVG。Playwright CLI 不接受 file 协议，回环预览时 TMPDIR 用短路径。仅写 W4 范围，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
+
 - 2026-12-30 06:49 +0800，W4 lead，swarm/xhs，接 b15a06e，main 仍为 72225f1。核对发现索引写三题，实际只有七题。现已在 research/2026-12-xhs-science-writing.md 补齐 24 篇看图试读题、理由和追问，每题直连一张图，更新 xiaohongshu/README.md。
 - 验收 用 make_cards.pages 对照 24 道题与对应篇号、图号和 SVG 文件名，逐题核对图意，系列 check_examples.py 复算通过。python3 -B tools/check_content.py 检查 69 篇、665 引用、154 SVG 无错。没有真实试读数据。下一步 从同一张题表生成本地离线看图页，分开题目和理由，保留发布包原结构。只写 W4 范围，不发布、不 push，08:30 收尾、09:00 前停。
 

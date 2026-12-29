@@ -28,6 +28,12 @@
 | 想给读书笔记加搜索 | [23 书架查找](agent-memory-series/23-no-vector-db.md) | 用两个账号分别搜同一书号，比较读回的摘录 |
 | 想跟着教材继续做 | [24 十章排错索引](agent-memory-series/24-book-summary.md) | 选一条错例，改一个条件再测 |
 
+## 看图试读
+
+从仓库根目录运行 `python3 -B xiaohongshu/agent-memory-series/scripts/reader.py`，用浏览器打开生成的 `xiaohongshu/agent-memory-series/outputs/reader.html`。24 道题用到的图卡都嵌在这份文件里，可单独复制到离线设备。每周三题，选周后逐题看图，先说出依据再展开“核对理由”。切换题目会收起答案。页面不记录作答。
+
+题目、理由和追问只改[试读题表](../research/2026-12-xhs-science-writing.md)。改图后先重建 SVG，再生成试读页。给上面的命令追加 `--check` 可检查文件是否同步。试读页单独生成，不放进发布压缩包。
+
 ## 按篇复算
 
 每篇末尾都能找到[离线复算脚本](agent-memory-series/scripts/check_examples.py)。先在仓库根目录打开教材的 Python 环境。第一次建议连跑第 01 和 24 篇，两题都从空库开始。
