@@ -1,5 +1,6 @@
 """练习库的结构回归，防止新题缺文件或总入口漏题。"""
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1] / "exercises"
@@ -51,3 +52,10 @@ def test_new_scripts_declare_offline_mode():
         directory = next(path for path in ROOT.iterdir() if path.name.startswith(starter.name))
         for filename in ("starter.py", "solution.py"):
             assert (directory / filename).read_text().splitlines()[0] == "# offline-ok"
+
+
+def test_exercises_readme_relative_links_exist():
+    readme = (ROOT / "README.md").read_text()
+    links = re.findall(r"\]\((\.\./[^)]+)\)", readme)
+    assert links
+    assert all((ROOT / link).resolve().exists() for link in links)
