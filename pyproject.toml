@@ -104,6 +104,7 @@ reportMissingImports = "warning"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 markers = [
     "slow: 需要下载模型或调用外部 API 的测试（CI 默认跳过）",
