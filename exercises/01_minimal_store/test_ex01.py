@@ -55,7 +55,17 @@ def test_delete_rejects_equal_memory_from_outside_store() -> None:
     assert store.search("同值内容", user_id="alice") == [stored]
 
 
+def test_search_rejects_negative_k() -> None:
+    try:
+        MemoryStore().search("内容", user_id="alice", k=-1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("k 不能为负")
+
+
 if __name__ == "__main__":
     test_crud_and_isolation()
     test_validation()
     test_delete_rejects_equal_memory_from_outside_store()
+    test_search_rejects_negative_k()

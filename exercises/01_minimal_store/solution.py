@@ -27,6 +27,8 @@ class MemoryStore:
     def search(self, query: str, *, user_id: str, k: int = 3) -> list[Memory]:
         if not user_id.strip():
             raise ValueError("user_id 不能为空")
+        if k < 0:
+            raise ValueError("k 不能为负")
         terms = query.lower().split()
         scored = []
         for order, item in enumerate(self._items):
