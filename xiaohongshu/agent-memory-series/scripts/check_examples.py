@@ -11,12 +11,47 @@ from runpy import run_path
 from minimem import BufferMemory, MemoryItem
 from minimem.graph import GraphMemory
 from minimem.temporal import TemporalGraphMemory
-from minimem.utils.bm25 import tokenize
+from minimem.utils.bm25 import BM25, tokenize
 from minimem.utils.embedding import get_embedder
 from minimem.utils.entities import RuleExtractor
-from minimem.vector import reciprocal_rank_fusion
+from minimem.vector import VectorMemory, reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
+
+
+def ticket_store(tickets, **options):
+    # 写入需要编码器。检索只开 BM25，哈希向量不参与排名。
+    store = VectorMemory(mode="bm25", embedder=get_embedder("fake"), **options)
+    store.add_many(tickets, user_id="林")
+    return store
+
+
+def tickets_found(store, query):
+    return [hit.content for hit in store.search(query, user_id="林", k=2)]
+
+
+def refunds():
+    pending, paid = "XR-2049 退款仍在审核", "XR-2050 退款已经到账"
+    query = "XR-2049 到账了吗？"
+    words = set(tokenize(query))
+    assert words.intersection(tokenize(pending)) == {"xr-2049"}
+    assert words.intersection(tokenize(paid)) == {"到", "账", "到账"}
+    for docs in ([pending, paid], [paid, pending]):
+        store = ticket_store(docs)
+        assert tickets_found(store, "XR-2049 的钱退了吗？") == [pending]
+        assert tickets_found(store, query) == [paid]
+        unfiltered = ticket_store(docs, bm25_floor_ratio=0)
+        assert tickets_found(unfiltered, query) == [paid, pending]
+    scores = BM25().fit([pending, paid]).score(query)
+    assert [round(float(s), 3) for s in scores] == [0.693, 2.079]
+    print(f"02 问到账，2049 得 {scores[0]:.3f}，2050 得 {scores[1]:.3f}。默认只留 2050")
+
+    unpaid = "XR-2049 退款尚未到账"
+    opposite = [unpaid, paid]
+    a, b = BM25().fit(opposite).score("到账")
+    assert a == b > 0
+    assert set(tickets_found(ticket_store(opposite), "到账")) == set(opposite)
+    print("02 只搜“到账”，“尚未到账”和“已经到账”同分。并列时不要求固定顺序")
 
 
 def day(month, date):
@@ -91,9 +126,22 @@ def window():
 
 
 def retrieval():
-    assert tokenize("XR-2049") == ["xr-2049"]
-    assert tokenize("XR 2049") == ["xr", "2049"]
-    print("06 连字符保留为一个词，空格切成两个")
+    assert tokenize("XR-2050") == ["xr-2050"]
+    assert tokenize("XR 2050") == ["xr", "2050"]
+    pending, returned = "XR-2049 退款仍在审核", "XR-2050 款项已返还"
+    query = "那笔钱退回来了吗？"
+    assert set(tokenize(query)).intersection(tokenize(pending)) == {"退"}
+    assert set(tokenize(query)).isdisjoint(tokenize(returned))
+    for docs in ([pending, returned], [returned, pending]):
+        store = ticket_store(docs)
+        assert tickets_found(store, "查 XR-2050") == [returned]
+        assert tickets_found(store, "查 XR 2050") == []
+        assert tickets_found(store, query) == [pending]
+        assert tickets_found(store, "XR-2050 " + query) == [returned, pending]
+    print("06 查 XR-2050 命中，横线换空格后为空。口语问法只命中 2049，补编号后 2050 排第一")
+
+
+def fusion():
     scores = reciprocal_rank_fusion({"dense": ["A", "B"], "bm25": ["C", "B"]})
     assert scores["A"] == scores["C"] == 1 / 61 < scores["B"] == 2 / 62
     print(f"07 A 与 C 各 {scores['A']:.4f}，B 得 {scores['B']:.4f}")
@@ -324,10 +372,12 @@ def isolation():
 
 
 if __name__ == "__main__":
+    refunds()
     employment()
     pickup()
     window()
     retrieval()
+    fusion()
     project_links()
     names()
     purge()

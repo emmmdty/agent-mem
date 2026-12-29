@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>按问题类型记分</title>
-<desc>精确查找 → 只改一位数字，看会不会串单。换一种问法 → 去掉原句关键词，再看漏几条。两路并用 → 多找回几条，多花多少时间？。固定返回条数，再比较各组结果</desc>
+<title>怎样再测语义向量？</title>
+<desc>先补线索 → 用日期或商品说清是哪一笔。固定条件 → 同一批工单，两路各取前两条。比较结果 → 哪一路找回了正确工单？又混进哪单？。本次只测了关键词检索</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   06   检索</text>
@@ -11,25 +11,25 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">按问题类型记分</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">怎样再测语义向量？</text>
 <rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="104" y="446" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 485 L138 502" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 502 L165 469" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
-<text x="222" y="463" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">精确查找</text>
-<text x="222" y="539" font-size="45" font-weight="500" text-anchor="start" fill="#102849">只改一位数字，看会不会串单</text>
+<text x="222" y="463" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">先补线索</text>
+<text x="222" y="539" font-size="45" font-weight="500" text-anchor="start" fill="#102849">用日期或商品说清是哪一笔</text>
 <rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="104" y="690" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 729 L138 746" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 746 L165 713" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
-<text x="222" y="707" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">换一种问法</text>
-<text x="222" y="783" font-size="45" font-weight="500" text-anchor="start" fill="#102849">去掉原句关键词，再看漏几条</text>
+<text x="222" y="707" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">固定条件</text>
+<text x="222" y="783" font-size="45" font-weight="500" text-anchor="start" fill="#102849">同一批工单，两路各取前两条</text>
 <rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="104" y="934" width="78" height="78" rx="16" fill="#e6efff"/>
 <path d="M121 973 L138 990" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
 <path d="M138 990 L165 957" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
-<text x="222" y="951" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">两路并用</text>
-<text x="222" y="1027" font-size="45" font-weight="500" text-anchor="start" fill="#102849">多找回几条，多花多少时间？</text>
+<text x="222" y="951" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">比较结果</text>
+<text x="222" y="1027" font-size="44" font-weight="500" text-anchor="start" fill="#102849">哪一路找回了正确工单？又混进哪单？</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">固定返回条数，再比较各组结果</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">本次只测了关键词检索</text>
 </svg>

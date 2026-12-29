@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:54 ，swarm/xhs，接 7e7556c。已更新 02、06 篇、11 张 SVG、PUBLISH.md 和 scripts/check_examples.py。接棒时无未提交改动。
+- 实验 同一账号两张退款单，VectorMemory 仅开 BM25，k=2，交换写入顺序结果一致。“XR-2049 的钱退了吗？”只返 2049；“XR-2049 到账了吗？”原分 0.693 对 2.079，默认只返 2050，取消相对门槛后 2049 排第二。只搜到账，尚未和已经同分。第 06 篇把 2050 改写成款项已返还，查询里去掉横线换空格后为空，口语问法只命中 2049 的“退”。未测语义向量或模型回答。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1500 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，12 张缩图复看。根 python3 -B tools/check_content.py 为 69 篇 597 引用 154 SVG 0 错，python3 -B -m pytest -p no:cacheprovider tests/test_vector.py tests/test_utils.py 通过 52 项。
+- 下一步 第 07 篇用第 02 篇的工单加退款到账通知模板，手设向量，实跑混合检索。已试每路 2 条时模板第一，3 条时两张工单同分领先。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 01:49 +08，swarm/xhs，接 cd23535。已更新 08、09 两篇、7 张 SVG、PUBLISH.md、README.md 和 scripts/check_examples.py。第 02 篇索引改成编号相邻，2049 和 2050 有两位不同。03、11 实验见下条。
 - 实验 教材 RuleExtractor 补入人名，GraphMemory 用 ppr 建图。去掉 P7 和汉字之间的空格后，验收单没有连上任何实体。负责和评审都抽成“相关”。两位林青共用姓名节点，E17 的别名小林另占一个节点。只测建图，未测搜索排名或真实回答。初探默认模式提示回退到假向量，最终脚本用纯图模式。无在跑实验、浏览器或定时任务，未 push。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1503 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，已复看 08、09 共 12 张缩图。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider -m 'not slow and not needs_gpu and not needs_api' 通过 406 项。git ls-files 选出 99 份 Python 文件，ruff check 与 format --check 通过。python3 -B tools/check_content.py 为 69 篇 596 引用 154 SVG 0 错。
 - 未决与下一步 第 02、06 篇核对退款问句和编号的实际 BM25 排名，注意区分虚构的错误榜单与程序输出、分词命中与否定词理解。仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停止，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 01:47 +08，swarm/xhs，接 d5d2bf2。接棒时工作树干净，无遗留实验，旧样本与 216 项发布包复核通过。
 - 已完成 第 03、11 篇换成可复算的离线实验，更新 11 张图、PUBLISH.md 和 scripts/check_examples.py。3 月 5 日的计划被按 30 天推到 4 月 4 日。补入 4 月 1 日的确认，1 日同时有两家、4 日出现两条长风。另建空库手动只写确认句，两个日期都只有一条长风。“可能搬去”未抽出居住地，“可能搬到”生成城东，按 source_episode 读回第二句，原话仍有“可能”。未改 minimem，未测真实模型。
