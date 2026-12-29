@@ -99,6 +99,60 @@ def reflection():
     print("17 重要性 3 + 5 + 2 达到 10，反思产物分数不累加")
 
 
+def evaluation():
+    from minimem.eval.dataset import MemoryRecord, Query
+    from minimem.eval.harness import EvalHarness
+    from minimem.eval.metrics import mrr, recall_at_k
+
+    # 手算题的榜单已给定，只测算分。检索器不会自行推导出这张榜单。
+    class FixedRanking(BufferMemory):
+        def _search(self, query, *, user_id, k, **kwargs):
+            hits = super()._search(query, user_id=user_id, k=3, **kwargs)
+            records = {h.item.metadata["rid"]: h for h in hits}
+            return [records[r] for r in ["X", "B"]][:k]
+
+    data = [
+        MemoryRecord("A", "小林负责 P7"),
+        MemoryRecord("B", "P7 交付对账工具"),
+        MemoryRecord("X", "别组的排期"),
+    ]
+    q = Query("1", "小林的项目交付了什么", "多跳", ["A", "B"], ["对账工具"])
+    result = EvalHarness(data, [q], k=2).run(lambda m: FixedRanking(meter=m), "单题")
+    assert result.answerable == 1 and result.recall == result.mrr == 0.5
+    assert recall_at_k(["B", "X"], q.gold, 2) == 0.5 and mrr(["B", "X"], q.gold) == 1
+    other = Query("2", "谁负责 P7", "直接检索", ["A"], ["小林"])
+    assert (
+        EvalHarness(data, [q, other], k=2).run(lambda m: FixedRanking(meter=m), "两题").mrr == 0.25
+    )
+    print("19 单题关键词命中，召回率和 RR 各 0.5，两题 MRR 0.25")
+    flight = MemoryRecord("T", "周一上海到成都，早上九点")
+    question = Query("3", "成都回上海几点", "拒答")
+    assert question.should_abstain
+    for records, rate in [([flight], 0), ([], 1)]:
+        result = EvalHarness(records, [question], k=1).run(lambda m: BufferMemory(meter=m), "去程")
+        assert result.abstain_rate == rate
+    print("20 只有去程时返回非空，空库时返回空，未测生成回复")
+
+
+def isolation():
+    from minimem.base import CrossUserAccessError
+
+    store = BufferMemory()
+    rid = store.add("取件点是东柜", user_id="A")
+    assert not store.search("取件点", user_id="B")
+    for action in (
+        lambda: store.update(rid, {"content": "西柜"}, user_id="B"),
+        lambda: store.delete(rid, user_id="B"),
+    ):
+        try:
+            action()
+        except CrossUserAccessError:
+            continue
+        raise AssertionError("越权改删没有被拒绝")
+    assert [i.content for i in store.all(user_id="A")] == ["取件点是东柜"]
+    print("21 B 搜索为空，跨账号改删均抛异常，A 的记录仍在")
+
+
 if __name__ == "__main__":
     pickup()
     window()
@@ -106,4 +160,6 @@ if __name__ == "__main__":
     purge()
     summary()
     reflection()
-    print("读法：只验证列出的原句可见性、排序和存储行为，未请求真实模型。")
+    evaluation()
+    isolation()
+    print("读法：只验证列出的本地样例，未请求真实模型。")

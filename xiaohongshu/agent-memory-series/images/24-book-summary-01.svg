@@ -1,6 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">封面</text><text x="110" y="430" class="title">一张图复盘 Agent 记忆十章</text><text x="110" y="570" class="body">从上下文到评测，记忆系统的完整路线</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">01/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>助手又答错了，该翻哪一章？</title>
+<desc>问·看错例。图·找环节。对·做复测。从一碗不要香菜的面，走回教材十章</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   24   路线</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">01  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="330" font-size="104" font-weight="900" text-anchor="start" fill="#102849">助手又答错了，</text>
+<text x="70" y="470" font-size="104" font-weight="900" text-anchor="start" fill="#184da7">该翻哪一章？</text>
+<text x="73" y="585" font-size="49" font-weight="500" text-anchor="start" fill="#465d78">从一碗不要香菜的面，走回教材十章</text>
+<rect x="70" y="695" width="940" height="513" rx="40" fill="#102849"/>
+<path d="M215 917 L865 917" stroke="#99beff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="225" cy="917" r="102" fill="#243f66"/>
+<rect x="165" y="869" width="120" height="90" rx="23" fill="#ffffff"/>
+<path d="M192 952v28l36 -28Z" fill="white"/>
+<circle cx="195" cy="914" r="7" fill="#102849"/>
+<circle cx="225" cy="914" r="7" fill="#102849"/>
+<circle cx="255" cy="914" r="7" fill="#102849"/>
+<text x="225" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">看错例</text>
+<path d="M364 899 L386 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M364 935 L386 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="540" cy="917" r="102" fill="#3f7ef0"/>
+<path d="M494 953 L540 876" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="494" cy="953" r="20" fill="#ffffff"/>
+<path d="M540 876 L588 953" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="540" cy="876" r="20" fill="#ffffff"/>
+<path d="M494 953 L588 953" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="494" cy="953" r="20" fill="#ffffff"/>
+<text x="540" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">找环节</text>
+<path d="M679 899 L701 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M679 935 L701 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="855" cy="917" r="102" fill="#243f66"/>
+<path d="M806 917 L841 952" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
+<path d="M841 952 L908 882" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
+<text x="855" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">做复测</text>
+<text x="72" y="1330" font-size="38" font-weight="700" text-anchor="start" fill="#102849">从零开始学 Agent 记忆</text>
+<text x="1008" y="1330" font-size="36" font-weight="700" text-anchor="end" fill="#184da7">向左滑动  →</text>
+</svg>
