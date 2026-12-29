@@ -1,19 +1,12 @@
-# 第 3 章：向量检索与混合检索
+# 第 3 章在仓库根目录运行，基础环境足够（python -m pip install -e .）。
+# 已用 uv 配好环境，可将 python 换成 uv run --no-sync python。
 #
-# 在仓库根目录执行：
-#   pip install -e ".[vector]"          # sentence-transformers + modelscope
-#   python -m minimem.utils.fetch_model # 从 ModelScope 下载句向量模型（国内推荐）
+# export AGENT_MEM_EMBED_MODEL=fake
+# python docs/chapter3/code/01_semantic_vs_literal.py  # 第三组重复哈希对照
+# python docs/chapter3/code/02_hybrid_search.py        # 试两种编号写法，核对融合排名
+# python docs/chapter3/code/03_granularity.py          # 比较限长前后能带入的证据
+# python docs/chapter3/code/04_scale_and_index.py      # 固定 fake，分开计时写入和查询
 #
-# 海外网络可用时的轻量替代（不需要 torch，安装体积约 100MB）：
-#   pip install -e ".[vector-onnx]"
-#
-# 完全离线时：export AGENT_MEM_EMBED_MODEL=fake
-#   —— 流程能跑通，但检索效果不具参考价值（实验一会告诉你差多少）
-#
-# 本章脚本：
-#   python docs/chapter3/code/01_semantic_vs_literal.py   # 语义 vs 字面 vs 哈希对照
-#   python docs/chapter3/code/02_hybrid_search.py         # dense/BM25/hybrid + RRF
-#   python docs/chapter3/code/03_granularity.py           # 一条记忆该多大
-#   python docs/chapter3/code/04_scale_and_index.py       # 规模、延迟与 ANN 的分界
-#
-# 前三个脚本各几秒；第四个要建 5 万条记忆的索引，约一分钟。
+# 前三个实验离线各几秒，第四个约一分钟。均无需 API Key。
+# 若要测真实语义效果，按 docs/学习与环境准备.md 配置 vector 或 vector-onnx。
+# 运行前三个脚本前将 fake 改为本地模型路径或对应模型名，检查输出是否仍为 fake。

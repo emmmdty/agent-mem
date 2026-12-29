@@ -1,33 +1,25 @@
 # offline-ok
-"""第 3 章实验二：为什么 2026 年了还要用 BM25。
+"""第 3 章实验二：同一个项目编号，少写一个连字符会怎样？
 
-    python docs/chapter3/code/02_hybrid_search.py
+    AGENT_MEM_EMBED_MODEL=fake python docs/chapter3/code/02_hybrid_search.py
 
-稠密向量有一个结构性的弱点：**它把「意思相近」压缩成了距离相近，
-于是「意思相近但不是同一个东西」也变得相近**。
-
-最典型的受害者是标识符。XR-2049 和 XR-2050 在语义上确实极其相似
-（都是项目代号、都是 XR 系列、只差一个数字），向量模型把它们编码到几乎同一个点，
-而这恰恰是用户最不希望被混淆的地方。
-
-BM25 反过来：它不懂任何语义，但它认得字符串。
-把两路都跑一遍再用 RRF 融合，就能同时拿到两边的长处。
+离线 CPU 约几秒。先看编号题，再在 MiniBench 上比较两路检索与融合排名。
 """
 
 from __future__ import annotations
 
 from minimem.base import MemoryItem
 from minimem.eval import CAPABILITIES, MINI_QUERIES, as_memory_items, mrr, recall_at_k
-from minimem.utils.embedding import get_embedder
+from minimem.utils.embedding import FakeEmbedder, get_embedder
 from minimem.utils.metering import Meter
-from minimem.vector import VectorMemory, reciprocal_rank_fusion
+from minimem.vector import VectorMemory
 
 USER = "u_bench"
 K = 5
 
 
-def make(embedder, mode):
-    store = VectorMemory(embedder=embedder, mode=mode, meter=Meter())
+def make(embedder, mode, *, floor=0.5):
+    store = VectorMemory(embedder=embedder, mode=mode, bm25_floor_ratio=floor, meter=Meter())
     store.add_many(as_memory_items(), user_id=USER)
     return store
 
@@ -51,7 +43,7 @@ def evaluate(store) -> tuple[float, float, dict[str, float]]:
 
 def show_confusion(embedder) -> None:
     """直接看向量空间里 XR-2049 和 XR-2050 有多近。"""
-    print("\n  向量空间里，这两个项目号有多像？")
+    print("\n  比较三条完整消息的余弦相似度")
     a = "我负责的项目代号是 XR-2049，是个反欺诈模型。"
     b = "另一个项目 XR-2050 是做小微企业评分的，不归我管。"
     c = "我们家的猫叫毛毛，今年三岁了。"
@@ -65,18 +57,11 @@ def show_confusion(embedder) -> None:
     print(f"\n    查询「{q}」对两条项目记忆的相似度：")
     print(f"      XR-2049 那条 = {float(sims[0]):.3f}")
     print(f"      XR-2050 那条 = {float(sims[1]):.3f}")
-    print(f"      差距只有 {abs(float(sims[0] - sims[1])):.3f}——排序稍有扰动就会颠倒。")
+    print(f"      前者减后者 = {float(sims[0] - sims[1]):+.3f}")
 
 
 def stress_test_identifiers(embedder) -> None:
-    """专有名词压力测试：一批只差数字的项目编号。
-
-    MiniBench 里只有两个相似编号，稠密向量还能勉强分开。
-    真实系统里往往有几十上百个同族标识符（工单号、SKU、合同编号），
-    那时稠密向量会彻底失效。这个子实验把那个场景造出来。
-    """
-    print("\n  专有名词压力测试：12 个只差数字的项目编号")
-
+    """保留库中的标准编号，只改查询里的写法。"""
     projects = [
         (f"XR-{2049 + i}", desc)
         for i, desc in enumerate(
@@ -100,78 +85,60 @@ def stress_test_identifiers(embedder) -> None:
         MemoryItem(f"项目 {code} 是做{desc}的。", metadata={"rid": code}) for code, desc in projects
     ]
 
-    print(f"  {'模式':<10}{'top-1 命中率':<16}{'说明'}")
-    print("  " + "-" * 56)
+    print(f"\n  编号题：{len(projects)} 个项目，统计第一名命中数")
+    print("  模式        原样查询    省略连字符    首个错例（查询 → 返回编号）")
     for mode in ("dense", "bm25", "hybrid"):
         store = VectorMemory(embedder=embedder, mode=mode, meter=Meter())
-        store.add_many(list(items), user_id="u_stress")
-        correct = 0
-        for code, _ in projects:
-            hits = store.search(f"{code} 是什么项目？", user_id="u_stress", k=1)
-            correct += bool(hits) and hits[0].item.metadata["rid"] == code
-        note = {
-            "dense": "语义上这 12 条几乎一样",
-            "bm25": "编号是精确 token，直接命中",
-            "hybrid": "BM25 把正确答案顶上来",
-        }[mode]
-        score = f"{correct}/{len(projects)}"
-        print(f"  {mode:<10}{score:<16}{note}")
+        store.add_many(items, user_id="u_stress")
+        counts = []
+        example = "无"
+        for omit in (False, True):
+            correct = 0
+            for code, _ in projects:
+                key = code.replace("-", "") if omit else code
+                hits = store.search(f"{key} 是什么项目？", user_id="u_stress", k=1)
+                found = hits[0].item.metadata["rid"] if hits else "无结果"
+                if found == code:
+                    correct += 1
+                elif example == "无":
+                    example = f"{key} → {found}"
+            counts.append(f"{correct}/{len(projects)}")
+        print(f"  {mode:<12}{counts[0]:<12}{counts[1]:<14}{example}")
 
 
-def show_rrf_detail(embedder) -> None:
-    """把一次融合的中间过程摊开看。"""
-    print("\n  一次 RRF 融合的中间过程（查询：XR-2050 归谁管？）")
-    query = "XR-2050 归谁管？"
-
-    dense = make(embedder, "dense")
-    bm25 = make(embedder, "bm25")
-
-    d_hits = dense.search(query, user_id=USER, k=5)
-    b_hits = bm25.search(query, user_id=USER, k=5)
-
-    print("\n    dense 通道排名：")
-    for i, h in enumerate(d_hits, 1):
-        print(f"      {i}. [{h.item.metadata['rid']}] {h.content[:30]}  ({h.score:.3f})")
-    print("    bm25 通道排名：")
-    for i, h in enumerate(b_hits, 1):
-        print(f"      {i}. [{h.item.metadata['rid']}] {h.content[:30]}  ({h.score:.3f})")
-
-    fused = reciprocal_rank_fusion(
-        {
-            "dense": [h.item.metadata["rid"] for h in d_hits],
-            "bm25": [h.item.metadata["rid"] for h in b_hits],
-        }
-    )
-    print("    RRF 融合后：")
-    for rid, score in sorted(fused.items(), key=lambda kv: -kv[1])[:5]:
-        print(f"      [{rid}] {score:.5f}")
+def show_rrf_detail(store: VectorMemory) -> None:
+    """从实际融合结果读出通道名次，保留未进入单路前五的候选。"""
+    q = next(q for q in MINI_QUERIES if q.qid == "q07")
+    print(f"\n  {q.text} 目标 {q.gold[0]}，横线表示该路没有投票。")
+    print("  融合名次  编号  dense    bm25    RRF      消息")
+    for rank, hit in enumerate(store.search(q.text, user_id=USER, k=K), 1):
+        d = hit.debug["dense_rank"] or "—"
+        b = hit.debug["bm25_rank"] or "—"
+        rid = hit.item.metadata["rid"]
+        print(f"  {rank:>4}      {rid}   {d:<9}{b:<8}{hit.score:.5f}  {hit.content}")
 
 
 def ablate_bm25_floor(embedder) -> None:
-    """消融：BM25 低分候选的门槛对融合结果的影响。"""
-    print("\n  消融：bm25_floor_ratio（丢弃得分低于本通道 top1 该比例的候选）")
-    print(f"  {'floor':<10}{'召回率@5':>12}{'MRR':>10}")
-    print("  " + "-" * 34)
+    """同一题跟踪目标名次，便于解释总分相同的情况。"""
+    q = next(q for q in MINI_QUERIES if q.qid == "q05")
+    print(f"\n  改变 BM25 相对门槛，跟踪「{q.text}」的证据 {q.gold[0]}")
+    print("  门槛    召回率@5    MRR@5    该题融合前五")
     for floor in (0.0, 0.1, 0.3, 0.5, 0.7):
-        store = VectorMemory(
-            embedder=embedder, mode="hybrid", bm25_floor_ratio=floor, meter=Meter()
-        )
-        store.add_many(as_memory_items(), user_id="u_ablate")
-        recalls, mrrs = [], []
-        for q in MINI_QUERIES:
-            rids = [h.item.metadata["rid"] for h in store.search(q.text, user_id="u_ablate", k=K)]
-            recalls.append(recall_at_k(rids, q.gold, K))
-            mrrs.append(mrr(rids, q.gold))
+        store = make(embedder, "hybrid", floor=floor)
+        recall, rr, _ = evaluate(store)
+        hits = store.search(q.text, user_id=USER, k=K)
+        ids = " ".join(h.item.metadata["rid"] for h in hits)
         mark = "  ← 默认" if floor == 0.5 else ""
-        print(
-            f"  {floor:<10}{sum(recalls) / len(recalls):>11.1%}{sum(mrrs) / len(mrrs):>10.3f}{mark}"
-        )
+        print(f"  {floor:<8}{recall:<12.1%}{rr:<9.3f}{ids}{mark}")
 
 
 def main() -> None:
     print("\n第 3 章实验二：dense / BM25 / hybrid")
     embedder = get_embedder()
-    print(f"句向量模型：{embedder.name}\n")
+    print(f"编码器：{embedder.name}")
+    if isinstance(embedder, FakeEmbedder):
+        print("  fake 用字符片段计算相似度，只能观察字面匹配与排名变化。")
+    stress_test_identifiers(embedder)
 
     show_confusion(embedder)
 
@@ -182,7 +149,7 @@ def main() -> None:
         latency = store._meter.summary(op="search")["latency_ms_mean"]  # noqa: SLF001
         runs.append((mode, recall, mrr_score, per_cap, latency))
 
-    print(f"\n  {'模式':<10}{'召回率@5':>12}{'MRR':>10}{'检索延迟(ms)':>16}")
+    print(f"\n  {'模式':<10}{'召回率@5':>12}{'MRR@5':>10}{'检索延迟(ms)':>16}")
     print("  " + "-" * 48)
     for mode, recall, mrr_score, _, latency in runs:
         print(f"  {mode:<10}{recall:>11.1%}{mrr_score:>10.3f}{latency:>16.2f}")
@@ -198,43 +165,21 @@ def main() -> None:
             cells += f"{v:>9.0%} " if v is not None else f"{'—':>10}"
         print(f"  {cap:<10}{cells}")
 
-    stress_test_identifiers(embedder)
-    show_rrf_detail(embedder)
+    show_rrf_detail(make(embedder, "hybrid"))
     ablate_bm25_floor(embedder)
 
-    dense_r, bm25_r, hybrid_r = (r for _, r, _, _, _ in runs)
-    print(
-        f"""
-  读法：
-
-  · **先说一个不漂亮的结果**：在 MiniBench 上，hybrid（{hybrid_r:.1%}）并没有赢过
-    纯 dense（{dense_r:.1%}）。原因很简单——这个数据集只有 30 条记忆、
-    两个相似编号，稠密向量还分得开。
-
-    这正是小基准的典型问题：**它测不出某个机制的价值，不等于那个机制没价值**。
-    很多论文和厂商报告里「我们的方法在 X 上提升了 Y%」，
-    如果 X 本身测不到关键差异，那个 Y 就没有意义。第 10 章展开。
-
-  · 所以要用压力测试补上：12 个只差数字的项目编号，
-    dense 的 top-1 命中率会掉到很低，而 BM25 几乎全中。
-    真实系统里工单号、SKU、合同编号成千上万，这才是常态。
-
-  · 两个项目号的记忆在向量空间里相似度 0.65，而它们与「猫」那条只有 0.30。
-    这不是模型的缺陷，**这就是语义相似度的定义**在这类文本上产生的结果。
-
-  · RRF 只用名次不用分数。若直接把余弦相似度和 BM25 得分加权相加，
-    你得先解决量纲问题（前者在 [-1,1]，后者可到几十且随语料变化），
-    而任何归一化都会引入新假设。名次是无量纲的——这是 RRF 的全部聪明之处。
-
-  · 但「只看名次」也带来一个真实的坑，见最后那组消融：
-    当查询里根本没有可匹配的关键词时，BM25 通道返回的少量噪声候选
-    依然会以「第 2 名」的身份拿到高权重，把 dense 通道真正相关的结果挤掉。
-    `bm25_floor_ratio` 就是为此存在的——它不是调优旋钮，是修 bug。
-
-  · 代价：hybrid 要跑两路检索、维护两套索引。延迟约为单路的 1.5~2 倍，
-    内存多一份倒排表。小规模上无所谓，千万级就是实打实的成本。
-"""
-    )
+    scores = {mode: (recall, rr) for mode, recall, rr, _, _ in runs}
+    recall, rr = scores["hybrid"]
+    print("\n  读法（差值按未舍入的分数计算，正数表示融合后更高，负数表示更低）")
+    for mode in ("dense", "bm25"):
+        r0, rr0 = scores[mode]
+        print(
+            f"  hybrid 减 {mode}：召回率 {(recall - r0) * 100:+.1f} 个百分点，MRR {rr - rr0:+.3f}"
+        )
+    print("  编号题只看第一名。若两次写法的结果不同，先核对分词和编号格式。")
+    print("  MiniBench 取前五，召回率看证据找全了多少，MRR 看第一条证据排多高。")
+    print("  空标注题的两项指标都记 1，无法据此判断系统会不会拒答。")
+    print("  门槛只过滤 BM25 的低分项。总分相同时也要看同一道题的前五名。")
 
 
 if __name__ == "__main__":
