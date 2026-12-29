@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 04:57（Asia/Taipei）
+- 正在做什么：核对离线实验数字与当前脚本输出，完成交接前的事实修订和发布版本同步。
+- 已完成+证据：`docs/chapter6/code/02_cost_and_failure.py` 实测输出为 30 次调用、4,744 个写入 token、约 1,105 次检索打平。`wechat/06-agentic-memory.md` 已将原先不一致的“约 1.1 万”改为当前脚本配置的实测值，提交 `3dc482a`；manifest 已在 `683b9e4` 更新，33 项哈希复核通过。`automations_peek` 返回 0 个 schedule，未创建或修改定时任务，也没有远端长跑实验需要处理。
+- 未决项：GPU 编辑实验、公众号后台上传、真实手机编辑器预览和评论区反馈仍需要相应环境或外部人工操作。
+- 下一步：暂停开启新任务，交接给下一席位时以当前提交和 manifest 为发布候选基线。
+
 - 本次轮换确认时间：2026-12-30 04:54（Asia/Taipei）
 - 正在做什么：完成脚本路径修订后的最终发布前回归。
 - 已完成+证据：16 篇正文的文件链接、目录锚点、一级标题和 fenced code 内脚本路径扫描均通过，`errors=0`。随后运行 `uv run ruff check .`、`uv run ruff format --check .` 和 `PYTHONPATH=. uv run --extra graph --extra dev pytest -q`，全部通过。当前工作树干净。
