@@ -2,6 +2,14 @@
 
 ## 最新交接
 
+- 本次轮换确认时间：2026-12-30 05:01（Asia/Taipei）
+- 正在做什么：接棒后复核发布候选、离线实验和可发布资源状态。
+- 已完成+证据：当前分支 `swarm/wechat`，HEAD 为 `44ea7f0`，复核前后工作树均干净。重新运行 `docs/chapter6/code/02_cost_and_failure.py`，得到 30 次调用、4,744 个写入 token、约 1,105 次检索打平；`docs/chapter9/code/02_why_editing_is_hard.py` 和 `exercises/run_all.py` 均通过。`uv run ruff check .`、`uv run ruff format --check .`、`PYTHONPATH=. uv run --extra graph --extra dev pytest -q` 均通过。16 篇正文的本地链接、Python 代码路径和一级标题扫描均为 0 个错误；6 个 PNG 和 6 个 SVG 均可读，PNG 与 SVG 尺寸为 1600×900；manifest 33 项哈希复核通过。
+- 实验边界：第 9 章 `03_minimal_edit.py` 的 RTX 4090 数据有历史提交 `e7024e8` 和正文 9.6 节作为仓库证据，本窗口未重跑 GPU；`01_model_edit.py` 仍未验证。未运行在线 API、远端长跑或公众号后台上传。
+- 未决项：公众号后台上传、真实手机编辑器预览和评论区反馈仍需人工环境。若要求当前窗口重新验证 GPU 编辑，需要 GPU 和模型环境。
+- 下一步：人工上传前继续使用 `wechat/PUBLISH_MANIFEST.md` 和 `wechat/PUBLISH_CHECKLIST.md`，完成手机预览后记录文章版本、图片和反馈。仓库侧暂无新的明确修改项。
+
+
 - 本次轮换确认时间：2026-12-30 04:59（Asia/Taipei）
 - 本次轮换确认时间：2026-12-30 04:57（Asia/Taipei）
 - 正在做什么：核对离线实验数字与当前脚本输出，完成交接前的事实修订和发布版本同步。
