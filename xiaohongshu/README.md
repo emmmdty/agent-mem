@@ -38,3 +38,7 @@ python3 scripts/publish.py --png --check
 - 解压 `outputs/agent-memory-series.zip`，按篇名打开文件夹。按 01 到 06 顺序发六张 1080 × 1440 PNG，复制 `标题.txt` 和 `正文.txt`。`图文对照.txt` 用于校对。导出目录和压缩包均不入库。
 - [图卡母版](agent-memory-series/images/) 共 144 张，封面图标和文字均由 SVG 绘制。[索引插画与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
 - 在装好教材基础和 graph 依赖的 Python 环境中，仍在上述目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py`。只验证所列离线例子，不能据此推断真实模型的回答质量。
+
+## 编辑核对
+
+[用第 10 篇逐图审稿](../research/2026-12-xhs-science-writing.md)附三道试读题和平台资料出处。[教材调研笔记](../research/2026-12-agent-memory-landscape.md)列出论文、产品版本与可复算的错例。发布时请主动说明 AI 参与创作，保留正文里对虚构场景、手算和离线实验的说明。

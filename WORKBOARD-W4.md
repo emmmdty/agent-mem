@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:37 +08，swarm/xhs。
+- 正在做与已完成 在 4ff06dd 上补 research/2026-12-xhs-science-writing.md，从第 10 篇的删后搜索错例逐张说明编辑取舍，附三道试读题。README 链接两份调研。已核对 2021 旧规范、2026 年媒体转述、果壳交流观察、CDC 和 W3C 指南。未实际发布或采集读者数据。
+- 验证 检查两份 research 笔记 25+6 条外链均带访问日期。python3 tools/check_content.py 为 69 篇 586 本地引用 154 SVG 0 错。python3 xiaohongshu/agent-memory-series/scripts/publish.py --check 通过。无在跑实验、定时或远端任务。
+- 下一步 测量 144 张图内文字边界；审查图文对照中的封面符号和实际内容，再复核事实和离线例子。W4 限 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停。
+
+## 前次记录
+
 - 时间 2026-12-30 01:36 +08，swarm/xhs。
 - 正在做与已完成 基于 7890ba2 复测第 05、10 篇。修复“搜索框空了”一处实测错误。用第 5 章样本搜“过敏”，k=3 删前删后都有三条，原记录编号退出结果，失效事实仍保留。新增语句改写实测，第 4 轮换成“花生我碰不得”，pinned 漏掉。复看第 10 篇第 2、6 图。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 scripts/make_cards.py、python3 scripts/publish.py --png 和 --png --check 均通过，ZIP 216 项。根 python3 tools/check_content.py 68 篇、577 引用、154 SVG、0 错。浏览器 w4read 已关，无在跑实验、定时任务或远端操作。
 - 下一步 撰写小红书科普调研。浏览器实读 https://www.xiaohongshu.com/crown/community/rules 显示 2021 年旧版，见 outputs/community.txt。已读 2026 澎湃、经济参考网转述和 W3C、CDC 图文指南，需明确区分平台和其他来源。做图内文字实际边界检测。W4 限 xiaohongshu、research、WORKBOARD-W4.md，08:30 开始收尾，09:00 前停。
-
-## 前次记录
 
 - 时间 2026-12-30 01:33 +08，swarm/xhs。
 - 已完成 接 76a1b82。改写 research/2026-12-agent-memory-landscape.md，校正 LongMemEval 署名、区分聊天基准修订和网页基准 V2、Du 综述初版和改题版、Mem0 论文的四动作与新版开源及托管差异；增补 RealMem 和 2026 评测审计。25 个外链均查阅原文并对照 URL、日期。check_examples.py 给第 19 篇增加四组固定榜单。
