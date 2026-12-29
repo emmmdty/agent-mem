@@ -2,6 +2,12 @@
 
 ## 最新交接
 
+- 2026-12-30 07:12 +0800（台北），W4 lead，swarm/xhs，接 e87e434。接棒时工作树干净。系列 scripts/check_main.py 新增可选 --since，附 test_check_main.py 和 xiaohongshu/README.md 说明。下次从根目录运行 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py --since 72225f1。比较本地已提交的教材版本，列出直接引用文件有变化的稿件与行号，仍需核读正文。无参数用法不变。
+- 实测 1125f16 到 72225f1 命中三份教材、六篇稿件。第 6 章改过渡句、附录 B 改节号，第 7 章的归档与摘要实验与 14、15 一致，六篇无需改稿。传 72225f1 无变化，传 db1ba41 能定位到调研笔记第 90 行，传全零提交号退出 2。系列 Ruff 两项、reader.py --check、publish.py --check 通过。根目录按上条 PYTHONPATH 跑 python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 505 passed。tools/check_content.py 69 篇、668 引用、154 SVG 无错。89 处引用、42 个目标，24 篇复算 65 行一致。
+- 未决与下一步 调研笔记第 99 行“用上文同一条复算命令”最近的命令只跑 20，不能复算 15。补可单独执行的命令，对齐 22 的误删对照并重跑文中各组命令。仅写 xiaohongshu、research 和本文件，未合并、发布或 push。08:30 收尾、09:00 前停，监督指令优先。
+
+## 封面手势
+
 - 2026-12-30 07:08 +0800（台北），W4 lead，swarm/xhs，接 faa966d。修改系列 scripts/make_cards.py 和 24 张封面 SVG，右下提示统一为“← 向左滑动”。逐张核对发布 PNG 的手势区，另按 git show HEAD 对比了改前的 SVG，24 张封面只改这一行，120 张内页逐字节不变。
 - 验收 系列目录 Ruff 两项、python3 -B scripts/make_cards.py 及 --check、TMPDIR=outputs python3 -B scripts/check_layout.py（144 图、1663 文本）、reader.py --check、publish.py --png 及 --png --check（216 项）、unzip -tq outputs/agent-memory-series.zip 全部通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 499 passed。tools/check_content.py 为 69 篇、668 引用、154 SVG 无错。check_main.py 对 main 72225f1 核查 89 处跨目录引用和 42 个目标，24 篇复算 65 行一致。
 - 发布包与大字版试读页分别在系列 outputs/agent-memory-series.zip 和 outputs/reader.html，按约定不提交。未验平台实际裁切或读者反馈。main 更新后重跑系列 scripts/check_main.py 并核读变化的章节。无遗留本席实验或定时任务，未合并、发布或 push。仅写 xiaohongshu、research 和本文件。08:30 收尾、09:00 前停，监督指令优先。

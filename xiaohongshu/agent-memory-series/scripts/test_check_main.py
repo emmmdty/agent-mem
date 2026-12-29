@@ -15,6 +15,39 @@ def test_missing_target_points_to_source_line():
         check_main.check_links(set())
 
 
+def test_review_lists_each_source_once_for_changed_chapter(monkeypatch, capsys):
+    chapter = Path("docs/chapter7/第七章 OS 式分层记忆与调度.md")
+    other = Path("minimem/layered.py")
+    links = {
+        chapter: ["14-memory-tiers.md:44", "15-paging.md:48", "15-paging.md:48"],
+        other: ["14-memory-tiers.md:44"],
+        Path("docs/old/unused.md"): ["unused.md:2"],
+    }
+
+    def git(*args):
+        assert args[args.index("--") - 2 :] == ("before", "after", "--", str(chapter), str(other))
+        assert "--literal-pathspecs" in args and "-z" in args
+        return f"{chapter}\0".encode()
+
+    monkeypatch.setattr(check_main, "git", git)
+    check_main.review_changes(links, "before", "after")
+    output = capsys.readouterr().out
+    assert str(chapter) in output and str(other) not in output
+    assert output.count("14-memory-tiers.md:44") == output.count("15-paging.md:48") == 1
+
+
+def test_no_direct_change(monkeypatch, capsys):
+    monkeypatch.setattr(check_main, "git", lambda *args: b"")
+    check_main.review_changes({Path("docs/README.md"): ["24-book-summary.md:42"]}, "abc1234", "def")
+    assert "直接引用的文件均未变化" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("bad", ["main", "--help", "aaa", "abc1..2345"])
+def test_since_requires_commit_number(bad):
+    with pytest.raises(check_main.argparse.ArgumentTypeError, match="本地提交号"):
+        check_main.commit_id(bad)
+
+
 def test_snapshot_uses_current_posts_and_only_active_python(monkeypatch, tmp_path):
     def git(*args):
         assert args[0] == "show"

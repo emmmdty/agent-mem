@@ -1,11 +1,13 @@
 # offline-ok
-"""python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py
+"""python3 -B xiaohongshu/agent-memory-series/scripts/check_main.py [--since 上次提交号]
 
 核对本地 main 的教材能否复现当前图卡、跨目录引用是否仍有效。
 需要 Git 和教材 graph 依赖。CPU 数秒，不切换工作树，不访问远端。
 """
 
+import argparse
 import os
+import re
 import subprocess
 import sys
 from difflib import unified_diff
@@ -32,7 +34,7 @@ def active(path):
 
 def check_links(files):
     references = run_path(str(REPO / "tools/check_content.py"))["references"]
-    links = []
+    links = {}
     missing = []
     for folder in (ROOT.parent, ROOT, REPO / "research"):
         for page in sorted(folder.glob("*.md")):
@@ -42,12 +44,48 @@ def check_links(files):
                 path = target.resolve().relative_to(REPO)
                 if not path.parts or path.parts[0] in {"xiaohongshu", "research"}:
                     continue
-                links.append(path)
+                source = f"{page.relative_to(REPO)}:{line}"
+                links.setdefault(path, []).append(source)
                 if path not in files:
-                    missing.append(f"{page.relative_to(REPO)}:{line} → {path}")
+                    missing.append(f"{source} → {path}")
     if missing:
         raise ValueError("main 缺少以下引用目标\n" + "\n".join(missing))
-    return len(links), len(set(links))
+    return links
+
+
+def commit_id(value):
+    if not re.fullmatch(r"[0-9a-fA-F]{4,64}", value):
+        raise argparse.ArgumentTypeError("请输入上次复核时打印的本地提交号")
+    try:
+        return git("rev-parse", "--verify", "--quiet", f"{value}^{{commit}}").decode().strip()
+    except subprocess.CalledProcessError as exc:
+        raise argparse.ArgumentTypeError(f"无法唯一定位本地提交 {value}") from exc
+
+
+def review_changes(links, base, revision):
+    targets = sorted(path for path in links if active(path))
+    if not targets:
+        return
+    changed = git(
+        "--literal-pathspecs",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        base,
+        revision,
+        "--",
+        *map(str, targets),
+    )
+    paths = {Path(s) for s in changed.decode().split("\0") if s}
+    if not paths:
+        print(f"相较 {base[:7]}，直接引用的文件均未变化。")
+        return
+    print(f"相较 {base[:7]}，有 {len(paths)} 个直接引用的文件变化，请按下列位置核读。")
+    for path in sorted(paths):
+        print(f"  {path}")
+        for source in dict.fromkeys(links[path]):
+            print(f"    {source}")
 
 
 def snapshot(folder, revision, files):
@@ -98,12 +136,20 @@ def compare(local, other, revision):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--since", type=commit_id, metavar="提交号", help="对比上次复核的教材版本")
+    args = parser.parse_args()
     revision = git("rev-parse", "--verify", "refs/heads/main^{commit}").decode().strip()
     files = {
         Path(p) for p in git("ls-tree", "-rz", "--name-only", revision).decode().split("\0") if p
     }
-    links, targets = check_links(files)
-    print(f"本地 main {revision[:7]}，{links} 处跨目录引用，{targets} 个目标均存在。", flush=True)
+    links = check_links(files)
+    count = sum(map(len, links.values()))
+    print(
+        f"本地 main {revision[:7]}，{count} 处跨目录引用，{len(links)} 个目标均存在。", flush=True
+    )
+    if args.since:
+        review_changes(links, args.since, revision)
     output = ROOT / "outputs"
     output.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=output) as tmp:
