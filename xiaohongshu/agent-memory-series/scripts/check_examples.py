@@ -102,14 +102,17 @@ def reflection():
 def evaluation():
     from minimem.eval.dataset import MemoryRecord, Query
     from minimem.eval.harness import EvalHarness
-    from minimem.eval.metrics import mrr, recall_at_k
 
     # 手算题的榜单已给定，只测算分。检索器不会自行推导出这张榜单。
     class FixedRanking(BufferMemory):
+        def __init__(self, meter, ranking):
+            super().__init__(meter=meter)
+            self.ranking = ranking
+
         def _search(self, query, *, user_id, k, **kwargs):
             hits = super()._search(query, user_id=user_id, k=3, **kwargs)
             records = {h.item.metadata["rid"]: h for h in hits}
-            return [records[r] for r in ["X", "B"]][:k]
+            return [records[r] for r in self.ranking[:k]]
 
     data = [
         MemoryRecord("A", "小林负责 P7"),
@@ -117,14 +120,22 @@ def evaluation():
         MemoryRecord("X", "别组的排期"),
     ]
     q = Query("1", "小林的项目交付了什么", "多跳", ["A", "B"], ["对账工具"])
-    result = EvalHarness(data, [q], k=2).run(lambda m: FixedRanking(meter=m), "单题")
-    assert result.answerable == 1 and result.recall == result.mrr == 0.5
-    assert recall_at_k(["B", "X"], q.gold, 2) == 0.5 and mrr(["B", "X"], q.gold) == 1
+
+    def score(ranking, questions):
+        return EvalHarness(data, questions, k=2).run(lambda m: FixedRanking(m, ranking), ranking)
+
+    for ranking, recall, rr, keyword in [
+        ("XB", 0.5, 0.5, 1),
+        ("BX", 0.5, 1, 1),
+        ("BA", 1, 1, 1),
+        ("AX", 0.5, 1, 0),
+    ]:
+        result = score(ranking, [q])
+        assert (result.recall, result.mrr, result.answerable) == (recall, rr, keyword), ranking
+        print(f"19 {ranking} 召回率 {recall}，RR {rr}，关键词命中 {keyword}")
     other = Query("2", "谁负责 P7", "直接检索", ["A"], ["小林"])
-    assert (
-        EvalHarness(data, [q, other], k=2).run(lambda m: FixedRanking(meter=m), "两题").mrr == 0.25
-    )
-    print("19 单题关键词命中，召回率和 RR 各 0.5，两题 MRR 0.25")
+    assert score("XB", [q, other]).mrr == 0.25
+    print("19 两题都返回 XB，MRR 0.25")
     flight = MemoryRecord("T", "周一上海到成都，早上九点")
     question = Query("3", "成都回上海几点", "拒答")
     assert question.should_abstain

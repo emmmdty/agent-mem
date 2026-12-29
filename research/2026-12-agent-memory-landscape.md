@@ -1,76 +1,79 @@
 # Agent 记忆资料调研与教材差距诊断
 
-> 访问日期：2026-12-29。本文只记录查到的资料和可核实的教学启示。论文数字保留原文语境，不跨论文横比。
+“P7 交付了对账工具。”这条记录能回答“P7 交付了什么”，却还答不了“小林的项目交付了什么”。缺的是“小林负责 P7”。给同一个搜索结果换个问题，就能看出**匹配答案里的词、凑齐证据、据此作答**要分开测。
 
-## 先给教材的结论
+本文用这类错例对照教材、论文和实现。📄 代表论文或预印本，🏢 代表维护方文档或仓库，🕐 提醒核对版本，⚠️ 标记结论的限制。链接后的日期为查阅日。文中的项目、工单和偏好均为教学例子，未调用外部模型或复跑公开榜单。
 
-1. **“记住”至少要拆成五类能力。** LongMemEval 将长期交互记忆拆成信息抽取、多会话推理、时间推理、知识更新和拒答。教材已有 MiniBench 和第 10 章评测框架，下一步应在入门练习中把这五类能力显式列成测试清单，而不是只测相似度召回。
-2. **分层记忆是读写协议，不是一个漂亮比喻。** MemGPT/Letta 的核心机制是把少量内容放在始终可见的记忆块，把大量内容放在需要工具调用才能取回的 archival memory，并允许 agent 修改块。教学时要画出“当前上下文、可检索存储、写入/换页调用”三条真实数据流。
-3. **图记忆的收益来自关系和时间，成本来自抽取与消歧。** Graphiti 记录事实生效/失效时间和系统学习/失效时间，Mem0 Graph Memory 通过实体节点连接跨会话事实。教材不应只展示图查询结果，还要展示错误实体合并、旧事实失效和异步写入的代价。
-4. **系统宣传数字不能替代本地评测。** Mem0、MemoryOS、A-MEM 等论文和项目都报告了自己的基准结果，但数据、模型、k 值、写入流程和评判方式不同。沿用本仓库“数字带来源、厂商自述显式标记、自己的实验单列”的规则，正文只引用机制和可复现实验。
-5. **初学者入口应从“一个事实的完整生命周期”开始。** 最小闭环是 `add → search → 读入上下文 → update/delete → audit`。先让读者在纯 Python 存储中跑通，再解释 embedding、BM25、图、时间轴和 agentic update。
+## 出题之前，先确定记忆要帮谁做什么
 
-## 资料卡
-
-### 评测
-
-- **LongMemEval**，Zhang et al., arXiv:2410.10813（2024）。论文介绍五类长期记忆能力，并把索引、检索、阅读阶段的设计选择放在同一框架中。
-  - 来源：[arXiv 摘要](https://arxiv.org/abs/2410.10813)
-  - 教材用法：第 10 章增加“按能力分类的小评测集”说明，练习要求至少包含更新和拒答。
-- **LoCoMo**，Maharana et al., ACL 2024。数据包含最多约 32 个会话，论文摘要给出平均约 600 turns、16K tokens 的对话规模，并评估问答、事件摘要和多模态对话生成。
-  - 来源：[ACL Anthology PDF](https://aclanthology.org/2024.acl-long.747.pdf)
-  - 教材用法：把它作为公开基准案例，明确说明公开 benchmark 与本地小数据集的互补关系。
-
-### 记忆分类与操作
-
-- **Rethinking Memory in AI**，Du et al., arXiv:2505.00675（2025）。以 representation 和 atomic operations 重新组织长期记忆、长上下文、参数修改和多源记忆。
-  - 来源：[arXiv 摘要](https://arxiv.org/abs/2505.00675)
-  - 教材用法：维持本书“表征 × 操作 × 载体”的三轴框架，并把 `encoding / consolidation / indexing / retrieval / updating / forgetting / compression / reflection` 做成初学者术语卡。
-
-### 分层与可编辑记忆
-
-- **MemGPT**，Packer et al., arXiv:2310.08560（2023）。提出 virtual context management，用分页式机制在固定上下文与外部存储之间移动信息。
-  - 来源：[arXiv 摘要](https://arxiv.org/abs/2310.08560)
-- **Letta memory blocks**。官方文档区分始终在上下文中的 memory blocks 与需工具检索的 archival memory。block 有 value 和 description，agent 可以读写，多个 agent 也可共享。
-  - 来源：[Memory blocks](https://docs.letta.com/v1-sdk/memory/memory-blocks)、[Archival memory](https://docs.letta.com/v1-sdk/memory/archival-memory)、[Context hierarchy](https://docs.letta.com/v1-sdk/memory/context-hierarchy)
-  - 教材用法：第 7 章用“可见块/按需取回/换页”三个可观察动作替代笼统的“像操作系统一样”。
-- **LangMem**。官方文档提供结构化 profile、collection、memory manager 和后台 reflection executor。
-  - 来源：[概念指南](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/)、[Memory API](https://langchain-ai.github.io/langmem/reference/memory/)
-  - 教材用法：在生态附录中作为“结构化 schema + 后台抽取”的实例，不把 API 当成教材主线。
-
-### Agentic / 图 / 时间
-
-- **A-MEM**，Xu et al., NeurIPS 2025。论文描述基于 Zettelkasten 的 agentic memory，新增记忆时生成结构化笔记、建立链接，并可能更新已有记忆的上下文属性。
-  - 来源：[NeurIPS 2025 页面](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html)、[arXiv](https://arxiv.org/abs/2502.12110)
-  - 教材用法：第 6 章明确“自动组织 = 抽取 + 链接 + 更新决策”，并讨论启发式触发与写入成本。
-- **Graphiti / Zep**。官方文档将 Graphiti 定义为增量更新的 temporal knowledge graph。边上记录事实何时生效、失效，以及系统何时学习到和判定失效。
-  - 来源：[Graphiti 入门](https://help.getzep.com/graphiti/getting-started/welcome)、[Zep Graphiti](https://www.getzep.com/platform/graphiti/)
-  - 教材用法：第 5 章继续用双时间轴示例，补充 provenance 和旧事实失效的可视化。
-- **Mem0**。论文将系统描述为从对话中抽取、巩固和检索显著信息。官方文档说明默认保存抽取后的记忆而非逐字 transcript，并提供可选 Graph Memory。
-  - 来源：[论文](https://arxiv.org/abs/2504.19413)、[工作原理](https://github.com/mem0ai/mem0/blob/main/docs/core-concepts/how-it-works.mdx)、[Graph Memory](https://github.com/fenmo-ai/mem0/blob/main/docs/platform/features/graph-memory.mdx)
-  - 教材用法：用来对照“抽取式记忆”和“原文日志”，同时提醒更新/删除必须是显式操作。
-- **MemoryOS**。项目仓库和论文将其描述为包含 Storage、Updating、Retrieval、Generation 的分层记忆操作系统。
-  - 来源：[项目仓库](https://github.com/BAI-LAB/MemoryOS)、[论文](https://arxiv.org/abs/2506.06326)
-  - 教材用法：与 MemOS 分开写，避免名字相近造成概念混淆。
-- **MemOS**。论文提出 MemCube 作为统一封装，用于跟踪、融合和迁移异构记忆。
-  - 来源：[论文](https://arxiv.org/abs/2505.22101)
-  - 教材用法：只解释 MemCube 的数据封装与 provenance 机制，不把“memory OS”当成性能结论。
-- **Cognee**。官方文档把 Add、Cognify、Search、Memify 等步骤和图、向量、关系存储组合成可查询记忆管线。
-  - 来源：[官方介绍](https://docs.cognee.ai/getting-started/introduction)、[FAQ](https://www.cognee.ai/faq)
-  - 教材用法：作为“显式数据管线”案例，强调部署形态和可删除性。
-
-## 差距诊断与改进动作
-
-| 差距 | 证据 | 改进动作 |
+| 读者的问题 | 原文和所测能力 | 教材中可以复用的对照 |
 |---|---|---|
-| 零基础读者缺少全书路线图 | 现有章节偏工程参考，术语密度高 | 在 `docs/README.md` 增加 30 分钟成功路径、章节依赖图、无 API 运行方式 |
-| 练习入口不够集中 | 代码分散在章节目录，难以自测 | 新建 `exercises/`，每题配 starter、断言测试、参考答案和难度 |
-| 公开系统更新很快 | 附录已有 2026-07 更新政策 | 增加本次调研笔记，引用访问日期，避免写死价格和 star 数 |
-| 图卡内容尚未独立交付 | `IMAGE_PROMPTS.md` 主要是提示词，未形成发布稿 | 新建 `xiaohongshu/`，先写目录/日历，再生成 SVG/HTML 卡片 |
-| 长文形态缺失 | 当前主体是 docsify 章节 | 新建 `wechat/`，从“记忆到底是什么”整合第一篇深度文 |
+| 客服能否记住多次聊天中的变更？ | 📄 Wu 等，[LongMemEval](https://arxiv.org/abs/2410.10813)（2026-12-30）。信息抽取、跨会话推理、时间推理、知识更新、拒答。论文分别考察索引、检索和阅读。 | 保留去程，问返程。先记下检索返回哪些行，再看回答有没有编造时间。见[第 20 篇](../xiaohongshu/agent-memory-series/20-abstention.md)。 |
+| 聊了几个月，还能串起一个人的经历吗？ | 📄 Maharana 等，[LoCoMo](https://aclanthology.org/2024.acl-long.747/)（2026-12-30）。原文报告平均约 600 轮、16K token，最多 32 个会话，涉及问答、事件摘要和多模态对话生成。 | 先问某日做了什么，再要求按时间写出整段经过。答对单个日期不代表摘要没有漏事。 |
+| 项目改期后，还会照旧计划办事吗？ | 📄 Bian 等，[RealMem](https://arxiv.org/abs/2601.06966)（2026-12-30）。用合成流程模拟跨会话项目进展，跟踪状态和日程。 | 先约周三验收，再改到周五。周四问“现在逾期了吗”。分别检查旧安排、新日期和判断依据。⚠️ 模拟的项目对话不能代表线上用户行为。 |
+| 助手能否从操作经历里学会下一次怎么办？ | 📄 Wu 等，[LongMemEval-V2](https://arxiv.org/html/2605.12493v1)（2026-12-30）。从网页操作轨迹收集证据，考查静态信息、动态状态、工作流、环境陷阱和问题前提。 | [第 16 篇](../xiaohongshu/agent-memory-series/16-skill-memory.md)把“编号列保留前导零”换成“件数列要加总”，检查旧步骤的适用条件。 |
 
-## 不确定性与限制
+⚠️ LongMemEval 的 arXiv 修订版 `2410.10813v2` 仍在测聊天助手。名字带 V2 的网页任务有独立编号 `2605.12493`。引用时同时给标题和编号，不能把两者的得分连成一条进步曲线。
 
-- 本笔记没有把不同论文的 benchmark 数字放在同一排行榜中。模型、数据、写入处理、检索 k 值和评判方式不同，直接比较会误导初学者。
-- 官方文档说明的是当前产品机制，不能证明它在所有数据集上更准确或更便宜。
-- 截至访问日，框架 API、模型名和托管服务形态仍会变化，教材应优先解释稳定机制，具体 API 链接只作为延伸阅读。
+### 一次评测审计，为什么要留下原本就答对的题
+
+📄 Chanhnourack 的[长期记忆评测审计，修订版](https://arxiv.org/html/2609.38021v2)（2026-12-30）报告了两种不同的变化。
+
+- **答案没变，评分变了。** 作者把同一批答案再交给裁判，3 道题的判定翻转。要查这种变化，固定生成结果，保留每次的评分模板和逐题标签。
+- **增加复核，原本正确的答案也可能变错。** 文中的复核器修对了 3 题，同时改错了 11 题。只回放先前失败的题，就看不到后者。应在同一批题中分别数出错转对、对转错、一直对和一直错。
+
+⚠️ 作者说明开发用过全部题目，没有另留未参与调试的测试集。上述数字只描述该报告中的流程。若改了分块、检索和阅读模型，即使总分上升，也无法借此估计单独改分块的收益。
+
+### 在本地拆开看分数
+
+[第 19 篇](../xiaohongshu/agent-memory-series/19-metrics.md)用开头的项目题。A 是负责人，B 是交付物，X 是别组排期。标准证据为 A 和 B，答案关键词为“对账工具”。下表的名次由人给定。
+
+| 返回顺序 | 前两条的召回率 | 第一条相关结果的倒数排名 | 命中关键词 | 能否连起负责人和交付物 |
+|---|---|---|---|---|
+| X、B | 1/2 | 1/2 | 是 | 缺 A |
+| B、X | 1/2 | 1 | 是 | 缺 A |
+| B、A | 2/2 | 1 | 是 | 两条齐全，仍需检查回答 |
+| A、X | 1/2 | 1 | 否 | 缺 B |
+
+前两行表明排序可以变好，缺失的证据依旧缺失。第三、四行的首条都相关，但第四行缺少交付物，关键词也没命中。另出一道本来有答案、前两名全错的题，和首行取平均，MRR 为 0.25。
+
+在仓库根目录、已装教材基础和 graph 依赖的环境中运行以下命令。
+
+```bash
+PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py
+```
+
+本机离线用上述四组顺序核对了[算分样例](../xiaohongshu/agent-memory-series/scripts/check_examples.py)和[评测实现](../minimem/eval/harness.py)。非拒答题命中任一关键词就计入可答率。拒答题看检索结果是否为空。去程例子只存了一条记录，问返程仍能拿到去程。程序没有生成回复，无法判断助手最后会不会拒答。
+
+## 对照实现，哪些做法可以搬进练习
+
+### 一条记录怎么写，谁可以改
+
+- 📄 Du 等的综述有两个题名。[初版](https://arxiv.org/abs/2505.00675v1)（2026-12-30）对应第 1 章引用的 *Rethinking Memory in AI*。[修订版](https://arxiv.org/abs/2505.00675)（2026-12-30）题名为 *Rethinking Memory in LLM based Agents*，把巩固、更新、索引、遗忘、检索、压缩列为六种操作。教材另问“存在哪种载体上”，便于追查删除后还剩哪些副本。
+- 📄 Xu 等的 [A-MEM 会议论文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html)（2026-12-30）及[预印本](https://arxiv.org/abs/2502.12110)（2026-12-30）描述了生成带上下文和标签的笔记、关联旧笔记、更新旧笔记属性的过程。[第 12 篇](../xiaohongshu/agent-memory-series/12-agentic.md)特意安排同名不同编号的项目。可分别检查连错了哪一条、由此改了哪些旧笔记、撤回来源后还剩什么。
+- 📄 Zep 的[时序图论文](https://arxiv.org/html/2501.13956v1)（2026-12-30）区分事件时间和入库时间。🏢 [Graphiti 入门](https://help.getzep.com/graphiti/getting-started/welcome)（2026-12-30）介绍逐批接收新材料，[维护方的时间线示例](https://www.getzep.com/platform/graphiti/)（2026-12-30）保留已失效的旧任职关系。追问“当时在哪工作”和“系统当时知道什么”需要两种时间条件。清除个人记录还要另查原文、事实和摘要，见[第 10 篇](../xiaohongshu/agent-memory-series/10-invalidation.md)。
+
+### Mem0 的四个动作，在哪个版本里看
+
+| 查什么 | 对应来源 | 教学边界 |
+|---|---|---|
+| 为什么要先找旧值？ | 📄 Chhikara 等，[Mem0 论文初版的更新阶段](https://arxiv.org/html/2504.19413v1)（2026-12-30）。把候选事实与召回的旧记录一起交给模型，从 ADD、UPDATE、DELETE、NOOP 中选操作。 | [第 13 篇](../xiaohongshu/agent-memory-series/13-extract-update.md)用“以后少糖”和“这杯少糖”讲决策范围。教材模拟器只演示分支。 |
+| 为什么新版示例看不到 UPDATE 事件？ | 🏢 🕐 [开源版迁移说明](https://docs.mem0.ai/migration/oss-v2-to-v3)（2026-12-30）写明新版抽取为单次 ADD，移除了开源版原先的外部图存储集成。 | `add()` 返回哪些事件与是否能显式修改某条记录是两个问题。查调用时先记下安装版本。 |
+| 托管版也要自己接图存储吗？ | 🏢 🕐 [平台版迁移说明](https://docs.mem0.ai/migration/platform-v2-to-v3)（2026-12-30）把图记忆列为自动内建能力。 | 别把旧开源版的图配置复制给托管版。两页都是维护方说明，本次没有部署或测速。 |
+
+### 窗口里的材料从哪里来
+
+| 来源 | 机制 | 练习中要留下的证据 |
+|---|---|---|
+| 📄 Packer 等，[MemGPT](https://arxiv.org/abs/2310.08560)（2026-12-30） | 在有限上下文与外部存储之间移动材料 | 记录换出前的原件编号，以及下一次能否找回。 |
+| 🏢 Letta [记忆块](https://docs.letta.com/v1-sdk/memory/memory-blocks)（2026-12-30）、[归档](https://docs.letta.com/v1-sdk/memory/archival-memory)（2026-12-30）、[上下文层次](https://docs.letta.com/v1-sdk/memory/context-hierarchy)（2026-12-30） | 记忆块常驻，归档要按需调用工具查询 | 让助手写周报，分别记录默认可见的要求、查询参数和取回的验收单。 |
+| 🏢 LangMem [概念指南](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/)（2026-12-30）、[Memory API](https://langchain-ai.github.io/langmem/reference/memory/)（2026-12-30） | 可维护一份档案或一组记录，API 示例还展示后台处理 | 先读刚提交的偏好，再等后台任务结束后读。若两次不同，查写入完成时间。 |
+| 🏢 Cognee [操作入口](https://docs.cognee.ai/getting-started/introduction)（2026-12-30） | 提供 Add、Cognify、Search、Memify 等分步操作，也有较高层的接口 | 把上传成功、处理完成、首次搜到分别计时。 |
+| 📄 Kang 等，[MemoryOS](https://arxiv.org/abs/2506.06326)（2026-12-30）及 🏢 [项目仓库](https://github.com/BAI-LAB/MemoryOS)（2026-12-30） | 短期、中期、长期个人记忆之间按策略更新 | 问一条消息何时进入下一层，能否从摘要查回原话。 |
+| 📄 Li 等，[MemOS](https://arxiv.org/abs/2505.22101)（2026-12-30） | 用 MemCube 统一描述、追踪和迁移多种记忆 | 问迁移时保留了哪些来源信息。与上一行名字相似，论文和设计各自独立。 |
+
+## 复核教材的入口
+
+- 第一次跑代码可从[入门路线](../docs/入门路线.md)和[离线练习](../exercises/README.md)开始。看懂存取后，试着撤回一条记录，再换账号查一遍。
+- 讲方案时可用[连载日历](../xiaohongshu/CALENDAR.md)找错例，或从[公众号长文](../wechat/README.md)展开。论文讲设计，维护方文档解释各自版本，教材输出只对应本地输入和实现。
+- 比较系统前至少对齐题目版本、入库单元、可见范围、返回条数与字数预算、回答模型和评分规则。拿不到逐题证据时，把差异留作待核问题。

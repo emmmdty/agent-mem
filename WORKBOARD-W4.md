@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:33 +08，swarm/xhs。
+- 已完成 接 76a1b82。改写 research/2026-12-agent-memory-landscape.md，校正 LongMemEval 署名、区分聊天基准修订和网页基准 V2、Du 综述初版和改题版、Mem0 论文的四动作与新版开源及托管差异；增补 RealMem 和 2026 评测审计。25 个外链均查阅原文并对照 URL、日期。check_examples.py 给第 19 篇增加四组固定榜单。
+- 验证 系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py 实测 XB、BX、BA、AX 的（召回，RR，关键词）分别为 (0.5,0.5,1)、(0.5,1,1)、(1,1,1)、(0.5,1,0)。两题 MRR 0.25。ruff check scripts 和 ruff format --check scripts 通过，publish.py --check 通过，根 python3 tools/check_content.py 为 68 篇 577 本地引用 154 SVG 0 错。无真实 API、GPU 或远端实验。
+- 下一步 核实小红书科普写法一手资料；官方社区页本次网页工具直开报错，不引用营销文章。补版面边界检查、审查原稿和离线复算一致性。W4 仅限 xiaohongshu、research、WORKBOARD-W4.md；08:30 收尾，09:00 前停，监督交接优先。
+
+## 前次记录
+
 - 时间 2026-12-30 01:30 +08，swarm/xhs。
 - 正在做与已完成 从 e974020 接棒。核实本席为 swarm-xhs 的 lead，08:30 开始收尾，09:00 前停。仅写 xiaohongshu、research、WORKBOARD-W4.md。补齐 README 的三篇实题、按问题找图、导出与复算入口，封面为纯 SVG。已看完 outputs/sheet-0.jpg 至 sheet-5.jpg 的 144 张缩图（228×304），未见明显压字和裁切。
 - 验证 系列目录 python3 scripts/make_cards.py、python3 scripts/publish.py --check、python3 scripts/publish.py --png --check 通过，压缩包 216 项。identify 确认 144 张 1080×1440。PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py 通过。根目录 python3 tools/check_content.py 得 68 篇、565 本地引用、154 SVG、0 错。无本席遗留实验、远端或定时任务。
 - 未决与下一步 已用 agentctl search 找到线索。核对 research 里的 LongMemEval 作者、Mem0 文档版本与图功能，补 2026 评测审计、小红书写法原文；不以搜索摘要作结论。
-
-## 前次记录
 
 - 本次轮换确认时间 2026-12-30 01:28:17 +08。
 - 时间 2026-12-30 01:26 +08，swarm/xhs。
