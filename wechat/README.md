@@ -29,7 +29,7 @@
 
 - 文章中的图片优先复用 `../xiaohongshu/agent-memory-series/images/`。新专题的 1600×900 PNG 落在 `wechat/images/`，正文引用相对路径，发布到公众号时直接上传对应文件。
 - SVG 和 PNG 以无字或少字概念图为主，正文承担完整解释，避免图片与文章出现两套事实。
-- 复制到公众号编辑器时，先粘贴标题和正文，再按图片引用顺序插入对应图卡。代码块建议使用等宽字体，表格过宽时改成项目符号。完整操作清单见 [16-publishing-checklist.md](16-publishing-checklist.md)。
+- 复制到公众号编辑器时，先粘贴标题和正文，再按图片引用顺序插入对应图卡。代码块建议使用等宽字体，表格过宽时改成项目符号。完整操作清单见 [16-publishing-checklist.md](16-publishing-checklist.md) 和可直接复制的 [PUBLISH_CHECKLIST.md](PUBLISH_CHECKLIST.md)。
 - GitHub 阅读入口是本目录的 Markdown 文件。仓库主页可从 [README.md](../README.md) 进入教材、练习与研究资料。
 
 ## 发布前检查
