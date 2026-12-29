@@ -1,14 +1,16 @@
 # offline-ok
 """第 8 章实验二：反思与技能库。
 
-    python docs/chapter8/code/02_reflection_and_skills.py
+    AGENT_MEM_EMBED_MODEL=fake python docs/chapter8/code/02_reflection_and_skills.py
+
+离线约 1 秒。把反思窗口从 12 条扩大到 14 条，哪条结论才有了足够的证据？
 
 两个机制：
 
   **反思**：累积重要性越过阈值时，让 LLM 从近期记忆归纳出更高层的洞察。
   **技能库**：把成功的执行轨迹归纳成带触发条件和参数槽的可复用流程。
 
-本脚本用 ScriptedLLM 模拟这两次调用（离线可跑）。**它模拟的是格式和用量，
+本脚本用 ScriptedLLM 模拟打分、反思和技能归纳（离线可跑）。**它模拟的是格式和用量，
 不是 LLM 的判断力**——真实模型归纳出的洞察质量差别很大，而这一章的
 结论恰恰依赖那个判断力。正文会明确指出哪些结论换真模型会变。
 """
@@ -33,21 +35,23 @@ def make_llm(meter: Meter) -> ScriptedLLM:
 
     # importance：按关键词给分，模拟一个「和规则版差不多」的模型
     def importance(prompt: str) -> str:
+        # 评分说明里也有「过敏史」，只在待评分的记忆里匹配。
+        _, marker, text = prompt.partition("\n记忆：")
+        if not marker:
+            raise ValueError("找不到打分输入，请检查 IMPORTANCE_PROMPT")
         high = ("过敏", "离职", "入职", "搬家", "我叫")
         mid = ("喜欢", "尽量", "麻烦", "习惯", "负责")
-        score = 9 if any(w in prompt for w in high) else 5 if any(w in prompt for w in mid) else 2
+        score = 9 if any(w in text for w in high) else 5 if any(w in text for w in mid) else 2
         return json.dumps({"score": score, "reason": "模拟打分"}, ensure_ascii=False)
 
-    # reflection：从记忆里综合出偏好类洞察
+    # 只演示一条归纳规则。三条偏好缺任意一条，就不生成这条综合结论。
     def reflect(prompt: str) -> str:
+        records = prompt.partition("\n记忆：\n")[2].splitlines()
+        required = ("开会尽量安排在下午", "文档麻烦发 Markdown", "邮件我基本不看，有事直接发消息")
         insights = []
-        if "下午" in prompt and "邮件" in prompt:
+        if all(any(phrase in line for line in records) for phrase in required):
             insights.append("沟通偏好：会议排下午、用消息而非邮件、文档要 Markdown")
-        if "离职" in prompt or "入职" in prompt:
-            insights.append("正处于职业变动期：已从原东家离职，下月入职新公司")
-        if "毛毛" in prompt or "猫" in prompt:
-            insights.append("养了一只叫毛毛的猫，最近在关注它的健康")
-        return json.dumps({"insights": insights[:3]}, ensure_ascii=False)
+        return json.dumps({"insights": insights}, ensure_ascii=False)
 
     # 技能归纳
     def distill(prompt: str) -> str:
@@ -77,33 +81,42 @@ def part1_reflection(embedder) -> None:
     print("\n  第一部分：反思")
     print("  " + "-" * 66)
 
-    meter = Meter()
-    store = SkillMemory(llm=make_llm(meter), embedder=embedder, reflect_threshold=40, meter=meter)
-    store.add_many(as_memory_items(), user_id=USER)
+    for window in (12, 14):
+        meter = Meter()
+        store = SkillMemory(
+            llm=make_llm(meter),
+            embedder=embedder,
+            reflect_threshold=40,
+            max_reflect_window=window,
+            meter=meter,
+        )
+        store.add_many(as_memory_items(), user_id=USER)
+        items = store.all(user_id=USER)
+        before = meter.summary()
+        print(f"\n    窗口 {window} 条，写入 {len(items)} 条后：{store.stats(user_id=USER)}")
+        print(f"    累积重要性已达阈值？{store.should_reflect(user_id=USER)}")
+        for item in items:
+            if item.metadata["rid"] in ("m11", "m27"):
+                print(f"    打分 {item.metadata['importance']}：{item.content}")
 
-    print(f"\n    写入 30 条记忆后：{store.stats(user_id=USER)}")
-    print(f"    累积重要性已达阈值？{store.should_reflect(user_id=USER)}")
+        # 本例只写入普通消息，窗口按写入顺序取末尾若干条。
+        recent = items[-window:]
+        print("    窗口内的偏好证据：")
+        for item in recent:
+            if item.metadata["rid"] in ("m17", "m18", "m19"):
+                print(f"      {item.metadata['rid']} {item.content}")
 
-    insights = store.maybe_reflect(user_id=USER)
-    print(f"\n    反思产出 {len(insights)} 条洞察：")
-    for item in insights:
-        print(f"      · {item.content}")
-
-    s = meter.summary()
-    print(
-        f"""
-    这一轮的账：{s["llm_calls"]} 次 LLM 调用，{s["tokens_total"]} token。
-    其中绝大部分是 importance 打分（每条记忆一次），反思本身只有 1 次。
-
-    **但反思那一次是重操作**：它要把最近十几条记忆全塞进 prompt。
-    真实场景里一次反思几千 token 很常见，而 importance 打分每次只有一两百。
-
-    触发条件是 `reflect_threshold`——一个**纯启发式**的阈值。
-    调它等于调「多久花一次这个钱」。所有已发表系统都是这么做的：
-    定时、计数、或者阈值。**没有哪个系统真的实现了「自发反思」。**
-    这和第 1 章批评「巩固并不自动」是同一个问题换了个位置。
-"""
-    )
+        insights = store.maybe_reflect(user_id=USER)
+        after = meter.summary()
+        print(f"    反思产出 {len(insights)} 条洞察")
+        for item in insights:
+            print(f"      · {item.content}")
+        print(
+            f"    模拟打分 {before['llm_calls']} 次，{before['tokens_total']} token。"
+            f"反思 {after['llm_calls'] - before['llm_calls']} 次，"
+            f"{after['tokens_total'] - before['tokens_total']} token。"
+        )
+        print(f"    调用后累积重要性：{store.stats(user_id=USER)['累积重要性']}")
 
 
 def part2_skills(embedder) -> None:
@@ -168,25 +181,15 @@ def part2_skills(embedder) -> None:
 
 
 def part3_caveat() -> None:
-    print("\n  第三部分：关于这些数字的免责说明")
-    print("  " + "-" * 66)
     print(
         """
-    本脚本的 LLM 是**模拟的**。它按预设返回格式正确的洞察和流程，
-    不会归纳错、不会漏、不会返回非法 JSON。
+  读法：
 
-    换成真实模型后，**下面这些会变**：
-
-      · 反思质量。模拟器输出的「洞察」是我手写的；真实模型可能
-        综合得更好，也可能只是把几条记忆复述一遍——**后者很常见**，
-        而复述型洞察会污染记忆库（占地方、被检索、还显得像新知识）。
-      · 技能归纳的泛化程度。哪些值该抽成参数、哪些该保留，
-        是个需要判断力的问题，模拟器给不了。
-      · 失败率。真实调用会超时、会返回非法 JSON、会拒答。
-        第 6 章讨论过这类失败的代价——它们会**固化进记忆**。
-
-    **不变的是成本结构**：importance 每条一次、反思每轮一次且很贵、
-    技能归纳每次一次。这部分结论可以直接带走。
+    · 两轮独立写入同一批消息，打分只看消息内容。检查过敏记录和午餐闲聊是否同分。
+    · 达到阈值只决定是否尝试反思。12 条窗口缺会议与文档偏好，14 条才集齐三条。
+      这里用预设规则检查证据，无法证明真实模型会正确归纳。
+    · 分开看每轮打分与反思的模拟用量。即使没有产出洞察，反思调用也消耗 token。
+    · 技能匹配只说明找到了模板。没有连接数据库，也没有测量 SQL 性能。
 """
     )
 

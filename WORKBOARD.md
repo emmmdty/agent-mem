@@ -5,11 +5,12 @@
 
 ## 最新交接
 
-- **时间**：2026-12-30 00:52 CST（台北）
+- **时间**：2026-12-30 00:56 CST（台北）
 - **本席范围**：lead 在 main，只编辑 docs/ 和本交接区。台北 08:30 开始收尾，09:00 前停止，优先于监督器和 AGENTS.md 旧截止。其余分支留待统一合并，不 push。
-- **已完成及证据**：接棒起点 8683c4f。本批校准前言、环境准备、学习方法和入门路线，入门断言直接加载 starter，未完成时确实失败，替换为 solution 后三条通过。修复日夜主题标题、字数与代码配色。Playwright + Chrome 复查 19 页 × 1440/390px × 明暗两种主题，正文无横溢，20 处 Mermaid 均能渲染，未发现请求错误。预览和浏览器已关闭。
+- **已完成及证据**：接棒起点 8683c4f。53bd72f 校准前言、环境准备、学习方法和入门路线，入门断言直接加载 starter，未完成时确实失败，替换为 solution 后三条通过。修复日夜主题标题、字数与代码配色。Playwright + Chrome 复查 19 页 × 1440/390px × 明暗两种主题，正文无横溢，20 处 Mermaid 均能渲染，未发现请求错误。预览和浏览器已关闭。
 - **验证**：23 个 offline-ok 脚本、ch01–10 非交互课程通过，临时屏蔽可选扩展导入后，图与时间两章以外的 18 个脚本也通过。uv run --no-sync python -m pytest -o addopts='' -q 为 408 passed。Ruff check、format --check 通过。tools/check_content.py 为 65 篇、140 本地引用、154 SVG，错误 0。均为本机离线 CPU，未重装依赖、未跑真实模型、API 或 GPU，未验证外链。
-- **未决与下一步**：本席正核对脚本输出。docs/chapter8/code/01_importance.py 已在工作树中改为按当前配置解读，尚未随本批提交。继续核对 02_reflection_and_skills.py 和第 8 章正文。旧模拟器对完整提示词匹配，导致每条都打 9 分。旧窗口只含 m19–m30 却归纳出 m17、m18 的偏好。接着逐章查静态解读，完成离线复验。
+- **第 8 章增量**：docs/chapter8/ 两个脚本与正文已校准。规则打分开关的 fake 总召回 32.6%→50.7%，多跳 0%→0%，列出同题前五条。修复模拟器把评分说明里的「过敏史」算进每条消息的问题。12 条窗口缺两条偏好证据，14 条才集齐。两窗口及分别去掉 m17/m18/m19 的 3 个反例均通过。30 次打分约 4327 token，反思一次 290/346 token。重跑两脚本、ch08、Ruff、pytest 408、内容检查与 19 页明暗双宽度预览均通过。
+- **未决与下一步**：用户刚明确要求在 docs/ 内持续产出到 08:30 收尾提示，额度耗尽待监督唤醒，不因阶段完成停下。接下来核对第 3 章 02_hybrid_search、03_granularity 等脚本实测与解读，复查第 5、9、10 章及各章 requirements。minimem/learn/lessons/ch08.py 仍有原打分与反思成本说法，留给集成者，本席不改。按批本地提交并刷新本区。
 - **关键路径与踩坑**：置 AGENT_MEM_EMBED_MODEL=fake、OPENAI_API_KEY 为空、AGENT_MEM_LEARN_DIR 指向 docs/outputs/lead/learn。用 uv run --no-sync python -m pytest，直接 pytest 入口指向仓库搬迁前的解释器，导入失败。临时结果在 docs/outputs/lead/，勿提交。无待停实验、远端任务或本席创建的 schedule。
 
 ## 总体规划看板
