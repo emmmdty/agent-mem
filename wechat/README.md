@@ -1,7 +1,57 @@
-# 公众号 / GitHub 长文
+# 公众号 / GitHub 长文系列
 
-这里放把多篇图卡整合成一篇的长文，正文保持 Markdown，可直接复制到公众号编辑器或在 GitHub 阅读。配图复用 `xiaohongshu/agent-memory-series/images/`，避免同一知识块出现两套事实。
+这组文章把教材和小红书图卡整理成适合公众号编辑器与 GitHub 阅读的长文。正文以 Markdown 为主，代码示例优先使用仓库内离线脚本，不把未运行的 API、GPU 或厂商数字写成已验证结果。
 
-## 已完成
+## 推荐发布顺序
 
-- [Agent 记忆到底是什么？从一条事实的生命周期讲起](01-agent-memory-basics.md)
+先发布生命周期和检索基础，再按“关系 → 自组织 → 调度 → 技能 → 参数 → 评测”推进。每篇可以独立阅读，文末链接回教材章节和练习。
+
+| 顺序 | 文件 | 主题 | 教材对应 | 配图 |
+| ---: | --- | --- | --- | --- |
+| 01 | [Agent 记忆到底是什么？](01-agent-memory-basics.md) | 记忆生命周期 | 第 1、3、5、10 章 | `01-*`、`03-*` |
+| 02 | [检索到了，就等于记住了吗？](02-retrieval.md) | dense、BM25、混合检索 | 第 3 章 | `02-*` |
+| 03 | [“我现在在哪工作？”](03-temporal.md) | 两条时间轴 | 第 5 章 | `03-*` |
+| 04 | [一条记忆的完整生命周期](04-lifecycle.md) | add/search/update/delete | 第 1、10 章 | `04-*` |
+| 05 | [多跳问题为什么需要关系图](05-graph-multihop.md) | 图记忆与实体消歧 | 第 4 章 | `08-*`、`09-*` |
+| 06 | [Agentic memory 到底自动了什么](06-agentic-memory.md) | extract-update 与成本 | 第 6 章 | `12-*`、`13-*` |
+| 07 | [分层记忆不是删除](07-memory-tiers.md) | core / recall / archival | 第 7 章 | `14-*`、`15-*` |
+| 08 | [一次成功经验怎样变成技能](08-skill-memory.md) | 技能记忆与反思 | 第 8 章 | `16-*`、`17-*` |
+| 09 | [参数化记忆和外部记忆的边界](09-parametric-memory.md) | 权重编辑与持续学习 | 第 9 章 | `18-*` |
+| 10 | [记忆系统怎样验收](10-evaluation-security.md) | 指标、拒答与安全 | 第 10 章 | `19-*`、`20-*`、`21-*`、`22-*` |
+
+## 图文发布说明
+
+- 文章中的图片路径复用 `../xiaohongshu/agent-memory-series/images/`，发布到公众号时可批量导出 SVG 为 PNG 后上传。
+- SVG 以无字或少字概念图为主，正文承担完整解释，避免图片与文章出现两套事实。
+- 复制到公众号编辑器时，先粘贴标题和正文，再按图片引用顺序插入对应图卡。代码块建议使用等宽字体，表格过宽时改成项目符号。
+- GitHub 阅读入口是本目录的 Markdown 文件。仓库主页可从 [README.md](../README.md) 进入教材、练习与研究资料。
+
+## 发布前检查
+
+```bash
+# 检查 Markdown 图片和相对链接的目标是否存在
+python tools/check_links.py
+# 仓库级静态检查
+uv run ruff check .
+uv run pytest -q
+```
+
+`tools/check_links.py` 可能会检查整个仓库。若只检查本系列，可用下面的离线脚本扫描本文引用的本地路径：
+
+```bash
+python - <<'PY'
+from pathlib import Path
+import re
+root = Path('.')
+for path in sorted(Path('wechat').glob('*.md')):
+    text = path.read_text()
+    for target in re.findall(r'!?\[[^]]*\]\(([^)]+)\)', text):
+        if target.startswith(('http://', 'https://', '#')):
+            continue
+        target = target.split('#', 1)[0]
+        if target and not (path.parent / target).exists():
+            print(f'{path}: missing {target}')
+PY
+```
+
+所有第三方数字都应在发布前核对原文和访问日期。文章里的离线实验只代表仓库当前配置，不能直接比较不同论文、厂商或模型的结果。

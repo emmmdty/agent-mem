@@ -71,3 +71,33 @@ uv run python -m pytest -q
 - LongMemEval，[arXiv:2410.10813](https://arxiv.org/abs/2410.10813)
 - Rethinking Memory in AI，[arXiv:2505.00675](https://arxiv.org/abs/2505.00675)
 - Graphiti 官方文档，[Temporal knowledge graphs](https://help.getzep.com/graphiti/getting-started/welcome)
+
+## 7. 把“记住”拆成可验收的契约
+
+初学者很容易把“模型在下一轮答对了”当成记忆成功。工程上至少要拆成四个断言：消息是否被正确抽取，记录是否属于正确用户，查询是否返回了支持答案的证据，删除或更新后旧证据是否真的消失。每个断言都可以有一个最小测试，而不必先接入复杂模型。
+
+```python
+assert store.add("u1", "我喜欢茶").user_id == "u1"
+assert store.search("u1", "喜欢什么")[0].content == "我喜欢茶"
+assert store.search("u2", "喜欢什么") == []
+store.delete("u1", item_id)
+assert store.search("u1", "喜欢什么") == []
+```
+
+这里的 `assert` 只表达接口边界。真实实现还要检查异常、并发写入和索引同步。先把可观察契约写清楚，再决定是否增加向量、图或模型抽取，读者会更容易判断每个组件解决了哪一种失败。
+
+## 8. 从最小记录开始扩展
+
+第一版可以只保存 `id`、`user_id`、`content`、`created_at` 和 `source`。当反例出现时，再增加字段：需要过去时点查询就加 `valid_from/valid_to`，需要解释来源就加 `provenance`，需要权限分区就加 `tenant_id`，需要语义召回才计算 embedding。字段增长应跟着失败模式走。
+
+每次扩展都问三件事：写入是否更慢，检索是否更复杂，删除是否多了一条派生路径。把这些代价和效果记录在同一份评测表里，才能知道“更聪明”的组件是否真的值得长期维护。
+
+一个小型评测集可以把上述契约固定下来：至少包含一次直接命中、一次同义改写、一次更新、一次历史查询、一次跨用户访问和一次删除回归。每次修改存储或排序，都重新运行这组题，避免“看起来更智能”却破坏了隔离与删除。
+
+这组题不需要 API Key，重点是让读者看到接口在正确和错误输入下分别怎样响应。
+
+先验证边界，再追求复杂度。
+
+把每个结论绑定到一个可运行反例，文章才方便读者带回自己的项目。
+
+这样读者可以先复制最小实现，再按失败类型逐步替换组件。
