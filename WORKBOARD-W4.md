@@ -2,12 +2,18 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 01:18 +08，swarm/xhs。
+- 正在做与已完成 04–07 改为默认柜撤回、窗口换位、编号分词和双榜手算，迁移后旧脚本只保留 08 起。
+- 验证 check_examples.py 实跑 BufferMemory、窗口、tokenize、RRF，得 0/2、1/2、2/2 和 0.0164 对 0.0323。制图及 --check 42 张、ruff 和本地链接通过。
+- 未决与下一步 迁移 08–13。注意时间图 delete 与 purge_facts_of 分工。
+
+## 前次记录
+
 - 时间 2026-12-30 01:16 +08，swarm/xhs。
 - 正在做与已完成 01–03 改用点餐、退款、提前入职三个例子，保留 01 旧封面路径。稿件是图解唯一来源。
 - 验证 python3 scripts/make_cards.py 与 --check 核对 18 图，ruff check scripts 和仓库链接检查通过，缩图复看 01、03。
 - 未决与下一步 04–24 尚在旧脚本，迁移后替换 make_remaining.py。
 
-## 前次记录
 
 - 时间 2026-12-30 01:14 +08，swarm/xhs。
 - 正在做与已完成 内置 ImageGen 生成索引图，README 引用，VISUAL.md 记录完整提示词。
