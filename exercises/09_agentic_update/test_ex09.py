@@ -31,6 +31,7 @@ def test_reflection_is_not_a_note_input():
     reflection = journal.reflect()
     assert reflection and reflection.kind == "reflection"
     assert "学习" in reflection.text
+    assert journal.reflect() is None
     assert len([r for r in journal.records if r.kind == "reflection"]) == 1
 
 

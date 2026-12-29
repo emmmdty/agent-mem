@@ -32,13 +32,14 @@ class Timeline:
         starts = valid_from or recorded_at
         fact = Fact(predicate, value, recorded_at, starts)
         for old in self.facts:
-            if (
-                old.predicate == predicate
-                and old.valid_to is None
-                and old.value != value
-                and old.valid_from < starts
-            ):
+            if old.predicate != predicate or old.value == value:
+                continue
+            if old.valid_from < starts and (old.valid_to is None or old.valid_to > starts):
                 old.valid_to = starts
+            elif old.valid_from > starts and (
+                fact.valid_to is None or fact.valid_to > old.valid_from
+            ):
+                fact.valid_to = old.valid_from
         self.facts.append(fact)
         return fact
 

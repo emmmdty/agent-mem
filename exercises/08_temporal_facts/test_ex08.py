@@ -29,6 +29,15 @@ def test_new_fact_invalidates_old_but_keeps_history():
     assert len(timeline.history("雇主")) == 2
 
 
+def test_late_imported_fact_does_not_overlap_future_fact():
+    timeline = Timeline()
+    later = NOW + timedelta(days=10)
+    timeline.add("雇主", "长风科技", recorded_at=later)
+    timeline.add("雇主", "星辰银行", recorded_at=NOW)
+    assert timeline.current("雇主", as_of=NOW + timedelta(days=3)).value == "星辰银行"
+    assert timeline.current("雇主", as_of=later).value == "长风科技"
+
+
 def test_unknown_predicate_returns_none():
     assert Timeline().current("居住地", as_of=NOW) is None
 
@@ -36,4 +45,5 @@ def test_unknown_predicate_returns_none():
 if __name__ == "__main__":
     test_recorded_and_valid_time_are_different()
     test_new_fact_invalidates_old_but_keeps_history()
+    test_late_imported_fact_does_not_overlap_future_fact()
     test_unknown_predicate_returns_none()

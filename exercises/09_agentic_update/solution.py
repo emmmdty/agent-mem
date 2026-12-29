@@ -22,6 +22,7 @@ class Decision:
 class AgenticJournal:
     def __init__(self) -> None:
         self.records: list[Record] = []
+        self._reflected_sources: set[int] = set()
 
     def ingest(self, text: str, tags: set[str]) -> Decision:
         normalized = text.strip().casefold()
@@ -52,6 +53,9 @@ class AgenticJournal:
             return None
         tag, count = max(counts.items(), key=lambda item: item[1])
         sources = [self.records.index(note) for note in notes if tag in note.tags]
+        if set(sources) <= self._reflected_sources:
+            return None
+        self._reflected_sources.update(sources)
         reflection = Record(
             text=f"近期有 {count} 条记录与“{tag}”有关",
             tags={"reflection", tag},
