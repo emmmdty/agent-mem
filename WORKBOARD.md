@@ -2,11 +2,11 @@
 
 ## 最新交接
 
-- **时间**：2026-12-29 15:55 UTC
-- **正在做什么**：已完成初学者入口、离线练习和小红书首批图卡，正在做最终站点/产物验收。
-- **已完成及证据/验证命令**：基线 `c932282`、调研 `17bdde7`、练习 `d9f3d2d` 已提交；`docs/入门路线.md` 已接入站点首页和侧边栏；小红书已产出 24 篇日历、3 篇完整稿件、18 张 SVG 图卡和 1 张 PNG 封面底图；已运行 `uv run ruff check .`、`uv run ruff format --check .`、`uv run python -m pytest -q`（全绿）、`python exercises/run_all.py`（4/4）、SVG XML 解析和 Markdown 相对链接检查（缺失 0）。
+- **时间**：2026-12-29 16:02 UTC
+- **正在做什么**：最终验收完成，正在提交交付报告并保持工作树干净。
+- **已完成及证据/验证命令**：基线 `c932282`、调研 `17bdde7`、练习 `d9f3d2d` 已提交；`docs/入门路线.md` 已接入站点首页和侧边栏；小红书已产出 24 篇日历、3 篇完整稿件、18 张 SVG 图卡和 1 张 PNG 封面底图；已运行 `uv run ruff check .`、`uv run ruff format --check .`、`uv run python -m pytest --tb=short`（404 passed）、`python exercises/run_all.py`（4/4）、SVG XML 解析（0 bad）、Markdown 相对链接检查（0 missing）和 `git diff --check`。
 - **未决项**：24 篇日历中只有前 3 篇完成全文和图卡，其余需要后续按周补齐；当前只做了静态 docsify 链接检查，未启动 Node 预览；`.gitignore` 忽略 `uv.lock` 但锁文件已被跟踪，后续可单独复核发布策略。
-- **明确下一步**：提交本轮图卡/长文/入口，生成 `DELIVERY_REPORT.md`，再跑限定路径 diff、最终测试和工作树检查。
+- **明确下一步**：提交 `DELIVERY_REPORT.md`，保持工作树干净。后续按日历继续补齐第 4–24 篇。
 - **关键文件路径**：`AGENTS.md`、`WORKBOARD.md`、`CHAPTER_GUIDE.md`、`ROADMAP.md`、`docs/`、`minimem/`、`tests/`。
 - **失败/踩坑**：首次批量读取章节输出过长被截断；`uv run pytest` 直接调用脚本时出现包路径问题，改用 `uv run python -m pytest -q`；初次 pytest 收集还缺 `networkx`，按已有 `graph` extra 安装后通过。
 
