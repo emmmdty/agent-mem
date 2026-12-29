@@ -2,13 +2,13 @@
 
 ## 最新交接
 
-- **时间**：2026-12-29 15:28 UTC
-- **正在做什么**：完成仓库盘点、基线审阅、最新资料调研，建立可持续交接入口。
-- **已完成及证据/验证命令**：已运行 `git status --short`，确认 5 个既有未提交改动；已读取 README、README_en、CHAPTER_GUIDE、ROADMAP、IMAGE_PROMPTS、docs 章节/附录结构、`minimem/`、`tests/`、`tools/`、docsify 文件；已检索 A-MEM、LongMemEval、Mem0、Graphiti、MemoryOS、Cognee 官方/论文资料。
+- **时间**：2026-12-29 15:35 UTC
+- **正在做什么**：已完成仓库盘点和最新资料调研，准备补初学者入口与离线练习。
+- **已完成及证据/验证命令**：基线提交 `c932282` 已保留并提交原有 5 个改动；已读取 README、README_en、CHAPTER_GUIDE、ROADMAP、IMAGE_PROMPTS、docs 章节/附录结构、`minimem/`、`tests/`、`tools/`、docsify 文件；已联网核对 A-MEM、LongMemEval、Mem0、Graphiti、MemoryOS、MemOS、Cognee、Letta、LangMem，并写入 `research/2026-12-agent-memory-landscape.md`。
 - **未决项**：现有 `.gitignore` 忽略 `uv.lock`，但锁文件已被跟踪，是否保留该忽略规则需后续结合发布策略复核；生图配额和可用工具需实际探测；需要优先决定先扩写教材章节还是先批量产出图卡。
-- **明确下一步**：把现有 5 个改动连同本文件和 `AGENTS.md` 提交为基线；新增 `research/` 调研笔记；补一套零 API Key 的 `exercises/`；然后产出小红书系列目录和首批可发布稿件/图卡。
+- **明确下一步**：补 `docs/README.md` 的初学者路线和入口，再新增一套零 API Key 的 `exercises/` 并实际跑通；之后产出小红书系列目录和首批可发布稿件/图卡。
 - **关键文件路径**：`AGENTS.md`、`WORKBOARD.md`、`CHAPTER_GUIDE.md`、`ROADMAP.md`、`docs/`、`minimem/`、`tests/`。
-- **失败/踩坑**：首次批量读取章节输出过长被截断，已改为按目录和章节头部盘点；尚未运行测试与链接检查。
+- **失败/踩坑**：首次批量读取章节输出过长被截断，已改为按目录和章节头部盘点；测试、链接检查和生图可用性尚未验证。
 
 ## 总体规划看板
 
@@ -54,7 +54,7 @@
 
 - [x] `AGENTS.md`
 - [x] `WORKBOARD.md`
-- [ ] `research/` 调研笔记
+- [x] `research/` 调研笔记
 - [ ] `exercises/` 可运行练习
 - [ ] `xiaohongshu/` 系列目录、日历、稿件与图卡
 - [ ] `wechat/` 或 `articles/` 长文
