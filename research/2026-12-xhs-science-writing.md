@@ -32,16 +32,33 @@
 
 ## 怎么知道读者读懂了
 
-下面几题用来试读。先让读者只看图再回答，记录卡住的图号和误读的那句话。可把读者自愿提供的反馈改写成匿名错例，避免保留私人订单和账号。
+先让读者只看指定的图，自己说出依据，再对照后两列。每周三题，顺序与[八周日历](../xiaohongshu/CALENDAR.md)一致。若读者愿意反馈，只记下卡住的图号和误读的那句话，用虚构例子替换私人订单和账号。
 
-| 试读题 | 判断时要听到的理由 | 哪一处值得改 |
-|---|---|---|
-| [第 03 篇](../xiaohongshu/agent-memory-series/03-time.md)只把公司名去重，哪天还会看到两家公司？ | 4 月 1 日两家公司的名称不同。去重只能消掉 4 月 4 日重复的长风。 | 请读者横看同一天的两个库，再纵看三句全写的一列。 |
-| [第 08 篇](../xiaohongshu/agent-memory-series/08-multihop-graph.md)一定要空格才能找到 P7 吗？ | 中文逗号也能隔开编号和汉字。这个样例只测了三种写法。 | 两种开头放在一起时空格容易看漏，单独一列写明分隔符。 |
-| [第 09 篇](../xiaohongshu/agent-memory-series/09-entity-resolution.md)图上有四个点，就是四个人吗？ | 两个是称呼，两个是工号。线只表示同句出现。 | 让读者从林青往右找工号，再从 E17 往左找称呼。 |
-| [第 11 篇](../xiaohongshu/agent-memory-series/11-provenance.md)4 月 4 日多写了一条消息吗？ | 没有。3 月 5 日表里已有一行，变的是查询日期。 | 并排写出总行数和有效行数，再回读第二句里的“可能”。 |
-| [第 12 篇](../xiaohongshu/agent-memory-series/12-agentic.md)改写后从评审页能点过去，就证明两页互通吗？ | 从试用页已经回不来。删除之后连试用页都不存在了。 | 给两个方向各留一列，区分断开链接和整页删除。 |
-| [第 19 篇](../xiaohongshu/agent-memory-series/19-metrics.md)把 B 从第二名挪到第一名，仍没有 A，哪项会变？ | 倒数排名从 1/2 变到 1，召回率仍为 1/2。 | 若两项都答成 1，圈出分母里的两条标准证据。 |
-| [第 20 篇](../xiaohongshu/agent-memory-series/20-abstention.md)搜到了去程，能否回答返程时间？ | 检索非空，但方向相反。可以说明缺少回程记录。 | 若把“有结果”当成“能回答”，标出出发地和目的地。 |
+| 图卡 | 试读题 | 判断时要听到的理由 | 读错时怎么追问 |
+|---|---|---|---|
+| [01 篇图 03](../xiaohongshu/agent-memory-series/images/01-why-memory-03.svg) | 同样两条记录，哪种写入顺序能让偏好排在牛肉面前面？ | 订单先写，偏好后写。反过来，牛肉面独占第一，第二名空着。 | 遮住只存偏好的一行，比较剩下两行。 |
+| [02 篇图 04](../xiaohongshu/agent-memory-series/images/02-retrieval-04.svg) | 问 XR-2049 到账了吗，允许取两条，为什么 2049 仍然落榜？ | 最高分约 2.079，一半约 1.04。2049 只得 0.693，没过线。 | 先在表里找最高分，再算保留门槛。 |
+| [03 篇图 04](../xiaohongshu/agent-memory-series/images/03-time-04.svg) | 只把公司名去重，哪天还会看到两家公司？ | 4 月 1 日，三句全写的库里有星辰和长风。去重只能消掉 4 月 4 日重复的长风。 | 先横看两个库，再纵看三句全写的一列。 |
+| [04 篇图 04](../xiaohongshu/agent-memory-series/images/04-lifecycle-04.svg) | 换柜后第一条都是西柜。删掉最早的编号 P7，哪组还能搜到西柜？ | 新增那组。西柜另有编号，原地更新那组只有 P7。 | 把换柜后和删除后的结果按列读。 |
+| [05 篇图 05](../xiaohongshu/agent-memory-series/images/05-long-context-05.svg) | 把“我对花生过敏”改成“花生我碰不得”，还能看见一次，能证明关键词匹配了吗？ | 不能。只保留开头三条也能留下这一次，只按“过敏”固定却一次都没留下。 | 沿改写后这一列，比较三种保留办法。 |
+| [06 篇图 03](../xiaohongshu/agent-memory-series/images/06-dense-bm25-03.svg) | 编号 XR-2050 一个字母也没改，在末尾加英文句点还能命中吗？ | 这次没命中。分词结果连句点一起保留，和原编号相差一个字符。 | 对齐第一行和最后一行的词尾。 |
+| [07 篇图 05](../xiaohongshu/agent-memory-series/images/07-rrf-trap-05.svg) | 每路从两条放宽到三条，模板 B 的得分下降了吗？ | 仍是 0.032258。两张工单各多得 1/63，同时超过了模板。 | 先横看模板，再纵看三条那一列。不要只比四位小数。 |
+| [08 篇图 04](../xiaohongshu/agent-memory-series/images/08-multihop-graph-04.svg) | 一定要空格才能抽出 P7 吗？ | 中文逗号也能隔开编号和汉字。三次里只有紧贴汉字的一次漏掉了编号。 | 把分隔符和抽出编号两列放在一起读。 |
+| [09 篇图 04](../xiaohongshu/agent-memory-series/images/09-entity-resolution-04.svg) | 图上有四个点，就是四个人吗？ | 两个是称呼，两个是工号。连线只说明同句出现，不能确认身份。 | 从林青往右找工号，再从 E17 往左找称呼。 |
+| [10 篇图 05](../xiaohongshu/agent-memory-series/images/10-invalidation-05.svg) | 删原话后，7 月 30 日的有效行数已经为零。为什么还要查 29 日？ | 29 日仍有一条有效事实。清掉派生事实后，两天的结果才都是零。 | 让读者指出是哪一步让 29 日也变成零。 |
+| [11 篇图 03](../xiaohongshu/agent-memory-series/images/11-provenance-03.svg) | 4 月 4 日多写了一条住址记录吗？ | 没有。3 月 5 日表里已有一行，4 月 4 日变的是有效行数。 | 并排读出总行数和有效行数，再问有没有人确认搬家。 |
+| [12 篇图 05](../xiaohongshu/agent-memory-series/images/12-agentic-05.svg) | 改写后从评审页能点过去，就证明两页互通吗？ | 试用页已经回不来。删除后，试用页本身也不存在了。 | 沿改写那行读两个方向，区分链接断开和整页删除。 |
+| [13 篇图 04](../xiaohongshu/agent-memory-series/images/13-extract-update-04.svg) | 第二次说少糖，跳过写入却返回了 B。库里多了 B 吗？ | 没有。跳过 B 后只剩 A，更新 C 后也只剩 A。 | 让读者分别指出返回编号和库里的编号。 |
+| [14 篇图 04](../xiaohongshu/agent-memory-series/images/14-memory-tiers-04.svg) | 去年复盘归档时已经丢了 P7。提回常驻层能找回编号吗？ | 不能。开摘要那组提回后仍没有 P7，关闭摘要的对照组才有。 | 先看加查归档那行，再沿同一列看提回结果。 |
+| [15 篇图 04](../xiaohongshu/agent-memory-series/images/15-paging-04.svg) | 从 30 个字符放宽到 32 个字符，为什么多了两位数字，关键词命中数却没变？ | XR-204 还缺最后的 9。上限到 33 时才命中完整编号，计数从 2/8 变成 3/8。 | 圈出编号末位，区分片段和完整匹配。 |
+| [16 篇图 05](../xiaohongshu/agent-memory-series/images/16-skill-memory-05.svg) | “导出本月件数”一个字没改，为什么第二次选中了保留工号的技能？ | 手动记了一次成功，得分从 0.0625 升到 0.125，跨过门槛。没有实际导表。 | 把任务原文和手动改变的成功记录分开标出。 |
+| [17 篇图 05](../xiaohongshu/agent-memory-series/images/17-reflection-trigger-05.svg) | 累计分归零后又写了一条 D。第二次摘要只用到了 D 吗？ | 还用到第一轮的 B 和 C。归零的是累计分，两轮读取的记录有重叠。 | 找出两行共同的字母，再看摘要的排列顺序。 |
+| [18 篇图 05](../xiaohongshu/agent-memory-series/images/18-parametric-vs-external-05.svg) | 删掉东楼旧名单后，能说东楼已经没人办公吗？ | 不能。东楼一栏是“不知道”，这里只能确认西楼名单里有白鹭组。 | 区分没有这条记录和记录明确写着无人。 |
+| [19 篇图 03](../xiaohongshu/agent-memory-series/images/19-metrics-03.svg) | 标准证据是 A 和 B。把 B 从第二名挪到第一名，仍没有 A，哪项会变？ | 倒数排名从 1/2 变到 1，召回率仍为 1/2。 | 若两项都答成 1，圈出分母里的两条标准证据。 |
+| [20 篇图 02](../xiaohongshu/agent-memory-series/images/20-abstention-02.svg) | 搜到了早上九点的去程票，能据此回答返程时间吗？ | 不能。票上是上海到成都，问的是成都回上海，缺少返程记录。 | 把两句话的出发地和目的地分别圈出。 |
+| [21 篇图 04](../xiaohongshu/agent-memory-series/images/21-user-isolation-04.svg) | B 删掉自己的西柜后，怎样排除两个账号一起被清空？ | 再查 A。最后一行里 A 仍能搜到东柜，只有 B 为空。 | 不要只看 B 的结果，横读同一次操作后的两列。 |
+| [22 篇图 04](../xiaohongshu/agent-memory-series/images/22-memory-poisoning-04.svg) | 按来源删完商家原话和错误摘要，搜“加急”还剩一条，清理失败了吗？ | 有单次要求的那组应该保留本人说的“仅这单加急”。另一组才应该为空。 | 先问剩下那条是谁说的，再核对数量。 |
+| [23 篇图 02](../xiaohongshu/agent-memory-series/images/23-no-vector-db-02.svg) | 用关键词“拖延”没搜到，能判断书架上没有“迟迟不肯开始”吗？ | 不能。按书号 B7 或原句都能取回这段摘录。 | 固定同一个书架，逐行区分书号、原句和主题词。 |
+| [24 篇图 05](../xiaohongshu/agent-memory-series/images/24-book-summary-05.svg) | 撤回忌口后搜“香菜”，为什么不能凭非空结果就判定撤回失败？ | 搜到的是牛肉面。关掉写入顺序加分后结果为空，还要按编号查偏好是否仍在。 | 让读者先说出返回内容，再说出还需要查哪条记录。 |
 
 [八周日历](../xiaohongshu/CALENDAR.md)的节奏和每篇六张图是本系列的编辑选择。若实际发布，可在相同观察时长后记录平台可见的数据和上述误读。阅读量能说明接触范围，留言里的具体推理才能帮助定位哪里没讲清。此处没有发布或采集读者数据。

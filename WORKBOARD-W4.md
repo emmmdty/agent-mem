@@ -2,6 +2,9 @@
 
 ## 最新交接
 
+- 2026-12-30 06:49 +0800，W4 lead，swarm/xhs，接 b15a06e，main 仍为 72225f1。核对发现索引写三题，实际只有七题。现已在 research/2026-12-xhs-science-writing.md 补齐 24 篇看图试读题、理由和追问，每题直连一张图，更新 xiaohongshu/README.md。
+- 验收 用 make_cards.pages 对照 24 道题与对应篇号、图号和 SVG 文件名，逐题核对图意，系列 check_examples.py 复算通过。python3 -B tools/check_content.py 检查 69 篇、665 引用、154 SVG 无错。没有真实试读数据。下一步 从同一张题表生成本地离线看图页，分开题目和理由，保留发布包原结构。只写 W4 范围，不发布、不 push，08:30 收尾、09:00 前停。
+
 - 2026-12-30 06:45 +0800（台北），W4 lead，swarm/xhs，接 50809d6。接棒时工作树干净，main 为 72225f1，无遗留本地验证。c3750d7 完成 01、04、05、21、22、24 审校，更新 6 篇、17 张 SVG、日历、发布稿、系列索引、调研笔记和 3 个脚本。四批共 24 篇均已复审。发布包在 xiaohongshu/agent-memory-series/outputs/agent-memory-series.zip，按约定忽略。
 - 实测 01 两条记录对调，偏好从落选变成第一名。04 只取首条都得到西柜，取两条才看见新增那组的东柜。05 教材 pinned 同时保留开头三条，改说“花生我碰不得”仍能留在第 3 轮。把 n_sink 设为 0 后，改写句两次都丢，原句两次都在。21 B 的清单从空到西柜再到空，A 一直是东柜。22 清理商家原话和一层摘要，仍保留本人确认的“仅这单加急”。24 撤回后只剩订单，关掉写入顺序加分再搜“香菜”才为空。仅离线模拟，未测真实登录、模型、缓存或下单。
 - 验证 系列目录 PYTHONPATH=outputs/libs:../.. TMPDIR=outputs，python3 -B scripts/make_cards.py 01 04 05 21 22 24 和全量 --check、check_layout.py（144 图 1641 个文本元素）、publish.py --png 与 --png --check（216 项）、unzip -tq 通过，复看 36 张缩图。系列 Ruff 两项通过。根目录 PYTHONPATH=xiaohongshu/agent-memory-series/outputs/libs:. python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts 得 481 passed。测试从稿件枚举并核对 24 张表格和 4 张刻度图均有复算。tools/check_content.py 69 篇、647 引用、154 SVG 无错。main 72225f1 的教材代码隔离快照和本支 24 篇复算 64 行逐字节一致。90 处跨目录引用的 43 个本地目标均在 main。

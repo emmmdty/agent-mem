@@ -63,4 +63,4 @@ python3 scripts/publish.py --png --check
 
 ## 编辑核对
 
-[用第 10 篇逐图审稿](../research/2026-12-xhs-science-writing.md)附三道试读题和平台资料出处。[教材调研笔记](../research/2026-12-agent-memory-landscape.md)列出论文、产品版本与可复算的错例。发布时请主动说明 AI 参与创作，保留正文里对虚构场景、手算和离线实验的说明。
+[用第 10 篇逐图审稿](../research/2026-12-xhs-science-writing.md)附 24 道看图试读题、参考理由和平台资料出处。[教材调研笔记](../research/2026-12-agent-memory-landscape.md)列出论文、产品版本与可复算的错例。发布时请主动说明 AI 参与创作，保留正文里对虚构场景、手算和离线实验的说明。
