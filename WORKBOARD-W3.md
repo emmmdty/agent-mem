@@ -2,12 +2,12 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 01:42（CST）
-- 时间：2026-12-30 01:22（CST）
-- 正在做什么：W3 练习库已完成，当前暂停开启新任务，等待席位轮换。
-- 已完成 + 关键证据：练习从 4 组扩展到 12 组。新增 05–12，补齐 01–04 的 README、统一入口、结构回归和小红书/公众号链接。`python3 exercises/run_all.py` 实测 12/12 通过。`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 47 passed。`uv run ruff check exercises tests/test_exercises_library.py` 与 `uv run ruff format --check exercises tests/test_exercises_library.py` 通过。starter/solution 公开 API AST 契约、README 字段、TODO、`# offline-ok` 和 Markdown 相对链接均有回归断言。最新提交为 `b4e24c9`、`b0c0069`、`bc2ea72`。
-- 未决项：练习范围内无功能未决项。全仓 `uv run pytest -q` 仍受当前环境缺少 `networkx` 影响，既有 graph/temporal/base 测试收集失败。未创建 schedule/定时任务，也未启动远端实验。
-- 明确下一步：席位轮换后先读取本文件和 `git status`。如需继续，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，复跑上述三类验证并小步提交。当前工作树应保持干净。
+- 本次轮换确认时间：2026-12-30 01:44（CST）
+- 时间：2026-12-30 01:44（CST）
+- 正在做什么：复核 W3 练习库交接状态，未发现需要扩展题目的功能缺口。
+- 已完成 + 关键证据：`python3 exercises/run_all.py` 实测 12/12 通过。`python3 -m pytest exercises tests/test_exercises_library.py -o addopts='' -q` 实测 47 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `python3 tools/check_content.py` 通过，后者报告 Markdown=86、本地引用=153、SVG=154、错误=0。工作树在复核前后均干净。
+- 未决项：练习范围内无功能未决项。显式设置 `PYTHONPATH=.` 后，全仓测试仅在 `tests/test_base.py`、`tests/test_graph.py`、`tests/test_temporal.py` 收集阶段缺少 `networkx`。直接执行 `uv run pytest` 还会命中全局 pytest 入口，未把仓库根目录放入导入路径，不能作为依赖结论。未创建 schedule/定时任务，也未启动远端实验。
+- 明确下一步：如继续推进，只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，先补充明确的题目需求再改代码。当前工作树应保持干净。
 
 ## 练习清单
 
