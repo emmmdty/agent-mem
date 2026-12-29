@@ -6,7 +6,7 @@
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from runpy import run_path
 
@@ -290,13 +290,25 @@ def names():
 
 
 def purge():
-    demo = run_path(str(DOCS / "chapter5/code/02_provenance.py"))
-    user = demo["USER"]
-    store = demo["build"](get_embedder("fake"))
-    rid = next(i.id for i in store.all(user_id=user) if "过敏" in i.content)
+    from minimem.eval import as_memory_items
+    from minimem.eval.dataset import BASE_DATE
+    from minimem.temporal import TemporalGraphMemory
+
+    user = "u_bench"
+    store = TemporalGraphMemory(now=BASE_DATE, embedder=get_embedder("fake"))
+    store.add_many(as_memory_items(), user_id=user)
+    (source,) = [i for i in store.all(user_id=user) if i.metadata["rid"] == "m11"]
+    assert source.content == "我对花生过敏，点餐要特别注意。"
+    rid = source.id
 
     def remaining():
         return [f for f in store.all_facts(user_id=user) if f.source_episode == rid]
+
+    def valid_counts():
+        return tuple(
+            sum(f.source_episode == rid for f in store.facts_at(when, user_id=user))
+            for when in (BASE_DATE, BASE_DATE - timedelta(days=1))
+        )
 
     def search_ids():
         hits = store.search("过敏", user_id=user, k=3)
@@ -306,18 +318,22 @@ def purge():
     before = remaining()
     (fact,) = before
     assert (fact.predicate, fact.object, fact.valid_to) == ("过敏原", "花生", None)
+    assert valid_counts() == (1, 1)
     assert rid in search_ids()
     store.delete(rid, user_id=user)
     assert rid not in search_ids()
     assert rid not in {item.id for item in store.all(user_id=user)}
     after = remaining()
-    assert len(after) == 1 and after[0].valid_to is not None
+    assert len(after) == 1 and after[0].valid_to == BASE_DATE
+    after_valid = valid_counts()
+    assert after_valid == (0, 1)
     assert store.purge_facts_of(rid, user_id=user) == 1
     purged = remaining()
-    assert not purged
+    assert not purged and valid_counts() == (0, 0)
     counts = [len(before), len(after), len(purged)]
     check_scale(10, ["操作前", "执行 delete 后", "再清除派生事实"], counts, len(before))
     print("10 删前删后各返回三条，原话不再命中。对应来源的事实数 1 → 1（失效）→ 0")
+    print(f"10 删除原话后，按今天、昨天查询有效事实分别为 {after_valid}，清除后均为 0")
 
 
 def provenance():
@@ -550,7 +566,7 @@ def reflection():
 def office_move():
     # 只操作教材的事实表。别名与反向关系均手工指定，未修改模型权重。
     toy = run_path(str(DOCS / "chapter9/code/02_why_editing_is_hard.py"))["ToyModel"]
-    for ripple in (False, True):
+    for add_reverse in (False, True):
         model = toy(
             facts={
                 ("白鹭组", "办公楼"): "东楼",
@@ -558,17 +574,27 @@ def office_move():
                 ("青鸟组", "办公楼"): "南楼",
             },
             aliases={"办公地点": "办公楼"},
-            inverse={"办公楼": "入驻组"},
         )
         assert model.ask("白鹭组", "办公地点") == "东楼"
         assert model.ask("西楼", "入驻组") == "（不知道）"
-        model.edit("白鹭组", "办公楼", "西楼", ripple=ripple)
+        assert model.ask("东楼", "入驻组") == "白鹭组"
+        model.facts["白鹭组", "办公楼"] = "西楼"
+        if add_reverse:
+            model.facts["西楼", "入驻组"] = "白鹭组"
         assert model.ask("白鹭组", "办公楼") == model.ask("白鹭组", "办公地点") == "西楼"
         assert model.ask("青鸟组", "办公楼") == "南楼"
         assert model.ask("东楼", "入驻组") == "白鹭组"
         west = model.ask("西楼", "入驻组")
-        assert west == ("白鹭组" if ripple else "（不知道）")
-        print(f"18 事实表 ripple={ripple}，西楼查到{west}，东楼仍是白鹭组")
+        assert west == ("白鹭组" if add_reverse else "（不知道）")
+        action = "补上西楼名单" if add_reverse else "只改办公楼"
+        print(f"18 {action}，西楼查到{west}，东楼仍是白鹭组")
+        if add_reverse:
+            del model.facts["东楼", "入驻组"]
+            assert model.ask("东楼", "入驻组") == "（不知道）"
+            assert model.ask("西楼", "入驻组") == "白鹭组"
+            assert model.ask("白鹭组", "办公地点") == "西楼"
+            assert model.ask("青鸟组", "办公楼") == "南楼"
+            print("18 再删东楼旧名单，东楼答不知道，西楼仍是白鹭组，青鸟组仍在南楼")
 
 
 def evaluation():

@@ -2,11 +2,16 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 06:15 +0800，swarm/xhs，接 6c86060。修复第 10、18 篇与 main 的接口冲突，修改复算脚本、两篇稿件、第 5 图各一张、PUBLISH.md 和 research 科普笔记。10 改为从教材数据集建时序库，按 m11 追来源。删原话后查当天与前一天分别为 0 和 1，清派生事实后均为 0。18 用 ToyModel.facts 手动改行，补西楼名单仍有东楼旧记录，另删旧行后东楼答不知道。未动模型权重。
+- 验证 通过 git archive 提取 main 72225f1 的 minimem 和章节脚本至本席 outputs 临时目录，两棵树的 check_examples.py 全 24 篇输出 52 行逐字节一致，83 处跨目录链接的 43 个目标均在 main。临时目录已清退。根 python3 -B -m pytest -p no:cacheprovider tests xiaohongshu/agent-memory-series/scripts/test_scales.py 为 422 passed。ruff check 和 format --check 通过，tools/check_content.py 69 篇 610 引用 154 SVG 0 错。
+- 导出 系列目录 make_cards.py 10 18、全量 --check、TMPDIR=outputs python3 -B scripts/check_layout.py 144 图 1497 文本、publish.py --png 和 --png --check 216 项均通过，已复看两张缩图。离线验证，未发布、未合并或 push，无遗留实验。
+- 下一步 按最新提醒整批推进。优先审校搜索与评测相关稿件的例子、术语、图文对照及版面，结合实际离线案例改图并整批验收。W4 限 xiaohongshu、research、WORKBOARD-W4.md，08:30 收尾、09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 06:14 +0800，swarm/xhs，接 c7327ee。接棒时工作树干净，无遗留实验。系列 scripts/make_cards.py 拦截分数越界、格式错误和宽度不足，scripts/check_examples.py 对照 05、10、15、17 的 12 行标签和实测计数。补 scripts/test_scales.py 与 xiaohongshu/README.md。未改图稿。
 - 验证 系列目录用 PYTHONPATH=outputs/libs:../.. 跑 python3 -B scripts/check_examples.py，24 篇 50 行。python3 -B -m pytest -p no:cacheprovider scripts/test_scales.py 通过 16 项，含 1/85 零宽、1/100 负宽、等比例错填、错标签。ruff check scripts、ruff format --check scripts、make_cards.py --check、publish.py --png --check 通过，144 张 SVG、216 个包内文件。TMPDIR 绝对路径太长导致 Chrome 套接字失败，改用 TMPDIR=outputs python3 -B scripts/check_layout.py 后 144 图 1497 文本通过。根 python3 -B tools/check_content.py 得 69 篇 610 引用 154 SVG 无错。
 - 未决与下一步 在 outputs 临时目录用 main 72225f1 的 minimem 与四个章节脚本复测，10 因第 5 章取消 build 抛 KeyError，18 因第 9 章 ToyModel 不再接受 inverse 抛 TypeError。改用教材数据集直接建库、事实表手工改行，复核旧分支与 main 的完整输出，再核正文与发布包。未合并、未 push，无在跑实验。W4 限 xiaohongshu、research、WORKBOARD-W4.md，08:30 收尾、09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 02:16 +0800，swarm/xhs，接 48e9852。收到监督轮换指令，已暂停新任务。仅补本交接，无未提交的代码或图稿改动。
 - 已核证据 接棒时 git 工作树干净。读取 main 的 db1ba41 快照，将 minimem 与 4 个直接调用的章节脚本复制到本席 outputs 下临时目录，搭配 W4 脚本和稿件离线复跑 24 篇。与当前分支的 50 行输出逐字节一致，83 处指向 W4 以外的本地引用均能在 main 树中找到。第 12 篇改写后单向链接、第 17 篇复盘窗口 2 条无产出和 3 条归零均未变。未合并其他分支，临时目录已清退。

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
 <title>还有一张旧名单</title>
-<desc>回头查东楼 → 两次都还列着白鹭组。再查其他团队 → 青鸟组仍是南楼，这题通过。复查换问法 → 办公地点也答西楼，因为预设了别名。能认手填的别名，不能证明模型会泛化</desc>
+<desc>回头查东楼 → 两次都还列着白鹭组。接着第二次改 → 删掉东楼旧名单，西楼仍有白鹭组。再查其他团队 → 青鸟组仍在南楼。东楼现在答“不知道”，不能推断楼里没人</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   18   参数</text>
@@ -16,11 +16,11 @@
 <text x="115" y="453" font-size="42" font-weight="700" text-anchor="start" fill="#a33c32">回头查东楼</text>
 <text x="115" y="535" font-size="51" font-weight="700" text-anchor="start" fill="#102849">两次都还列着白鹭组</text>
 <rect x="70" y="617" width="940" height="213" rx="24" fill="#ffffff"/>
-<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">再查其他团队</text>
-<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">青鸟组仍是南楼，这题通过</text>
+<text x="115" y="696" font-size="42" font-weight="700" text-anchor="start" fill="#465d78">接着第二次改</text>
+<text x="115" y="778" font-size="51" font-weight="700" text-anchor="start" fill="#102849">删掉东楼旧名单，西楼仍有白鹭组</text>
 <rect x="70" y="860" width="940" height="213" rx="24" fill="#e6efff"/>
-<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">复查换问法</text>
-<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">办公地点也答西楼，因为预设了别名</text>
+<text x="115" y="939" font-size="42" font-weight="700" text-anchor="start" fill="#184da7">再查其他团队</text>
+<text x="115" y="1021" font-size="51" font-weight="700" text-anchor="start" fill="#102849">青鸟组仍在南楼</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">能认手填的别名，不能证明模型会泛化</text>
+<text x="540" y="1282" font-size="45" font-weight="700" text-anchor="middle" fill="#ffffff">东楼现在答“不知道”，不能推断楼里没人</text>
 </svg>

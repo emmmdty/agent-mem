@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
-<title>把两个操作分开看</title>
-<desc>删原文 → delete 也让该事实失效。查全表 → 仍能看到失效记录。清事实 → purge_facts_of 移去该条。仅指教材的时序图实现</desc>
+<title>删原话后，换个日期查</title>
+<desc>查今天 → 0 条，事实今天失效。查昨天 → 1 条，昨天它还有效。清事实后 → 再查这两天，都是 0 条。只数该来源在指定日期有效的事实</desc>
 <rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
 <rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
 <text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   10   删除</text>
@@ -11,19 +11,19 @@
 <rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
 <rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
-<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">把两个操作分开看</text>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">删原话后，换个日期查</text>
 <rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="380" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">删原文</text>
-<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">delete 也让该事实失效</text>
+<text x="214" y="502" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">查今天</text>
+<text x="390" y="502" font-size="46" font-weight="600" text-anchor="start" fill="#102849">0 条，事实今天失效</text>
 <rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="624" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">查全表</text>
-<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">仍能看到失效记录</text>
+<text x="214" y="746" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">查昨天</text>
+<text x="390" y="746" font-size="46" font-weight="600" text-anchor="start" fill="#102849">1 条，昨天它还有效</text>
 <rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
 <rect x="70" y="868" width="287" height="211" rx="24" fill="#e6efff"/>
-<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">清事实</text>
-<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">purge_facts_of 移去该条</text>
+<text x="214" y="990" font-size="49" font-weight="800" text-anchor="middle" fill="#184da7">清事实后</text>
+<text x="390" y="990" font-size="46" font-weight="600" text-anchor="start" fill="#102849">再查这两天，都是 0 条</text>
 <rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
-<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">仅指教材的时序图实现</text>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">只数该来源在指定日期有效的事实</text>
 </svg>
