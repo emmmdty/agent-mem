@@ -1,11 +1,10 @@
-# 第 5 章：时间感知
+# 在仓库根目录准备图检索依赖（NetworkX 和 SciPy）
+# python -m pip install -e ".[graph]"
 #
-#   pip install -e ".[graph]"    # 继承第 4 章的图记忆
-#   pip install -e ".[vector]"   # 句向量（hybrid 模式）
+# 以下两个实验默认用 fake，离线 CPU 各几秒，无需 API Key。
+# python docs/chapter5/code/01_two_timelines.py  # 记录截止日、有效区间、检索降权
+# python docs/chapter5/code/02_provenance.py     # 回查、跨用户删除、历史残留
 #
-#   python docs/chapter5/code/01_two_timelines.py   # 双时间轴与时点查询
-#   python docs/chapter5/code/02_provenance.py      # 来源追溯与级联删除
-#
-# 两个脚本各几秒，全部离线可跑。
-# 「今天」被固定为 MiniBench 的基准日 2026-07-30，保证结果可复现——
-# 时间相关的代码不注入时钟就没法测，这一点在正文和测试里都强调了。
+# 若环境已指定真实向量模型，先设置 AGENT_MEM_EMBED_MODEL=fake 再复现正文。
+# 实验一的检索部分可另用 vector 或 vector-onnx 对照，步骤见学习与环境准备。
+# 基准日固定为 2026-07-30，日期和计时单位见正文 5.2、5.6。
