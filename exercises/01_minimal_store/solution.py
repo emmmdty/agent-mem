@@ -1,3 +1,4 @@
+# offline-ok
 """题目 01 参考答案。"""
 
 from __future__ import annotations

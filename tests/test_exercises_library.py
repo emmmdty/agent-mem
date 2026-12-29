@@ -48,7 +48,7 @@ def test_readmes_and_starters_keep_course_contract():
 
 
 def test_new_scripts_declare_offline_mode():
-    for number in range(5, 13):
+    for number in range(1, 13):
         starter = ROOT / f"{number:02d}_"
         directory = next(path for path in ROOT.iterdir() if path.name.startswith(starter.name))
         for filename in ("starter.py", "solution.py"):

@@ -1,3 +1,4 @@
+# offline-ok
 """🟢 题目 01：补全一个带用户隔离的最小记忆库。"""
 
 from __future__ import annotations

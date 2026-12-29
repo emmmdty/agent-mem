@@ -1,3 +1,4 @@
+# offline-ok
 """题目 02 参考答案。"""
 
 import math

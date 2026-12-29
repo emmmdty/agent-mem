@@ -1,3 +1,4 @@
+# offline-ok
 """🟢 题目 02：实现可解释的时间衰减分数。"""
 
 from datetime import datetime

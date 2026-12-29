@@ -1,3 +1,4 @@
+# offline-ok
 """题目 03 参考答案。"""
 
 from collections import defaultdict, deque

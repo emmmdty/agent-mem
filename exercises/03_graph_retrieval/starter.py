@@ -1,3 +1,4 @@
+# offline-ok
 """🟡 题目 03：实现一个最多两跳的关系检索。"""
 
 from collections import defaultdict
