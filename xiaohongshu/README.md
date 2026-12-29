@@ -6,7 +6,7 @@
 
 ## 从这三篇开始
 
-1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　换一个聊天窗口，看偏好丢在哪一步。
+1. [01 说过不要香菜，怎么又问我？](agent-memory-series/01-why-memory.md)　再存一条点餐记录，看同一句“照旧”还能不能搜回偏好。
 2. [02 搜到相似工单，就能报进度吗？](agent-memory-series/02-retrieval.md)　两张工单编号相邻，核对哪一笔退款真的到账。
 3. [03 下月才入职，今天在哪上班？](agent-memory-series/03-time.md)　把听到计划的那天和真正入职的那天分开。
 
@@ -22,11 +22,24 @@
 | 同名用户或第三方建议混进了偏好 | [21 账号隔离](agent-memory-series/21-user-isolation.md) · [22 来源核对](agent-memory-series/22-memory-poisoning.md) | 用虚构订单检查谁能读、谁能改 |
 | 想跟着教材继续做 | [24 十章排错索引](agent-memory-series/24-book-summary.md) | 选一条错例，改一个条件再测 |
 
-## 发布和复算
+## 按篇复算
+
+每篇末尾都能找到[离线复算脚本](agent-memory-series/scripts/check_examples.py)。先在仓库根目录打开教材的 Python 环境。第一次建议连跑第 01 和 24 篇，两题都从空库开始。
+
+```bash
+cd xiaohongshu/agent-memory-series
+PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24
+```
+
+第 01 篇只多写一条牛肉面记录，观察“照旧”搜回了什么。第 24 篇把搜索词从“香菜”换成“不加芫荽”，再换账号、撤回偏好。读结果时看返回了哪条记录，列表非空也可能只剩上次点的面。
+
+换成其他篇号可单独运行。第 03、08、09、10、11 篇需要教材的 `graph` 依赖。装好这些依赖的环境可运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py` 复算全部 24 篇。脚本只核对指定输入下的本机结果。手设向量、预设决策和事实表的模拟结果不能用来估计真实模型的表现。
+
+## 导出发布包
 
 [八周日历](CALENDAR.md) 列出全部 24 篇。[发布稿](PUBLISH.md) 可逐篇复制标题、正文、互动问题和标签，点图号预览。日历只建议顺序，不会自动发布。
 
-在仓库根目录运行以下命令。生成图卡和发布稿需要 Python 3.10 或更新版本。导出 PNG 还需要 `rsvg-convert`、`fc-list` 和中文字体，建议用 Noto Sans CJK SC。
+另开终端，从仓库根目录运行以下命令。生成图卡和发布稿需要 Python 3.10 或更新版本。导出 PNG 还需要 `rsvg-convert`、`fc-list` 和中文字体，建议用 Noto Sans CJK SC。
 
 ```bash
 cd xiaohongshu/agent-memory-series
@@ -39,7 +52,6 @@ python3 scripts/publish.py --png --check
 - 本机有 Chrome 或 Chromium 时，可另跑 `python3 scripts/check_layout.py`。它按稿件重新排版，测量各行宽度、画布边界和文字重叠。换字体后请重测，发布前仍需查看 PNG 缩图。
 - 解压 `outputs/agent-memory-series.zip`，按篇名打开文件夹。按 01 到 06 顺序发六张 1080 × 1440 PNG，复制 `标题.txt` 和 `正文.txt`。`图文对照.txt` 用于校对。导出目录和压缩包均不入库。
 - [图卡母版](agent-memory-series/images/) 共 144 张，封面图标和文字均由 SVG 绘制。[索引插画与提示词](agent-memory-series/VISUAL.md) 单列，旧底图 `cover-bg.png` 不参与导出。
-- 在装好教材基础和 graph 依赖的 Python 环境中，仍在上述目录运行 `PYTHONPATH=../.. python3 -B scripts/check_examples.py`。只验证所列离线例子，不能据此推断真实模型的回答质量。
 
 ## 编辑核对
 

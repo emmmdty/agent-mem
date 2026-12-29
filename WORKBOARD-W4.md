@@ -2,12 +2,17 @@
 
 ## 最新交接
 
+- 时间 2026-12-30 02:09 +0800，swarm/xhs，接 22deb52。更新 xiaohongshu/README.md 与系列 scripts/check_examples.py，支持指定一篇或多篇，原命令仍跑全套。01 和 24、19 和 20 已拆开，按需导入图模块。接棒后四批合计改 9 篇和 32 张图，24 篇均有可独立运行的离线样例。
+- 验证 系列目录 PYTHONPATH=../.. python3 -B scripts/check_examples.py 01 24 通过。逐篇用子进程核对，19 篇在无 networkx 环境通过，03、08、09、10、11 加载 outputs/libs 后通过，缺依赖时提示篇号。逐篇结果与全量一致，测试乱序、重复、错误篇号、-O。ruff check scripts、ruff format --check scripts、python3 -B scripts/publish.py --check 通过。根 python3 -B tools/check_content.py 为 69 篇 610 引用 154 SVG 0 错。
+- 产物 最近一次导出在 22deb52，后续只改复算入口和 README。outputs/agent-memory-series.zip 共 216 项，含 144 张 PNG，本地忽略未入库。全仓 406 测试及版面结果见下条。未跑真实 API、权重编辑、GPU 或远端任务，未发布、未 push，无在跑实验或定时任务。
+- 下一步 W4 图稿与离线样例已齐。合并教材改动后先在系列目录用 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py 重核，特别留意 12 的单向链接和 17 的复盘最少条数。若实现变动，先核实再改稿。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
+
+## 前次记录
+
 - 时间 2026-12-30 02:08 +0800，swarm/xhs，接 a056a55。更新第 18、22、23 篇与 13 张 SVG、发布稿、scripts/check_examples.py。全系列 24 篇均有离线样例。
 - 实验 18 只用第 9 章 ToyModel 的事实表，两组都保留白鹭组在东楼的旧名单，未编辑模型权重。22 WriteFilter 放行商家原话和手填错误摘要，删原话后按来源另删摘要，保留本人确认的南门。23 BM25 搜“拖延”无结果，手设相似度 0.8 的干扰段排在 0.6 的目标段前面。未测语义模型、近似索引或外部服务。
 - 验证 根 TMPDIR 指向系列 outputs，PYTHONPATH 加载 outputs/libs 与根目录，python3 -B -m pytest -p no:cacheprovider tests 通过 406 项。系列目录 PYTHONPATH=outputs/libs:../.. python3 -B scripts/check_examples.py、ruff check scripts、ruff format --check scripts、python3 -B scripts/make_cards.py、python3 -B scripts/check_layout.py（144 图 1497 文本）、python3 -B scripts/publish.py --png 和 --png --check（216 项）通过，复看 18、22、23 缩图。根 python3 -B tools/check_content.py 为 69 篇 609 引用 154 SVG 0 错。优化模式会跳过断言，已复测 -O 明确退出。
 - 下一步 第 01 篇只需 BufferMemory，但脚本顶层导入了 GraphMemory，未加载 outputs/libs 时报缺 networkx。支持按篇运行，延迟导入图依赖，改 README 后用基础环境与含图依赖环境复测。不动教材库。无遗留实验。 仅写 xiaohongshu、research、WORKBOARD-W4.md。08:30 开始收尾，09:00 前停，监督指令优先。
-
-## 前次记录
 
 - 时间 2026-12-30 02:05 +0800，swarm/xhs，接 d35d8b3。更新第 01、04、20、24 篇稿件与 8 张 SVG、发布稿、scripts/check_examples.py。
 - 实验 BufferMemory 存偏好后再存牛肉面，搜“照旧，来碗面。”只返牛肉面。换账号为空，换“不加芫荽”和撤回偏好后搜“香菜”仅返牛肉面，取消时间加分后为空。新增或更新西柜后同删原编号，分别剩西柜或空。去返程调换两地，关闭时间加分均得 6/11，评测脚本在空库下两题均为空，未生成回答。

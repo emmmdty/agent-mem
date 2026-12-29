@@ -1,9 +1,10 @@
 # offline-ok
-"""PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py
+"""PYTHONPATH=. python3 -B xiaohongshu/agent-memory-series/scripts/check_examples.py [篇号 ...]
 
-用仓库的实际实现核对图卡中的数字和边界。只用本机 CPU，约两秒。
+用仓库的实际实现核对图卡中的数字和边界。例如追加 01 24 可只跑点餐题。只用本机 CPU，约两秒。
 """
 
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,8 +12,6 @@ from runpy import run_path
 
 from minimem import BufferMemory, MemoryItem
 from minimem.agentic import AgenticMemory
-from minimem.graph import GraphMemory
-from minimem.temporal import TemporalGraphMemory
 from minimem.utils.bm25 import BM25, tokenize
 from minimem.utils.embedding import Embedder, get_embedder
 from minimem.utils.entities import RuleExtractor
@@ -20,28 +19,36 @@ from minimem.utils.llm import ScriptedLLM
 from minimem.vector import VectorMemory, reciprocal_rank_fusion
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
+PREFERENCE, ORDER = "以后别放香菜。", "上次点了牛肉面。"
+
+
+def menu_results(store, query, user="周"):
+    return [h.content for h in store.search(query, user_id=user, k=2)]
 
 
 def noodles():
-    preference, order = "以后别放香菜。", "上次点了牛肉面。"
     question = "照旧，来碗面。"
     for weight in (0.1, 0):
         store = BufferMemory(recency_weight=weight)
-        rid = store.add(preference, user_id="周")
-
-        def find(query, user="周", store=store):
-            return [h.content for h in store.search(query, user_id=user, k=2)]
-
-        assert find(question) == ([preference] if weight else [])
-        store.add(order, user_id="周")
-        assert find(question) == [order]
-        assert find("香菜")[0] == preference
-        assert find("不加芫荽") == ([order] if weight else [])
-        assert not find("香菜", "林")
-        store.delete(rid, user_id="周")
-        assert find("香菜") == ([order] if weight else [])
-        assert [i.content for i in store.all(user_id="周")] == [order]
+        store.add(PREFERENCE, user_id="周")
+        assert menu_results(store, question) == ([PREFERENCE] if weight else [])
+        store.add(ORDER, user_id="周")
+        assert menu_results(store, question) == [ORDER]
+        assert menu_results(store, "香菜")[0] == PREFERENCE
     print("01 默认设置下，搜“照旧，来碗面。”从只返偏好变为只返牛肉面。搜“香菜”偏好第一")
+
+
+def revisit_noodles():
+    for weight in (0.1, 0):
+        store = BufferMemory(recency_weight=weight)
+        rid = store.add(PREFERENCE, user_id="周")
+        store.add(ORDER, user_id="周")
+        assert menu_results(store, "香菜")[0] == PREFERENCE
+        assert menu_results(store, "不加芫荽") == ([ORDER] if weight else [])
+        assert not menu_results(store, "香菜", "林")
+        store.delete(rid, user_id="周")
+        assert menu_results(store, "香菜") == ([ORDER] if weight else [])
+        assert [i.content for i in store.all(user_id="周")] == [ORDER]
     print("24 换账号为空。本人搜“不加芫荽”和撤回后搜“香菜”，默认只返牛肉面，关闭时间加分后为空")
 
 
@@ -85,6 +92,8 @@ def day(month, date):
 
 
 def employment():
+    from minimem.temporal import TemporalGraphMemory
+
     user = "林"
     recorded, confirmed, estimated = day(3, 5), day(4, 1), day(4, 4)
 
@@ -222,6 +231,8 @@ def fusion():
 
 
 def project_links():
+    from minimem.graph import GraphMemory
+
     rules = RuleExtractor(extra_terms={"小林", "小王"})
     owner = "小林负责 P7。"
     reviewer = "小王评审 P7。"
@@ -240,6 +251,8 @@ def project_links():
 
 
 def names():
+    from minimem.graph import GraphMemory
+
     rules = RuleExtractor(extra_terms={"林青", "小林"})
     store = GraphMemory(mode="ppr", extractor=rules)
     # 同一组织、同一时期的三句样本。工号也会成为实体节点。
@@ -281,6 +294,8 @@ def purge():
 
 
 def provenance():
+    from minimem.temporal import TemporalGraphMemory
+
     user = "林"
     recorded = day(3, 5)
     store = TemporalGraphMemory(embedder=get_embedder("fake"))
@@ -555,6 +570,12 @@ def evaluation():
     other = Query("2", "谁负责 P7", "直接检索", ["A"], ["小林"])
     assert score("XB", [q, other]).mrr == 0.25
     print("19 两题都返回 XB，MRR 0.25")
+
+
+def flights():
+    from minimem.eval.dataset import MemoryRecord, Query
+    from minimem.eval.harness import EvalHarness
+
     flight = MemoryRecord("T", "周一上海到成都，早上九点")
     outbound = Query("3", "上海到成都几点", "直接检索", ["T"], ["九点"])
     inbound = Query("4", "成都到上海几点", "拒答")
@@ -640,29 +661,54 @@ def bookshelf():
     print("23 原句能搜到，BM25 查“拖延”为空。手设向量后火车晚点排第一，删后只剩目标段落")
 
 
-if __name__ == "__main__":
+CHECKS = {
+    1: noodles,
+    2: refunds,
+    3: employment,
+    4: pickup,
+    5: window,
+    6: retrieval,
+    7: fusion,
+    8: project_links,
+    9: names,
+    10: purge,
+    11: provenance,
+    12: note_links,
+    13: preference,
+    14: weekly_report,
+    15: summary,
+    16: import_skill,
+    17: reflection,
+    18: office_move,
+    19: evaluation,
+    20: flights,
+    21: isolation,
+    22: delivery,
+    23: bookshelf,
+    24: revisit_noodles,
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "posts", metavar="篇号", nargs="*", type=int, help="01–24，可多选，默认全部"
+    )
+    posts = parser.parse_args().posts or CHECKS
     if not __debug__:
-        raise SystemExit("复算需要启用断言，请关闭 Python 优化模式。")
-    noodles()
-    refunds()
-    employment()
-    pickup()
-    window()
-    retrieval()
-    fusion()
-    project_links()
-    names()
-    purge()
-    provenance()
-    note_links()
-    preference()
-    weekly_report()
-    summary()
-    import_skill()
-    reflection()
-    office_move()
-    evaluation()
-    isolation()
-    delivery()
-    bookshelf()
+        parser.error("复算需要启用断言，请关闭 Python 优化模式。")
+    for number in posts:
+        if number not in CHECKS:
+            parser.error(f"没有第 {number} 篇，篇号范围为 01–24。")
+    for number in dict.fromkeys(posts):
+        try:
+            CHECKS[number]()
+        except ModuleNotFoundError as exc:
+            if exc.name not in ("networkx", "scipy"):
+                raise
+            parser.error(f"第 {number:02} 篇需要 {exc.name}，请使用含 graph 依赖的教材环境。")
     print("读法：只验证列出的本地样例，未请求真实模型。")
+
+
+if __name__ == "__main__":
+    main()
