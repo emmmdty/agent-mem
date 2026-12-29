@@ -1,18 +1,9 @@
 # offline-ok
-"""第 7 章实验二：摘要的摘要的摘要。
+"""第 7 章实验二。反复摘要和缩小字数上限，哪个让项目编号变短？
 
     python docs/chapter7/code/02_summary_decay.py
 
-第 2 章末尾留了一道 🔴 挑战：
-
-    「把一段对话反复摘要 5 次，每轮测一次关键信息覆盖率，画出退化曲线。」
-
-这一章兑现它，因为分层调度会**真的这么干**：一条记忆从 recall 沉到 archival
-时被摘要一次；如果它被捞回来又沉下去，再摘要一次。冷层数据在系统里
-待得越久，被摘要的次数越多。
-
-本脚本用规则式摘要（截首句 + 截断）。它退化得比 LLM 摘要快，
-但**方向相同**——因为每次摘要都在丢信息，而丢掉的信息不会回来。
+CPU 离线预计几秒。对同一组原文测五轮，再把字数上限调回初始值。
 """
 
 from __future__ import annotations
@@ -46,68 +37,45 @@ def coverage(text: str) -> tuple[int, list[str]]:
     return len(hit), missing
 
 
-def main() -> None:
-    print("\n第 7 章实验二：摘要退化曲线")
-    print(f"\n  原始内容 {len(ORIGINAL)} 条，{len(PROBES)} 个关键信息点\n")
+LIMITS = (78, 66, 54, 42, 30)
 
-    current = list(ORIGINAL)
-    rows = []
 
-    text = "\n".join(current)
+def report(label: str, text: str) -> None:
     n_hit, missing = coverage(text)
-    rows.append((0, count_tokens(text), n_hit, missing))
-
-    for round_no in range(1, 6):
-        # 每一轮：把当前内容摘要成一条，再作为下一轮的输入
-        summary = summarize_by_rule(current, max_chars=max(20, 90 - round_no * 12))
-        current = [summary]
-        n_hit, missing = coverage(summary)
-        rows.append((round_no, count_tokens(summary), n_hit, missing))
-
-    print(f"  {'摘要轮次':<10}{'token':>8}{'保留的关键点':>14}{'覆盖率':>10}   丢掉的")
-    print("  " + "-" * 74)
-    for round_no, tokens, n_hit, missing in rows:
-        rate = n_hit / len(PROBES)
-        lost = "、".join(missing[:4]) + ("…" if len(missing) > 4 else "")
-        label = "原文" if round_no == 0 else f"第 {round_no} 次"
-        print(f"  {label:<10}{tokens:>8}{n_hit:>10}/{len(PROBES)}{rate:>10.0%}   {lost}")
-
-    print("\n  最后剩下的内容：")
-    print(f"    「{current[0]}」")
-
+    lost = "、".join(missing) or "无"
     print(
-        """
-  读法：
-
-  · **退化是单调的，而且很快。** 第一次摘要就丢掉了「行动指引」
-    （「一定要提前确认配料」这类约束在摘要里最先消失，因为它们
-    不是「属性=值」的形式）——这一点第 2 章已经预告过。
-
-  · 更麻烦的是**退化不可见**。每一轮的输出看起来都像一个合理的摘要，
-    没有任何迹象表明它丢了东西。只有拿原文对照才知道。
-
-  · 看最后剩下的那句话里的项目号：**「XR-2049」被截成了「XR-2」**。
-    这比「丢掉」更危险——丢掉至少是显性的缺失，而截断产生的是一个
-    **看起来正确、实际错误**的值。下游拿它去查数据库会查不到，
-    或者更糟，查到另一个项目。
-
-    任何做截断的地方都要问一句：截出来的东西会不会被当成完整值使用。
-
-  · 这对分层调度意味着什么：
-
-      · **不要在下沉时无脑摘要**。至少保留原文指针（第 2 章的建议、
-        第 5 章的 provenance），需要细节时能回查。
-      · **限制摘要次数**。给每条记忆记一个 summarized_times，
-        超过阈值就不再摘要，宁可占地方。
-      · **摘要要从原文做，不要从上一次的摘要做**。
-        这是本实验最重要的一条工程建议——它把「摘要的摘要」
-        变回「原文的摘要」，退化就不会累积。
-
-  · 规则式摘要退化得比 LLM 摘要快。但**方向是一样的**：
-    每次摘要都在丢信息，而丢掉的信息不会回来。
-    LLM 只是让你在丢得更慢的同时，多付一笔钱。
-"""
+        f"  {label}  {len(text)} 字符  {count_tokens(text)} token  {n_hit}/{len(PROBES)}  缺少 {lost}"
     )
+
+
+def main() -> None:
+    print("第 7 章实验二 · 逐轮检查八段原文是否还在")
+    report("原文", "\n".join(ORIGINAL))
+    fixed = shrinking = ORIGINAL
+    for i, limit in enumerate(LIMITS, 1):
+        fixed = [summarize_by_rule(fixed, max_chars=LIMITS[0])]
+        shrinking = [summarize_by_rule(shrinking, max_chars=limit)]
+        direct = summarize_by_rule(ORIGINAL, max_chars=limit)
+        print(f"\n第 {i} 轮")
+        report(f"固定 {LIMITS[0]}", fixed[0])
+        report(f"递减组上限 {limit}", shrinking[0])
+        print(f"  递减组与本轮从原文直接摘要逐字相同？{shrinking[0] == direct}")
+        print(f"  递减组「{shrinking[0]}」")
+
+    print(f"\n把上限放宽到 {LIMITS[0]} 字符")
+    for label, source in [("沿用短摘要", shrinking), ("回到原文", ORIGINAL)]:
+        text = summarize_by_rule(source, max_chars=LIMITS[0])
+        report(label, text)
+        print(f"  「{text}」")
+
+    print("""
+读法
+  分母是八个指定子串，逐字匹配无法判断语义或否定。字符上限和 token 数分开看。
+  第一轮在中文逗号或句号处切开每条原文。固定组随后保持不变。
+  递减组第四轮截掉了「下午」的「午」，第五轮只剩「XR-2」。
+  放宽上限后，原文能补回完整编号，短摘要不能。两者都没留下「确认配料」。
+  这里把五条合并演示。库默认逐条归档，未测试大模型摘要。
+""")
 
 
 if __name__ == "__main__":

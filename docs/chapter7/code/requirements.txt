@@ -1,11 +1,9 @@
-# 第 7 章：分层记忆与调度
+# 第 7 章 · 在仓库根目录安装基础依赖即可
+# python -m pip install -e .
 #
-#   pip install -e ".[vector]"
-#   python -m minimem.utils.fetch_model
+# 两个实验默认都能在 CPU 离线运行，预计各几秒，无需 API Key。
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter7/code/01_paging.py
+# python docs/chapter7/code/02_summary_decay.py
 #
-#   python docs/chapter7/code/01_paging.py         # 热度换页：谁被换出去
-#   python docs/chapter7/code/02_summary_decay.py  # 摘要退化曲线
-#
-# 两个脚本各几秒，全部离线。
-# 第二个脚本连句向量都不需要——它是纯文本处理，
-# 兑现的是第 2 章末尾那道 🔴 挑战。
+# 01 未指定编码器时用 fake。若已有其他模型配置，显式指定 fake 可跳过模型加载。
+# 02 只做文本处理。可选的 tiktoken 会影响 token 计数和 01 的换页时机。

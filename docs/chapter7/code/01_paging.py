@@ -1,98 +1,95 @@
 # offline-ok
-"""第 7 章实验一：core 层塞满时，谁被换出去。
+"""第 7 章实验一。找回同一条记录，能读到原来那句话吗？
 
-    python docs/chapter7/code/01_paging.py
+    AGENT_MEM_EMBED_MODEL=fake python docs/chapter7/code/01_paging.py
 
-第 2 章的窗口方案按**年龄**丢弃，结果丢掉的恰好是开场交代的关键信息。
-分层方案换一个依据：**热度**（访问次数 × 时间衰减）。
-
-这个实验对比两种情况：
-  1. 关键信息从没被访问过 —— 热度低，一样被换出去
-  2. 关键信息被访问过几次 —— 热度上来了，留在 core
-
-结论会有点扫兴：**热度换页并不能自动救回关键信息**，
-它只是把「丢什么」的依据从年龄换成了使用频率。
+默认用哈希向量，CPU 离线预计几秒。分别改变写入期间的访问次数和归档摘要开关。
 """
 
 from __future__ import annotations
 
-import warnings
+import os
 
-from minimem.base import MemoryItem
 from minimem.layered import LayeredMemory
-from minimem.utils.embedding import get_embedder
+from minimem.utils.embedding import Embedder, get_embedder
 from minimem.utils.metering import Meter
+from minimem.utils.tokens import count_tokens
 
 USER = "u_demo"
 BUDGET = 160
 KEY = "我对花生过敏，点餐要特别注意。"
-KEYWORDS = ["花生", "过敏"]
-
 FILLER = [f"今天第 {i} 件事：例行的项目沟通与文档整理。" for i in range(1, 16)]
 
 
-def build(embedder) -> LayeredMemory:
-    return LayeredMemory(core_budget=BUDGET, recall_capacity=6, embedder=embedder, meter=Meter())
-
-
-def scenario(embedder, *, touch_key: int) -> tuple[LayeredMemory, str]:
-    """写入关键信息 + 一堆填充，touch_key 次访问关键信息。"""
-    store = build(embedder)
-    key_id = store.add(MemoryItem(KEY, metadata={"layer": "core"}), user_id=USER)
-
+def scenario(
+    embedder: Embedder, *, touch_key: int, summarize: bool = True
+) -> tuple[LayeredMemory, str]:
+    store = LayeredMemory(
+        core_budget=BUDGET,
+        recall_capacity=6,
+        archival_summarize=summarize,
+        embedder=embedder,
+        meter=Meter(),
+    )
+    key_id = store.core_memory_append(KEY, user_id=USER)
     for _ in range(touch_key):
+        # 此时只有一条候选。返回结果会增加访问次数，无需生成答案。
         store.search("过敏", user_id=USER, k=1)
-
-    for text in FILLER:
-        store.add(MemoryItem(text, metadata={"layer": "core"}), user_id=USER)
+    store.add_many(FILLER, user_id=USER)
     return store, key_id
 
 
-def main() -> None:
-    print("\n第 7 章实验一：热度换页")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        embedder = get_embedder()
+def show_budget(store: LayeredMemory) -> str:
+    stats = store.stats(user_id=USER)
+    formatted = count_tokens(store.core_context(user_id=USER))
+    return f"正文合计 {stats['core token']}，排成列表 {formatted} token"
 
-    print(f"\n  core 预算 {BUDGET} token，写入 1 条关键信息 + {len(FILLER)} 条填充\n")
-    print(f"  {'场景':<28}{'关键信息所在层':<16}{'core 层条数':>12}{'换页次数':>10}")
-    print("  " + "-" * 68)
 
-    for touch, label in [(0, "关键信息从没被访问过"), (3, "关键信息被访问过 3 次")]:
-        store, key_id = scenario(embedder, touch_key=touch)
+def inspect_archive(embedder: Embedder, *, summarize: bool) -> None:
+    print(f"\n归档摘要{'开启' if summarize else '关闭'}，写入期间未访问目标")
+    # search 会改变每条返回记录的热度，两种搜索分别从同一初始条件开始。
+    for include in (False, True):
+        store, key_id = scenario(embedder, touch_key=0, summarize=summarize)
+        hits = store.search("过敏", user_id=USER, k=len(FILLER) + 1, include_archival=include)
+        target = next((h for h in hits if h.item.id == key_id), None)
+        print(f"  include_archival={include}，返回 {len(hits)} 条，", end="")
+        if target is None:
+            print("没有目标 ID")
+            continue
         layer = store.layer_of(key_id, user_id=USER)
+        print(f"目标仍在 {layer}，正文「{target.content}」")
+        if include:
+            store.promote(key_id, user_id=USER)
+            layer = store.layer_of(key_id, user_id=USER)
+            text = next(i.content for i in store.all(user_id=USER) if i.id == key_id)
+            print(f"  promote 后在 {layer}，正文「{text}」")
+            print(f"  core {show_budget(store)}")
+
+
+def main() -> None:
+    embedder = get_embedder(os.getenv("AGENT_MEM_EMBED_MODEL") or "fake")
+    print(f"第 7 章实验一 · 热度换页，编码器 {embedder.name}")
+    print(f"原文「{KEY}」")
+    print(f"core 预算 {BUDGET} token，recall 最多 6 条，目标之后再写入 {len(FILLER)} 条")
+    for touch in (0, 1, 3):
+        store, key_id = scenario(embedder, touch_key=touch)
         stats = store.stats(user_id=USER)
-        print(f"  {label:<28}{layer:<16}{stats['core']:>12}{stats['换页次数']:>10}")
+        path = ["core"] + [dst for mid, _, dst, _ in store.evictions if mid == key_id]
+        print(f"\n提前访问 {touch} 次，目标路径 {' → '.join(path)}")
+        print(
+            f"  core / recall / archival 条数 {stats['core']} / {stats['recall']} / {stats['archival']}，换页 {stats['换页次数']} 次"
+        )
+        print(f"  core {show_budget(store)}")
+    for summarize in (True, False):
+        inspect_archive(embedder, summarize=summarize)
 
-    print("\n  换出决策的前几条（关键信息从没被访问过的场景）：")
-    store, key_id = scenario(embedder, touch_key=0)
-    for mid, src, dst, reason in store.evictions[:5]:
-        mark = "  ← 关键信息" if mid == key_id else ""
-        print(f"    {src} → {dst}：{reason}{mark}")
-
-    print(
-        """
-  读法：
-
-  · **热度换页不是银弹。** 如果关键信息从没被访问过，它的热度和填充内容
-    没有区别，照样被换出 core。这和第 2 章「丢最旧的」犯的是同一类错误，
-    只是换了个依据。
-
-  · 被访问过几次之后，它的热度上来了，就能留在 core。这说明热度机制
-    **在有反馈的场景里有效**——用户反复问同一件事，系统会自己学会把它常驻。
-
-  · 但注意这个「学会」是滞后的：**它要先答错几次，才能知道什么重要**。
-    第 8 章的 importance 打分是另一条路（写入时就判断），
-    代价是每条记忆一次 LLM 调用。
-
-    两条路可以合起来：写入时用 importance 给个初值，
-    之后用访问热度动态调整。这是本章的 🟡 挑战。
-
-  · 还要注意换页**没有丢数据**——被换出的记忆去了 recall 或 archival，
-    仍然可以被检索到（archival 需要显式 include_archival=True）。
-    这是分层相对第 2 章窗口方案的根本区别：**窗口是丢弃，分层是降级**。
-"""
-    )
+    print("""
+读法
+  先按目标 ID 看路径。访问一次和三次的差别有多大？这里没有模型判断回答对错。
+  再看同一 ID 的正文。扩大搜索范围能找到归档记录，提升层级不会补回被删的字。
+  为了排除排名干扰，搜索上限设成记录总数。fake 只能验证流程，不能验证语义召回。
+  换用其他分词器或调整预算后，可能没有发生归档。请先检查目标路径。
+""")
 
 
 if __name__ == "__main__":
