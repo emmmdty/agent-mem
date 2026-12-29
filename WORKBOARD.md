@@ -2,13 +2,13 @@
 
 ## 最新交接
 
-- **时间**：2026-12-29 15:49 UTC（台北时间 23:49）
-- **正在做什么**：按监督追加指令继续长期迭代，优先批量补齐小红书第 04–24 篇，并保持每篇图卡、正文、出处和教材映射一致。
-- **已完成及证据/验证命令**：首轮提交 `927bfd3` 已交付 3 篇完整图卡稿件、24 篇日历、离线练习、调研笔记和长文 1 篇。此前已验证 `uv run python -m pytest --tb=short` 为 404 passed、ruff 全绿、SVG 解析 0 bad、链接 0 missing。
-- **未决项**：第 04–24 篇尚未有正文和图卡；章节导读模板尚未批量落到十章；公众号长文仍只有 1 篇。API/GPU 实验继续保持诚实标注，不伪造运行结果。
-- **明确下一步**：生成第 04–24 篇共 21 篇稿件和每篇 6 张 SVG 图卡，更新 `CALENDAR.md` 状态，运行 Markdown 链接、SVG XML、ruff 检查并提交；然后为十章补统一导读/目标/检查点入口。
-- **关键文件路径**：`xiaohongshu/agent-memory-series/`、`xiaohongshu/CALENDAR.md`、`docs/chapter*/`、`CHAPTER_GUIDE.md`、`wechat/`、`WORKBOARD.md`。
-- **失败/踩坑**：批量产物必须避免重复封面和相对链接错误；每批完成后先检查文件数、链接和 SVG，再提交。
+- **时间**：2026-12-29 15:52 UTC（台北时间 23:52）
+- **正在做什么**：监督交接前暂停开新任务，已完成小红书第 04–24 篇的批量交付和验收，准备提交当前已验证产物。
+- **已完成及证据/验证命令**：生成 21 篇 Markdown 稿件、126 张 SVG 图卡，每篇 6 张；`CALENDAR.md` 已将 04–24 标为“完整稿+6图”；静态检查输出 `posts=21 svgs=126 bad_svg=0 missing_fields_or_images=0`；`uv run ruff check xiaohongshu/agent-memory-series/scripts/make_remaining.py` 通过。
+- **未决项**：章节初学者友好改造尚未开始；公众号系列仍只有 1 篇；全仓测试尚未在本批新增内容后重跑；没有创建 schedule，也没有远端长跑实验。
+- **明确下一步**：下一席位先运行全仓 `ruff`、`pytest`、Markdown 链接和 SVG 检查，再把第 1–10 章导读/目标/检查点模板落地；随后补公众号第 02–04 篇。
+- **关键文件路径**：`xiaohongshu/agent-memory-series/04-lifecycle.md` 至 `24-book-summary.md`、`xiaohongshu/agent-memory-series/images/04-*` 至 `24-*`、`xiaohongshu/agent-memory-series/scripts/make_remaining.py`、`xiaohongshu/CALENDAR.md`。
+- **失败/踩坑**：本批使用 SVG 叠字以确保中文可读，未新增生图调用；尚未启动 docsify 预览，后续仍需做全站验收。
 
 ## 总体规划看板
 
