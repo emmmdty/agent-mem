@@ -32,6 +32,8 @@
 
 从仓库根目录运行 `python3 -B xiaohongshu/agent-memory-series/scripts/reader.py`，用浏览器打开生成的 `xiaohongshu/agent-memory-series/outputs/reader.html`。24 道题用到的图卡都嵌在这份文件里，可单独复制到离线设备。每周三题，选周后逐题看图，先说出依据再展开“核对理由”。切换题目会收起答案。页面不记录作答。
 
+手机上看不清时，勾选“大字版图文”。页面会按行展示原图文字，表格每一行都带列名。翻题时保留显示方式，取消勾选可以对照原图。切换显示方式不会自动展开理由。
+
 题目、理由和追问只改[试读题表](../research/2026-12-xhs-science-writing.md)。改图后先重建 SVG，再生成试读页。给上面的命令追加 `--check` 可检查文件是否同步。试读页单独生成，不放进发布压缩包。
 
 ## 按篇复算

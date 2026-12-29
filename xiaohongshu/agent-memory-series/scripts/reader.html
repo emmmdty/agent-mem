@@ -10,6 +10,9 @@ body {margin:0; background:#f5f6f4; color:#102849; font:17px/1.68 system-ui,"Not
 main {max-width:1050px; margin:auto; padding:24px}
 h1 {font-size:1.25rem; margin:0; letter-spacing:.04em}
 .intro,figcaption {color:#465d78; font-size:.9rem; margin:4px 0}
+.options {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between}
+label {display:flex; gap:8px; align-items:center; min-height:44px; cursor:pointer; color:#184da7}
+input {width:20px; height:20px; margin:0; accent-color:#184da7}
 nav,footer {display:flex; gap:8px; flex-wrap:wrap}
 nav {margin:20px 0}
 a,summary {font-weight:650; color:#184da7; cursor:pointer}
@@ -19,12 +22,17 @@ a:hover,summary:hover {background:#e6efff}
 nav a[aria-current],footer a:last-child {background:#184da7; color:white; border-color:#184da7}
 article {display:grid; grid-template-columns:42% 1fr; gap:12px 36px; padding:28px;
   grid-template-rows:auto auto 1fr; background:white; border-radius:18px; margin-bottom:24px}
-article[hidden] {display:none}
+[hidden] {display:none}
 header,footer {display:flex; justify-content:space-between; align-items:center}
 header {font-size:.88rem; color:#465d78; border-bottom:1px solid #cedaec; padding-bottom:12px}
 header span {color:#184da7; font-weight:bold}
 h2 {margin:8px 0; font-size:clamp(1.18rem,2.4vw,1.75rem); line-height:1.52; outline:none}
 figure {grid-area:1/1/4/2; margin:0}
+.transcript {font-size:1.2rem; overflow-wrap:anywhere}
+.transcript h3 {margin:0; line-height:1.45}
+.transcript ul {margin:12px 0; padding:0; list-style:none}
+.transcript li {background:#f1f5fc; padding:10px 14px; border-radius:8px; margin:8px 0}
+.transcript p {margin:0 0 12px; font-weight:600; color:#184da7}
 img {display:block; width:100%; height:auto; border:1px solid #dae1eb; border-radius:10px}
 figcaption {text-align:center}
 summary {padding:12px 16px; border-radius:8px; background:#f1f5fc}
@@ -45,13 +53,26 @@ footer a:last-child {margin-left:auto}
 </style>
 <main>
   <h1>从零开始学 Agent 记忆</h1>
-  <p class="intro">每周三题，先看图说出依据，再核对理由。</p>
+  <div class="options">
+    <p class="intro">每周三题，先看图说出依据，再核对理由。</p>
+    <label hidden><input type="checkbox" id="large" autocomplete="off">大字版图文</label>
+  </div>
   <nav aria-label="按周选题"><!--weeks--></nav>
   <!--questions-->
 </main>
 <script>
 const cards = [...document.querySelectorAll("article")];
 const weeks = [...document.querySelectorAll("nav a")];
+const large = document.getElementById("large");
+function updateReadingMode() {
+  for (const item of cards) {
+    item.querySelector("img").hidden = large.checked;
+    item.querySelector(".transcript").hidden = !large.checked;
+  }
+}
+large.parentElement.hidden = false;
+large.addEventListener("change", updateReadingMode);
+updateReadingMode();
 function displayQuestion() {
   const current = cards.find(item => location.hash === "#" + item.id) || cards[0];
   for (const item of cards) {

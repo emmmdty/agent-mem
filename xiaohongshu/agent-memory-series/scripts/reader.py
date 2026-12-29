@@ -39,14 +39,13 @@ def questions(source):
         svg = Art(card).render(n, int(index), post["栏目"])
         if card.path.read_bytes() != svg.encode():
             raise ValueError(f"{card.path.name} 与稿件不同，请先运行 make_cards.py")
-        description = "。".join([card.title, *card.reading_lines(), card.note])
-        yield n, index, post["栏目"], question, answer, prompt, svg, description
+        yield n, index, post["栏目"], question, answer, prompt, svg, card
 
 
 def render(source):
     weeks = []
     articles = []
-    for n, index, topic, question, answer, prompt, svg, description in questions(source):
+    for n, index, topic, question, answer, prompt, svg, card in questions(source):
         week = (n - 1) // 3 + 1
         if n % 3 == 1:
             weeks.append(
@@ -57,12 +56,21 @@ def render(source):
             f'<a href="#q{n + 1:02}">下一题 →</a>' if n < 24 else '<a href="#q01">回到首题</a>'
         )
         image = b64encode(svg.encode()).decode("ascii")
+        title = card.title.replace("<br>", "")
+        lines = card.reading_lines()
+        description = "\n".join([title, *lines, card.note])
+        items = "".join(f"<li>{escape(line)}</li>" for line in lines)
         articles.append(f"""
 <article id="q{n:02}" data-week="{week}" aria-labelledby="title{n}">
   <header><span>第 {week} 周　{escape(PLAN[week - 1][0])}</span>第 {n:02} 题 / 24</header>
   <h2 id="title{n}" tabindex="-1">{escape(question)}</h2>
   <figure>
     <img src="data:image/svg+xml;base64,{image}" alt="{escape(description)}" width="1080" height="1440">
+    <div class="transcript" hidden>
+      <h3>{escape(title)}</h3>
+      <ul>{items}</ul>
+      <p>{escape(card.note)}</p>
+    </div>
     <figcaption>第 {n:02} 篇　{escape(topic)}　·　图 {index}</figcaption>
   </figure>
   <section aria-label="自查">

@@ -20,14 +20,21 @@ def test_reader_card_and_answer_order():
     assert articles == [f"{n:02}" for n in range(1, 25)]
     assert re.findall(r'href="#q(\d+)"', html.split("</nav>")[0]) == articles[::3]
     sections = re.findall(r"<article .*?</article>", html, re.S)
-    for block, (n, _, _, question, answer, prompt, svg, description) in zip(
+    for block, (n, _, _, question, answer, prompt, svg, card) in zip(
         sections, reader.questions(SOURCE), strict=True
     ):
         image, alt = re.search(
             r'<img src="data:image/svg\+xml;base64,([^"]+)" alt="([^"]+)"', block
         ).groups()
         assert b64decode(image, validate=True) == svg.encode()
-        assert unescape(alt) == description
+        title = card.title.replace("<br>", "")
+        assert unescape(alt).splitlines() == [title, *card.reading_lines(), card.note]
+        transcript = block.split('<div class="transcript" hidden>')[1].split("</div>")[0]
+        assert unescape(re.search(r"<h3>(.*?)</h3>", transcript)[1]) == title
+        assert [
+            unescape(s) for s in re.findall(r"<li>(.*?)</li>", transcript)
+        ] == card.reading_lines()
+        assert unescape(re.search(r"<p>(.*?)</p>", transcript)[1]) == card.note
         front, back = unescape(block).split("<details>")
         assert question in front and answer not in front
         assert answer in back and prompt in back
