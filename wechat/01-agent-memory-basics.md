@@ -69,10 +69,10 @@ uv run python -m pytest -q
 
 延伸阅读：
 
-- MemGPT，[arXiv:2310.08560](https://arxiv.org/abs/2310.08560)（访问日期：2026-12-30）
-- LongMemEval，[arXiv:2410.10813](https://arxiv.org/abs/2410.10813)（访问日期：2026-12-30）
-- Rethinking Memory in AI，[arXiv:2505.00675](https://arxiv.org/abs/2505.00675)（访问日期：2026-12-30）
-- Graphiti 官方文档，[Temporal knowledge graphs](https://help.getzep.com/graphiti/getting-started/welcome)（访问日期：2026-12-30）
+- 📄 MemGPT，[arXiv:2310.08560](https://arxiv.org/abs/2310.08560)（访问日期：2026-12-30）
+- 📄 LongMemEval，[arXiv:2410.10813](https://arxiv.org/abs/2410.10813)（访问日期：2026-12-30）
+- 📄 Rethinking Memory in AI，[arXiv:2505.00675](https://arxiv.org/abs/2505.00675)（访问日期：2026-12-30）
+- 📄 Graphiti 官方文档，[Temporal knowledge graphs](https://help.getzep.com/graphiti/getting-started/welcome)（访问日期：2026-12-30）
 
 ## 7. 把“记住”拆成可验收的契约
 
