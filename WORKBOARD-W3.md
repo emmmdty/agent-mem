@@ -2,10 +2,10 @@
 
 ## 最新交接
 
-- 本次轮换确认时间：2026-12-30 01:57（CST）
-- 时间：2026-12-30 01:57（CST）
-- 正在做什么：用临时图依赖完成全仓测试验收并刷新可复现命令。
-- 已完成 + 关键证据：`MemoryStore.delete`、`LayeredStore.promote` 和 `SkillBook.record_use` 均按对象身份校验，避免外部同值对象被误接受。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 53 passed。`PYTHONPATH=. uv run --with pytest --with 'networkx>=3.2' --with 'scipy>=1.11' python -m pytest --maxfail=1 -ra` 实测 415 passed。仓库级 `uv run ruff check .`、`uv run ruff format --check .`、`python3 tools/check_content.py` 和 `git diff --check` 均通过，内容检查报告 Markdown=86、本地引用=153、SVG=154、错误=0。最终工作树干净。
+- 本次轮换确认时间：2026-12-30 02:02（CST）
+- 时间：2026-12-30 02:02（CST）
+- 正在做什么：补充 starter/solution 的公开参数签名回归，完成接口一致性审计。
+- 已完成 + 关键证据：新增 AST 签名检查，12 组 starter 与 solution 的公开函数、方法参数完全一致。`python3 exercises/run_all.py` 实测 12/12 通过，练习回归实测 54 passed。`uv run ruff check exercises tests/test_exercises_library.py`、`uv run ruff format --check exercises tests/test_exercises_library.py` 和 `git diff --check` 通过。提交后工作树应保持干净。
 - 未决项：练习范围内无功能未决项。直接执行 `uv run pytest` 仍会命中全局 pytest 入口，仓库根目录未自动进入导入路径，交接中固定使用显式 `PYTHONPATH` 和 `python -m pytest` 命令。未创建 schedule/定时任务，也未启动远端实验。
 - 明确下一步：继续只在 `exercises/`、`WORKBOARD-W3.md` 和 `tests/test_exercises_*.py` 范围内增量修改，优先审计题目文档与统一入口的一致性。每个增量复跑练习测试并小步提交。
 

@@ -107,6 +107,24 @@ def _public_api(source: str) -> dict[str, set[str]]:
     return api
 
 
+def _public_signatures(source: str) -> dict[str, str]:
+    tree = ast.parse(source)
+    signatures: dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith(
+            "_"
+        ):
+            signatures[node.name] = ast.unparse(node.args)
+        if not isinstance(node, ast.ClassDef) or node.name.startswith("_"):
+            continue
+        for child in node.body:
+            if isinstance(
+                child, (ast.FunctionDef, ast.AsyncFunctionDef)
+            ) and not child.name.startswith("_"):
+                signatures[f"{node.name}.{child.name}"] = ast.unparse(child.args)
+    return signatures
+
+
 def test_starter_public_api_is_present_in_solution():
     for directory in sorted(path for path in ROOT.iterdir() if path.is_dir()):
         starter_api = _public_api((directory / "starter.py").read_text())
@@ -115,3 +133,10 @@ def test_starter_public_api_is_present_in_solution():
         for name, methods in starter_api.items():
             if methods:
                 assert methods <= solution_api[name], f"{directory.name}: {name}"
+
+
+def test_starter_public_signatures_match_solution():
+    for directory in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        starter = _public_signatures((directory / "starter.py").read_text())
+        solution = _public_signatures((directory / "solution.py").read_text())
+        assert starter == {name: solution[name] for name in starter}, directory.name
