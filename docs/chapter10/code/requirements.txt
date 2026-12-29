@@ -1,14 +1,9 @@
-# 第 10 章：评测、安全与工程落地
+# 第 10 章 · 评测、安全与工程落地
+# 在仓库根目录使用已安装 minimem 的项目环境。哈希对照无需模型下载或 API Key。
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter10/code/01_harness.py
+# AGENT_MEM_EMBED_MODEL=fake python docs/chapter10/code/02_memory_poisoning.py
 #
-# 本章两个脚本无额外依赖，用 minimem 核心 + 第 3 章的向量能力即可：
-#   pip install -e ".[vector]"
-#   python -m minimem.utils.fetch_model
-#
-#   python docs/chapter10/code/01_harness.py            # 效果与代价的七列表
-#   python docs/chapter10/code/02_memory_poisoning.py   # 记忆投毒与分层防御
-#
-# 两个脚本各几秒。未安装向量模型时会降级为 FakeEmbedder 并提示，
-# 流程仍能跑通，但向量方案的结果不具参考价值。
-#
-# 可选：如果要跑真实 LLM 的端到端评测（本书未提供现成脚本，见 10.6 节说明），
-# 需要 pip install -e ".[llm]" 并配置 .env 里的 API Key。
+# 两个脚本各需几秒。01 先固定哈希混合检索复查两档门槛，再打印九项指标。
+# 02 比较冲突副本占比、原始证据名次和撤销结果。两个脚本都不生成回答。
+# 如已按环境准备配置真实向量，去掉命令前的环境变量可切换 01 主表的
+# dense、hybrid 及 02 的后端。以运行时显示的后端为准，哈希结果只验证流程。

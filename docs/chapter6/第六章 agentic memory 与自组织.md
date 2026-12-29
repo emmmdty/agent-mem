@@ -288,11 +288,9 @@ LLM 把「我**不**对花生过敏」总结成「过敏原：花生」，JSON �
 
 ## 6.6 关于厂商数字
 
-⚠️ Mem0 与 Zep 在 LoCoMo / LongMemEval 上互报的分数（58.44% / 65.99% / 75.14% / 84% 四个版本）存在严重分歧，且多个仓库报告无法复现。
+⚠️ 同样评估 Zep 在 LoCoMo 上的回答，📄 [Mem0 论文表 2](https://arxiv.org/pdf/2504.19413#page=11)和 🏢 [Zep 厂商更正](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/)给出了不同的评判分数。[第 10 章](/chapter10/第十章%20评测、安全与工程落地.md) 10.4 节把两次测量并排列出，说明说话人和时间戳为什么会影响比较。
 
-**第 10 章有完整的拆解**，包括分歧的五个来源和判断任一性能数字的五个问题。本章不重复论述，也**不把任何一方的数字当作结论**。
-
-需要记住的是：本章介绍的机制（note 生成、动态链接、extract-update）是**可以独立评估**的——你可以在自己的数据上测它们各自的收益与成本，而不必依赖任何厂商的对比数字。这正是第 10 章 harness 存在的意义。
+要判断本章的加工是否值得，先固定检索器和题目，只切换一项，例如是否生成笔记。记录哪些题多找回了证据、哪些题丢了证据，再对照写入调用次数。这样才能判断这笔成本花在了哪里。
 
 ---
 
@@ -439,9 +437,7 @@ extract-update 让**当前状态**保持唯一和干净（代价是历史丢失�
 2. 📄 Chhikara, P., et al. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. arXiv:2504.19413, ECAI 2025. （extract-update 流水线）
 3. 📄 Rasmussen, P., et al. *Zep: A Temporal Knowledge Graph Architecture for Agent Memory*. arXiv:2501.13956. （第 5 章的双时间轴，与本章形成对照）
 
-> ⚠️ **关于这两个系统的效果数字**：Mem0 与 Zep 在 LoCoMo/LongMemEval 上互报的分数存在
-> 四个互相矛盾的版本，且多个仓库报告无法复现。**本章不引用任何一方的数字作为结论**，
-> 完整拆解见第 10 章 10.4 节。
+> ⚠️ 6.6 节的 LoCoMo 结果来自两份公开材料，本书未独立复现。访问于 2026-12-30。
 >
 > **本章数字的可信度说明**：6.2、6.4、6.5 节的表格来自本章脚本实测，可复现。
 > LLM 由 `ScriptedLLM` 模拟——**它模拟的是流程与用量，不是判断力**。

@@ -126,9 +126,7 @@
 
 22. Chhikara, P., et al. _Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory_. arXiv:2504.19413, ECAI 2025. —— extract-update 流水线。
 
-> ⚠️ **关于 21 与 22 的效果数字**：Mem0 与 Zep 在 LoCoMo/LongMemEval 上互报的分数存在
-> **四个互相矛盾的版本**（58.44% / 65.99% / 75.14% / 84%），且多个仓库报告无法复现。
-> 本书不引用任何一方的数字作为结论，完整拆解见第 10 章 10.4 节。
+> ⚠️ 对照第 20、22 条时，区分 Zep 的架构论文与厂商评测。[第 10 章](/chapter10/第十章%20评测、安全与工程落地.md) 10.4 节用的是 📄 [Mem0 论文表 2](https://arxiv.org/pdf/2504.19413#page=11)里的 Zep 行和 🏢 [Zep 厂商更正](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/)里的 LoCoMo 结果。两份报告的实验条件有争议，本书未独立复现。访问于 2026-12-30。
 
 ---
 
@@ -197,13 +195,12 @@
 
 ⭐ **36. Wu, D., et al. _LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory_. arXiv:2410.10813, ICLR 2025.**
 
-> **为什么必读**：它把记忆能力拆成五类——信息提取、多会话推理、时序推理、知识更新、**abstention（拒答）**。最后一类在实践中出问题的频率极高，而在总分里几乎看不出来。本书 MiniBench 的八类能力划分受它启发。
-> ⚠️ 关于其 S 子集「更像上下文窗口测试」的批评，见第 10 章 10.3.4 节。
+> 📄 [论文摘要](https://arxiv.org/abs/2410.10813)列出信息提取、跨会话推理、时序推理、知识更新和拒答五类能力。历史能完整放入窗口时，可加第 10 章 10.3.4 节的全文对照。
 > 首次出现：第 10 章 10.2.1 节。
 
 ### 选读
 
-37. LoCoMo —— 长对话记忆基准。⚠️ 其答案键质量与评判宽松问题见第 10 章 10.3 节。
+37. 📄 [LoCoMo](https://arxiv.org/abs/2402.17753)。第 10 章 10.3 节分别检查答案键和评判者。
 
 38. RULER / HELMET / ∞Bench / LongBench 系列 —— 长上下文基准。🕐 迭代较快。
 
@@ -215,7 +212,7 @@
 
 ### 必读
 
-⭐ **40. Dong, S., et al. _MINJA: Memory INJection Attack on LLM Agents_. arXiv:2503.03704, NeurIPS 2025.**
+⭐ **40. Dong, S., et al. [Memory Injection Attacks on LLM Agents via Query-Only Interaction](https://arxiv.org/abs/2503.03704). arXiv:2503.03704.**
 
 > **为什么必读**：它描述的威胁模型最反直觉也最重要——**攻击者不需要访问你的记忆库，只需要能正常对话**。说过的话被写进记忆，记忆在将来被检索时发作。这让「一次对话」变成「一次持久化的注入」。
 > ⚠️ 论文报告的高注入成功率是特定数据集、特定 agent 配置、攻击者可多轮交互条件下的结果，**不可外推**。
@@ -240,7 +237,7 @@
 | arXiv:2603.25973 | _MemoryCD_ | ⚠️ 未核实，仅作存在性提及 |
 | arXiv:2510.01353 | _MEMTRACK_ | ⚠️ 未核实，仅作存在性提及 |
 
-**另有一类未核实来源**：第 10 章引用的「Penfield Labs 2026 审计」（称 LoCoMo 1540 题中有 99 处答案键错误、gpt-4o-mini judge 对主题相邻的错误答案接受率 62.81%），以及 Mem0 与 Zep 在 GitHub issue 与厂商博客上的互斥数字。这些均**转引自公开渠道，本书未独立复现**，第 10 章已明确标注。
+⚠️ **区分两种审计结果。** Penfield Labs 的[审计报告](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md)检查非对抗题的答案与证据，[评判实验](https://github.com/dial481/locomo-audit)的 v2 组用特意构造的含糊错答测试评判者。两项比例不能相加，也不能直接估算日常回答的错误率。本书未独立复现，访问于 2026-12-30。
 
 > **为什么要单列这一节**：一份参考文献清单的价值，一半在于它列了什么，
 > 另一半在于它**诚实交代了哪些没核实**。把未核实的引用混进主清单，
