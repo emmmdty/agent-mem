@@ -1,17 +1,9 @@
 # offline-ok
-"""第 2 章实验二：压缩——用信息损失换 token。
+"""第 2 章实验二。摘要命中了七个关键词，还能答出职业和项目时长吗？
 
     python docs/chapter2/code/02_compression.py
 
-窗口装不下时，除了「丢弃」还有第二条路：**压缩**。
-把 20 轮对话压成一段摘要，token 少了一个数量级，信息保留多少？
-
-本实验用一个**规则式**摘要器（正则抽取事实），而不是 LLM。
-理由有两个：一是保持离线可跑；二是把「压缩」这个机制和「LLM 有多聪明」分开——
-你会看到，即使是规则式压缩，压缩率也已经很可观，
-而它丢失的东西（语气、细节、不确定性）恰恰是 LLM 摘要同样会丢的。
-
-真正的 LLM 摘要在第 6、7 章出现，那时会连带算清它的代价。
+CPU 离线约 1 秒。比较保留最近消息与正则抽取，再给摘要换一组检查项。
 """
 
 from __future__ import annotations
@@ -98,74 +90,52 @@ PROBES = [
 ]
 
 
-def coverage(text: str) -> tuple[int, list[str]]:
-    hit = [name for name, kw in PROBES if kw in text]
-    return len(hit), [name for name, kw in PROBES if kw not in text]
+DETAILS = [
+    ("职业", "信贷风控工程师"),
+    ("行动指引", "点餐要注意"),
+    ("项目时长", "快一年"),
+    ("带教时间", "三年"),
+    ("团队人数", "八个人"),
+]
+
+
+def coverage(text: str, probes: list[tuple[str, str]] = PROBES) -> tuple[int, list[str]]:
+    missing = [name for name, kw in probes if kw not in text]
+    return len(probes) - len(missing), missing
 
 
 def main() -> None:
-    print("\n第 2 章实验二：压缩")
-    print(f"原始对话 {len(DIALOG)} 轮\n")
-
+    print(f"第 2 章实验二 · {len(DIALOG)} 条消息，先查七个关键词，再查五处细节")
     full = "\n".join(DIALOG)
-    full_tokens = count_tokens(full)
-
     facts = rule_summarize(DIALOG)
     summary = "\n".join(facts)
-    summary_tokens = count_tokens(summary)
-
-    truncated = "\n".join(head_truncate(DIALOG, summary_tokens))
-    trunc_tokens = count_tokens(truncated)
-
-    print(f"  {'方案':<22}{'token':>8}{'压缩率':>10}{'关键信息覆盖':>14}")
-    print("  " + "-" * 56)
-    for label, text, tokens in [
-        ("原文全带", full, full_tokens),
-        ("截断（保留最近）", truncated, trunc_tokens),
-        ("规则式摘要", summary, summary_tokens),
+    budget = count_tokens(summary)
+    recent = head_truncate(DIALOG, budget)
+    print(f"摘要占 {budget} token，以此为上限从末尾选整条消息。")
+    print(f"选中 {len(recent)} 条，逐条合计 {sum(count_tokens(t) for t in recent)} token。")
+    print("下表把每组文字用换行拼接后重新计数。")
+    for label, text in [
+        ("原文全带", full),
+        ("保留最近", "\n".join(recent)),
+        ("规则式摘要", summary),
     ]:
-        n_hit, missing = coverage(text)
-        ratio = f"{tokens / full_tokens:.0%}"
-        print(f"  {label:<22}{tokens:>8}{ratio:>10}{f'{n_hit}/{len(PROBES)}':>14}")
+        tokens = count_tokens(text)
+        print(f"\n{label}  {tokens} token  占原文 {tokens / count_tokens(full):.1%}")
+        for group, probes in [("关键词", PROBES), ("细节", DETAILS)]:
+            n_hit, missing = coverage(text, probes)
+            print(f"  {group} {n_hit}/{len(probes)}  缺少 {'、'.join(missing) or '无'}")
 
-    print("\n  规则式摘要的产物：")
-    for f in facts:
-        print(f"    · {f}")
-
-    _, missing_trunc = coverage(truncated)
-    print(f"\n  相同 token 预算下，截断方案漏掉了：{'、'.join(missing_trunc) or '（无）'}")
-
-    print(
-        """
-  读法：
-
-  · **在相同 token 预算下，摘要的信息密度远高于截断。**
-    截断保留的是「最近说的」，摘要保留的是「重要的」——
-    而这两者在对话里往往不重合。
-
-  · 但请注意摘要丢掉了什么：
-
-      「我对花生过敏，点餐要注意。」  →  「过敏原：花生」
-
-    丢掉的是「点餐要注意」这个**行动指引**。用户说这句话时，
-    真正想表达的是一个持续生效的约束，而不只是一个属性值。
-    规则式摘要抽不出它，LLM 摘要也经常抽不出——
-    因为它不在「属性 = 值」这个模式里。
-
-  · 更危险的是**不确定性被抹掉**。原文「这个项目做了快一年了」
-    是个模糊表述，压成「项目周期：一年」就变成了确定断言。
-    压缩会系统性地把「大概、可能、我记得」变成事实——
-    这是摘要式记忆最隐蔽的失真来源。
-
-  · 还有一个成本问题这里看不出来：规则式摘要是免费的，
-    LLM 摘要不是。每压缩一次要一次调用，而且**压缩后的内容还会被再压缩**
-    （第 7 章的分层调度里，冷层数据会被反复摘要）。
-    信息在多次摘要中会持续退化——这个现象第 7 章会专门测。
-
-  · 实践建议：**压缩要保留原文指针**。摘要里存一条「来源：第 5 轮消息」，
-    需要细节时能回查。第 5 章的 provenance 与第 7 章的分层都依赖这个设计。
-"""
-    )
+    print("\n规则式摘要")
+    print(summary)
+    print(f"把这 {len(facts)} 行再交给相同规则，得到 {len(rule_summarize(facts))} 行。")
+    print("""
+读法
+  先问「雇主是谁」，再问「职业是什么」。同一句里先匹配到雇主，循环就停止了。
+  「快一年」整段没有被提取。若写成「一年」，还会多出把估计说成确定值的问题。
+  最近几条保住了带教时间和团队人数，摘要没保住。换一组问题就可能改变比较结果。
+  第二轮规则期待口语句式，收到的是字段列表。第 7 章用另一种规则，固定上限时会得到不同曲线。
+  这里只数指定子串，不判断含义，也没有调用真实模型。
+""")
 
 
 if __name__ == "__main__":
