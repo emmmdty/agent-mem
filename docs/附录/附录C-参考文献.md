@@ -204,6 +204,8 @@
 
 39. HotpotQA（[arXiv:1809.09600](https://arxiv.org/abs/1809.09600)）/ 2WikiMultihopQA（[arXiv:2011.01060](https://arxiv.org/abs/2011.01060)）/ MuSiQue（[arXiv:2108.00573](https://arxiv.org/abs/2108.00573)）—— 多跳问答。
 
+> 2025–2026 年的对话记忆与跨域基准（ConvoMem、MemoryCD、MEMTRACK）见第十二节。
+
 ---
 
 ## 十一、安全与隐私
@@ -224,22 +226,21 @@
 
 ---
 
-## 十二、⚠️ 待核实的引用
+## 十二、新近引用与审计说明（2025–2026）
 
-以下 arXiv 编号出现在本项目所依据的调研报告中，**本书未独立核实**。它们在正文中出现时均已标注 ⚠️，此处单列以免与已核实清单混淆。
+以下 4 条跨 2025–2026 年的引用已于 2026-12-30 核对 arXiv 页面编号与题名（本书未复现其论文实验）：
 
-| 编号 | 声称的内容 | 状态 |
+| 编号 | 文献 | 本书用法 / 状态 |
 | :--- | :--- | :--- |
-| arXiv:2603.07670 | _Memory for Autonomous LLM Agents_，被引用于「巩固很少自动发生」这一判断 | ⚠️ 编号形如 2026 年论文，未核实。第 1 章引用它时已注明「仅作线索列出」，且该判断在本书中另有独立的实证支撑（第 6、8 章） |
-| arXiv:2511.10523 | _ConvoMem_，被引用于「多数基准类别样本量 < 100」 | ⚠️ 未核实 |
-| arXiv:2603.25973 | _MemoryCD_ | ⚠️ 未核实，仅作存在性提及 |
-| arXiv:2510.01353 | _MEMTRACK_ | ⚠️ 未核实，仅作存在性提及 |
+| [arXiv:2603.07670](https://arxiv.org/abs/2603.07670) | Du, P. _Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers_ (2026) | 第 1 章引为「巩固很少自动发生」的线索；该判断另有第 6、8 章独立实证，本书未复现该综述 |
+| [arXiv:2511.10523](https://arxiv.org/abs/2511.10523) | Pakhomov, E., Nijkamp, E., Xiong, C. _ConvoMem Benchmark: Why Your First 150 Conversations Don't Need RAG_ (2025) | 对话记忆评测基准；转述的「多数类别样本量 < 100」需以论文表格为准，本书未复现 |
+| [arXiv:2603.25973](https://arxiv.org/abs/2603.25973) | Zhang, W., et al. _MemoryCD: Benchmarking Long-Context User Memory of LLM Agents for Lifelong Cross-Domain Personalization_ (2026) | 跨域长期记忆基准，延伸阅读 |
+| [arXiv:2510.01353](https://arxiv.org/abs/2510.01353) | _MEMTRACK: Evaluating Long-Term Memory and State Tracking in Multi-Platform Dynamic Agent Environments_ (2025) | 多平台动态环境记忆与状态追踪基准，延伸阅读 |
 
 ⚠️ **区分两种审计结果。** Penfield Labs 的[审计报告](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md)检查非对抗题的答案与证据，[评判实验](https://github.com/dial481/locomo-audit)的 v2 组用特意构造的含糊错答测试评判者。两项比例不能相加，也不能直接估算日常回答的错误率。本书未独立复现，访问于 2026-12-30。
 
 > **为什么要单列这一节**：一份参考文献清单的价值，一半在于它列了什么，
-> 另一半在于它**诚实交代了哪些没核实**。把未核实的引用混进主清单，
-> 等于把不确定性偷偷转嫁给读者。
+> 另一半在于它**诚实交代了哪些没核实**。本节的 4 条编号/题名已核实，但论文里的数字与结论仍以原文为准。
 
 ---
 
