@@ -188,3 +188,30 @@ class TestMutation:
         store.add("用户2在长风科技工作。", user_id="u2")
         hits = store.search("星辰银行", user_id="u2", k=5)
         assert all(h.item.user_id == "u2" for h in hits)
+
+
+def test_删除记忆会按贡献撤回实体共现边():
+    """删掉中间记忆后，实体之间由它建立的共现边也应扣减/消失。"""
+    g = GraphMemory(mode="ppr")
+    _, bridge, _ = g.add_many(["XR-2049", "XR-2049 FeatBase", "FeatBase"], user_id="u")
+    g.delete(bridge, user_id="u")
+    hits = g.search("XR-2049", user_id="u", k=5)
+    assert [h.content for h in hits] == ["XR-2049"]
+    rebuilt = GraphMemory(mode="ppr")
+    rebuilt.add_many(["XR-2049", "FeatBase"], user_id="u")
+    assert [h.content for h in rebuilt.search("XR-2049", user_id="u", k=5)] == [
+        h.content for h in hits
+    ]
+    assert g.stats(user_id="u")["边"] == rebuilt.stats(user_id="u")["边"]
+
+
+def test_多条记忆共享的共现边只扣自己贡献的一份():
+    g = GraphMemory(mode="ppr")
+    first, second, _ = g.add_many(["XR-2049 FeatBase", "XR-2049 FeatBase", "FeatBase"], user_id="u")
+    before = g.stats(user_id="u")["边"]
+    g.delete(first, user_id="u")
+    # 删掉一条记忆的两条实体边；共现边由另一条记忆共享，仍保留
+    assert g.stats(user_id="u")["边"] == before - 2
+    g.delete(second, user_id="u")
+    # 第二份贡献撤掉后，共现边随之消失
+    assert g.stats(user_id="u")["边"] == 1

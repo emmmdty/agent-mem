@@ -217,3 +217,24 @@ def test_换页统计按用户隔离():
     s.add_many(list(FILLER), user_id="alice")
     assert s.stats(user_id="alice")["换页次数"] > 0
     assert s.stats(user_id="bob")["换页次数"] == 0
+
+
+def test_core_memory_replace只允许改core层():
+    s = LayeredMemory(core_budget=120, recall_capacity=5, embedder=FakeEmbedder(), meter=Meter())
+    s.add_many(list(FILLER), user_id="alice")
+    cold = next(i.id for i in s.all(user_id="alice") if s.layer_of(i.id, user_id="alice") != "core")
+    before = next(i.content for i in s.all(user_id="alice") if i.id == cold)
+    with pytest.raises(ValueError):
+        s.core_memory_replace(cold, "不该改这里", user_id="alice")
+    assert next(i.content for i in s.all(user_id="alice") if i.id == cold) == before
+
+
+def test_metadata_layer随换页与回捞同步():
+    s = LayeredMemory(core_budget=120, recall_capacity=5, embedder=FakeEmbedder(), meter=Meter())
+    s.add_many(list(FILLER), user_id="alice")
+    for item in s.all(user_id="alice"):
+        assert item.metadata.get("layer") == s.layer_of(item.id, user_id="alice")
+    cold = next(i.id for i in s.all(user_id="alice") if s.layer_of(i.id, user_id="alice") != "core")
+    s.promote(cold, user_id="alice")
+    item = next(i for i in s.all(user_id="alice") if i.id == cold)
+    assert item.metadata["layer"] == "core"

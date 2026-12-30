@@ -176,6 +176,8 @@ class LayeredMemory(MemoryStore):
     def _add(self, item: MemoryItem, *, user_id: str) -> str:
         entries = self._entries.setdefault(user_id, {})
         layer: Layer = item.metadata.get("layer", "core")
+        # metadata.layer 与真实层保持一致（换页/回捞时同步更新）
+        item.metadata["layer"] = layer
         entries[item.id] = _Entry(item=item, layer=layer, last_access=item.created_at)
         self._owner[item.id] = user_id
         self._vectors[item.id] = self.embedder.encode_one(item.content)
@@ -200,6 +202,7 @@ class LayeredMemory(MemoryStore):
                     break
                 used -= count_tokens(entry.item.content)
                 entry.layer = "recall"
+                entry.item.metadata["layer"] = "recall"
                 self.evictions.append(
                     (entry.item.id, "core", "recall", f"热度 {entry.heat(now):.3f} 最低")
                 )
@@ -215,6 +218,7 @@ class LayeredMemory(MemoryStore):
 
     def _archive(self, entry: _Entry, *, user_id: str) -> None:
         entry.layer = "archival"
+        entry.item.metadata["layer"] = "archival"
         self.evictions.append((entry.item.id, "recall", "archival", "recall 层已满"))
         self._evictions_by_user[user_id] = self._evictions_by_user.get(user_id, 0) + 1
         if not self.archival_summarize:
@@ -225,6 +229,7 @@ class LayeredMemory(MemoryStore):
         summary = self.summarizer([entry.item.content])
         if summary and summary != entry.item.content:
             entry.item = entry.item.copy_with(content=summary)
+            entry.item.metadata["layer"] = "archival"
             entry.summarized_times += 1
             self._vectors[entry.item.id] = self.embedder.encode_one(summary)
 
@@ -243,7 +248,12 @@ class LayeredMemory(MemoryStore):
         return self.add(MemoryItem(text, metadata={"layer": "core"}), user_id=user_id)
 
     def core_memory_replace(self, memory_id: str, new_text: str, *, user_id: str) -> None:
-        """就地改写 core 区的一条。这是 MemGPT 最实在的那个机制。"""
+        """就地改写 core 区的一条（只允许 core 层；归档/近期记录请显式 promote 后再改）。"""
+        entry = self._locate(memory_id, user_id)
+        if entry.layer != "core":
+            raise ValueError(
+                f"{memory_id} 当前在 {entry.layer} 层，core_memory_replace 只改写 core 记录"
+            )
         self.update(memory_id, {"content": new_text}, user_id=user_id)
 
     def promote(self, memory_id: str, *, user_id: str) -> None:
@@ -251,6 +261,7 @@ class LayeredMemory(MemoryStore):
         entry = self._locate(memory_id, user_id)
         old = entry.layer
         entry.layer = "core"
+        entry.item.metadata["layer"] = "core"
         entry.hits += 1
         entry.last_access = self._now()
         if old != "core":
@@ -342,6 +353,7 @@ class LayeredMemory(MemoryStore):
     def _update(self, memory_id: str, patch: dict[str, Any], *, user_id: str) -> None:
         entry = self._locate(memory_id, user_id)
         entry.item = self.apply_patch(entry.item, patch)
+        entry.item.metadata["layer"] = entry.layer
         if "content" in patch:
             self._vectors[memory_id] = self.embedder.encode_one(entry.item.content)
         self._rebalance(user_id=user_id)

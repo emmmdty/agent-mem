@@ -133,7 +133,7 @@ LESSON = Lesson(
         ),
         Apply(
             level="🟢",
-            task="把 VectorMemory 的 mode 依次设为 dense / bm25 / hybrid，跑第 10 章的 harness，对比七列。",
+            task="把 VectorMemory 的 mode 依次设为 dense / bm25 / hybrid，跑第 10 章的 harness，对比九列。",
             starting_point="docs/chapter10/code/01_harness.py",
             success_looks_like="你能说出每种模式赢在哪一类查询上，以及各自的延迟差异",
         ),

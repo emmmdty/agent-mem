@@ -197,3 +197,24 @@ class TestConstruction:
         s = make_store()
         s.add(MemoryItem("一条记忆", kind="message"), user_id=USER)
         assert len(s.all(user_id=USER)) == 1
+
+
+def test_note_of传user_id时校验归属():
+    from minimem.base import CrossUserAccessError
+
+    s = make_store()
+    mid = s.add("我在星辰银行工作。", user_id=USER)
+    assert s.note_of(mid, user_id=USER) is not None
+    with pytest.raises(CrossUserAccessError):
+        s.note_of(mid, user_id="other")
+
+
+def test_apply_update拒绝跨用户目标():
+    from minimem.agentic import Note
+    from minimem.base import CrossUserAccessError
+
+    s = make_store()
+    mid = s.add("我在星辰银行工作。", user_id=USER)
+    with pytest.raises(CrossUserAccessError):
+        s._apply_update(mid, Note("篡改"), s._vectors[mid], user_id="other")
+    assert s.note_of(mid).summary == "我在星辰银行工作。"

@@ -276,6 +276,8 @@ class AgenticMemory(MemoryStore):
                 self._notes[other].links.append(item.id)
 
     def _apply_update(self, target: str, note: Note, vec: Any, *, user_id: str) -> None:
+        if self._owner.get(target) != user_id:
+            raise CrossUserAccessError(f"记忆 {target} 不属于用户 {user_id}")
         old = self._notes.get(target)
         merged_links = list(dict.fromkeys((old.links if old else []) + note.links))
         note.links = merged_links
@@ -343,7 +345,10 @@ class AgenticMemory(MemoryStore):
 
     # ------------------------------------------------------------------
 
-    def note_of(self, memory_id: str) -> Note | None:
+    def note_of(self, memory_id: str, *, user_id: str | None = None) -> Note | None:
+        """查一条记忆的笔记；传 user_id 时校验归属，跨用户访问抛 CrossUserAccessError。"""
+        if user_id is not None and self._owner.get(memory_id) != user_id:
+            raise CrossUserAccessError(f"记忆 {memory_id} 不属于用户 {user_id}")
         return self._notes.get(memory_id)
 
     def stats(self, *, user_id: str) -> dict[str, Any]:

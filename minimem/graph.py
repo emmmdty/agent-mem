@@ -104,6 +104,8 @@ class GraphMemory(MemoryStore):
         self._owner: dict[str, str] = {}
         self._vectors: dict[str, Any] = {}
         self._entities: dict[str, list[str]] = {}
+        # 每条记忆贡献的实体共现边（撤回时按贡献逐条扣减）
+        self._triples: dict[str, list[tuple[tuple[str, str], tuple[str, str]]]] = {}
 
     @property
     def embedder(self) -> Embedder:
@@ -139,6 +141,7 @@ class GraphMemory(MemoryStore):
             # 记忆 → 实体：这条边让 PPR 的分数最终能落回记忆节点
             graph.add_edge(mem_node, ent_node, weight=1.0)
 
+        co_pairs: list[tuple[tuple[str, str], tuple[str, str]]] = []
         for t in triples:
             a, b = (ENT, t.subject), (ENT, t.object)
             if a == b:
@@ -148,6 +151,8 @@ class GraphMemory(MemoryStore):
             # 实体 → 实体：共现越多，边越重，PPR 越容易走过去
             w = graph.get_edge_data(a, b, {}).get("weight", 0.0) + 1.0
             graph.add_edge(a, b, weight=w, predicate=t.predicate)
+            co_pairs.append((a, b))
+        self._triples[item.id] = co_pairs
 
         # 抽出的实体是**派生索引数据**，不写进 item.metadata——
         # 那里属于用户，往里塞实现细节会污染 update 的浅合并语义
@@ -341,12 +346,13 @@ class GraphMemory(MemoryStore):
         self._entities.pop(memory_id, None)
 
     def _detach(self, memory_id: str, *, user_id: str) -> None:
-        """把记忆节点从图里摘掉，并清理因此变成孤儿的实体节点。
+        """把记忆节点从图里摘掉，撤回它贡献的共现边，并清理孤儿实体。
 
-        不清理孤儿实体的话，图会越用越脏：删掉所有提到某实体的记忆后，
-        那个实体仍然留在图里当种子，把 PPR 的分数引向不存在的地方。
+        共现边可能由多条记忆共同贡献：删除时按这条记忆记下的三元组逐条扣掉
+        1 点权重，归零才删边；否则只删节点会留下无法解释的旧关系。
         """
         graph = self._graphs.get(user_id)
+        pairs = self._triples.pop(memory_id, [])
         if graph is None:
             return
         mem_node = (MEM, memory_id)
@@ -354,8 +360,20 @@ class GraphMemory(MemoryStore):
             return
         neighbors = list(graph.neighbors(mem_node))
         graph.remove_node(mem_node)
+        for a, b in pairs:
+            if not graph.has_edge(a, b):
+                continue
+            w = float(graph[a][b].get("weight", 0.0)) - 1.0
+            if w <= 1e-9:
+                graph.remove_edge(a, b)
+            else:
+                graph[a][b]["weight"] = w
         for ent in neighbors:
-            if ent[0] == ENT and not any(n[0] == MEM for n in graph.neighbors(ent)):
+            if (
+                ent[0] == ENT
+                and ent in graph
+                and not any(n[0] == MEM for n in graph.neighbors(ent))
+            ):
                 graph.remove_node(ent)
 
     def _all(self, *, user_id: str) -> list[MemoryItem]:

@@ -55,9 +55,9 @@
 
 6. Xiao, G., Tian, Y., Chen, B., Han, S., Lewis, M. _Efficient Streaming Language Models with Attention Sinks_. arXiv:2309.17453, ICLR 2024. —— attention sink 的出处。**读它时务必注意**：它解决的是 KV cache 的数值稳定性，**不扩展模型的有效上下文长度**（第 2 章 2.3 节）。
 
-7. Zhang, Z., et al. _H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models_. NeurIPS 2023. —— KV cache 驱逐。
+7. Zhang, Z., et al. [H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models](https://arxiv.org/abs/2306.14048). arXiv:2306.14048, NeurIPS 2023. —— KV cache 驱逐。
 
-8. Li, Y., et al. _SnapKV: LLM Knows What You are Looking for Before Generation_. NeurIPS 2024.
+8. Li, Y., et al. [SnapKV: LLM Knows What You are Looking for Before Generation](https://arxiv.org/abs/2404.14469). arXiv:2404.14469, NeurIPS 2024.
 
 9. Behrouz, A., et al. _Titans: Learning to Memorize at Test Time_. arXiv:2501.00663, NeurIPS 2025. —— 用「surprise」（关联记忆损失的梯度）决定记什么。思路值得借鉴（第 8 章讨论「什么值得记」时会回到它）。⚠️ 部分 SOTA 声称在社区中有呼吁更严格对比的声音。
 
@@ -74,7 +74,7 @@
 
 ### 选读
 
-11. Robertson, S., Zaragoza, H. _The Probabilistic Relevance Framework: BM25 and Beyond_. Foundations and Trends in IR, 2009. —— BM25 的权威综述。
+11. Robertson, S., Zaragoza, H. _The Probabilistic Relevance Framework: BM25 and Beyond_. Foundations and Trends in IR, 2009. [DOI: 10.1561/1500000019](https://doi.org/10.1561/1500000019) —— BM25 的权威综述。
 
 12. Gao, L., Ma, X., Lin, J., Callan, J. _Precise Zero-Shot Dense Retrieval without Relevance Labels_. arXiv:2212.10496. —— HyDE：先让 LLM 编一个假想答案，再用它检索。
 
@@ -94,15 +94,15 @@
 
 ### 选读
 
-15. Sarthi, P., et al. _RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval_. ICLR 2024. —— GMM 软聚类 + LLM 摘要建树。
+15. Sarthi, P., et al. [RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](https://arxiv.org/abs/2401.18059). arXiv:2401.18059, ICLR 2024. —— GMM 软聚类 + LLM 摘要建树。
 
 16. Edge, D., et al. _From Local to Global: A Graph RAG Approach to Query-Focused Summarization_. Microsoft, 2024. —— 实体图 + 社区检测 + 社区摘要。[原文](https://arxiv.org/abs/2404.16130)讨论整批材料的全局问题。
 
-17. Guo, Z., et al. _LightRAG: Simple and Fast Retrieval-Augmented Generation_. 2024. —— 双层检索 + 增量更新。
+17. Guo, Z., et al. [LightRAG: Simple and Fast Retrieval-Augmented Generation](https://arxiv.org/abs/2410.05779). arXiv:2410.05779 (2024). —— 双层检索 + 增量更新。
 
 18. [HippoRAG 2](https://arxiv.org/pdf/2502.14802) 用问题匹配三元组，检查关系筛选如何影响后续检索。
 
-19. Page, L., Brin, S., et al. _The PageRank Citation Ranking_. 1998. —— PPR 的源头。
+19. Page, L., Brin, S., et al. _The PageRank Citation Ranking: Bringing Order to the Web_. Stanford InfoLab Technical Report 1999-66, 1998. —— PPR 的源头。
 
 ---
 
@@ -150,6 +150,8 @@
 
 ⭐ **25. Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., Bernstein, M. S. _Generative Agents: Interactive Simulacra of Human Behavior_. UIST 2023, DOI: 10.1145/3586183.3606763.**
 
+> 说明：本条与 26、27 的 📄 数字转述自论文正文，具体表/小节编号请核对原文；本书未复现这些实验。
+
 > **为什么必读**：recency / relevance / importance 三项打分与 reflection 的出处，被后续大量工作沿用。
 > 📄 论文报告去掉 reflection 后，agent 在 48 模拟小时内退化为重复的、无上下文的响应。
 > ⚠️ 但请注意第 8 章的实测：**三项打分是为「模拟有连续生活的 agent」设计的**，
@@ -158,13 +160,13 @@
 
 ### 选读
 
-26. Shinn, N., et al. _Reflexion: Language Agents with Verbal Reinforcement Learning_. NeurIPS 2023. —— 📄 报告 HumanEval 的 pass@1 从 0.80 提升到 0.91。核心思想：**把失败的教训写进记忆**。
+26. Shinn, N., et al. [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366). arXiv:2303.11366, NeurIPS 2023. —— 📄 报告 HumanEval 的 pass@1 从 0.80 提升到 0.91。核心思想：**把失败的教训写进记忆**。
 
-27. Wang, G., et al. _Voyager: An Open-Ended Embodied Agent with Large Language Models_. 2023. —— 技能库存**可执行代码**。📄 报告去掉技能库后 tech-tree 里程碑速度损失约 15.3×。⚠️ **这是 Minecraft 环境的结果（动作空间明确、成功可自动验证），不可外推。**
+27. Wang, G., et al. [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291). arXiv:2305.16291 (2023). —— 技能库存**可执行代码**。📄 报告去掉技能库后 tech-tree 里程碑速度损失约 15.3×。⚠️ **这是 Minecraft 环境的结果（动作空间明确、成功可自动验证），不可外推。**
 
-28. Wang, Z., et al. _Agent Workflow Memory_. 2024. —— 带 trigger 与参数槽的 workflow，本书第 8 章走的路线。
+28. Wang, Z., et al. [Agent Workflow Memory](https://arxiv.org/abs/2409.07429). arXiv:2409.07429 (2024). —— 带 trigger 与参数槽的 workflow，本书第 8 章走的路线。
 
-29. ExpeL、Synapse、ReasoningBank —— 同一族的其他做法。
+29. ExpeL（[arXiv:2308.10144](https://arxiv.org/abs/2308.10144)）、Synapse（[arXiv:2306.07863](https://arxiv.org/abs/2306.07863)）、ReasoningBank（[arXiv:2509.25140](https://arxiv.org/abs/2509.25140)）—— 同一族的其他做法。
 
 ---
 
@@ -180,9 +182,9 @@
 
 33. Wang, Y., et al. _MemoryLLM: Towards Self-Updatable Large Language Models_. arXiv:2402.04624；后续工作 M+（ICML 2025）。
 
-34. Memory³ / Larimar / TTT layers —— 各自给模型加一块显式或隐式的记忆结构。
+34. Memory³（[arXiv:2407.01178](https://arxiv.org/abs/2407.01178)）、Larimar（[arXiv:2403.11901](https://arxiv.org/abs/2403.11901)）、TTT layers（[arXiv:2407.04620](https://arxiv.org/abs/2407.04620)）—— 各自给模型加一块显式或隐式的记忆结构。
 
-35. EasyEdit —— 把上述编辑方法统一在同一 API 下的工具箱。🕐 API 在版本间变动较大。
+35. [EasyEdit](https://github.com/zjunlp/EasyEdit) —— 把上述编辑方法统一在同一 API 下的工具箱。🕐 API 在版本间变动较大。
 
 ---
 
@@ -199,9 +201,9 @@
 
 37. 📄 [LoCoMo](https://arxiv.org/abs/2402.17753)。第 10 章 10.3 节分别检查答案键和评判者。
 
-38. RULER / HELMET / ∞Bench / LongBench 系列 —— 长上下文基准。🕐 迭代较快。
+38. RULER（[arXiv:2404.06654](https://arxiv.org/abs/2404.06654)）/ HELMET（[arXiv:2410.02694](https://arxiv.org/abs/2410.02694)）/ ∞Bench（[arXiv:2402.13718](https://arxiv.org/abs/2402.13718)）/ LongBench（[arXiv:2308.14508](https://arxiv.org/abs/2308.14508)）系列 —— 长上下文基准。🕐 迭代较快。
 
-39. HotpotQA / 2WikiMultihopQA / MuSiQue —— 多跳问答。
+39. HotpotQA（[arXiv:1809.09600](https://arxiv.org/abs/1809.09600)）/ 2WikiMultihopQA（[arXiv:2011.01060](https://arxiv.org/abs/2011.01060)）/ MuSiQue（[arXiv:2108.00573](https://arxiv.org/abs/2108.00573)）—— 多跳问答。
 
 ---
 
@@ -217,9 +219,9 @@
 
 ### 选读
 
-41. AgentPoison —— 假设攻击者能直接访问记忆库，用优化过的触发器植入后门。
+41. [AgentPoison](https://arxiv.org/abs/2407.12784)（arXiv:2407.12784）—— 假设攻击者能直接访问记忆库，用优化过的触发器植入后门。
 
-42. MEXTRA —— 记忆内容泄漏。
+42. MEXTRA（[Unveiling Privacy Risks in LLM Agent Memory](https://arxiv.org/abs/2502.13172)，arXiv:2502.13172）—— 记忆内容泄漏。
 
 ---
 
