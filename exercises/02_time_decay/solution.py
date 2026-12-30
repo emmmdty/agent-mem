@@ -1,4 +1,8 @@
-"""题目 02 参考答案。"""
+# offline-ok
+"""运行：python exercises/02_time_decay/test_ex02.py
+问题：核对“时间衰减：把“最近”写成公式”的标准库参考实现。
+预计耗时：约 15 分钟。
+"""
 
 import math
 from datetime import datetime

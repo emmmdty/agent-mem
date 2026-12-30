@@ -1,3 +1,9 @@
+# offline-ok
+"""运行：python exercises/04_metrics/test_ex04.py
+问题：验证召回率、MRR 和拒答准确率。
+预计耗时：少于 1 秒。
+"""
+
 from __future__ import annotations
 
 import sys
@@ -17,6 +23,19 @@ mean_reciprocal_rank = _solution.mean_reciprocal_rank
 recall_at_k = _solution.recall_at_k
 
 
+def test_empty_abstention_set_is_zero() -> None:
+    assert abstention_accuracy([], []) == 0.0
+
+
+def test_negative_k_is_rejected() -> None:
+    try:
+        recall_at_k(["a"], {"a"}, -1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("k 不能为负")
+
+
 def test_metrics() -> None:
     assert recall_at_k(["a", "x", "b"], {"a", "b"}, 2) == 0.5
     assert mean_reciprocal_rank([["x", "a"], ["b"]], [{"a"}, {"b"}]) == 0.75
@@ -24,4 +43,6 @@ def test_metrics() -> None:
 
 
 if __name__ == "__main__":
+    test_empty_abstention_set_is_zero()
+    test_negative_k_is_rejected()
     test_metrics()

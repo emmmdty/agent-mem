@@ -1,4 +1,8 @@
-"""题目 03 参考答案。"""
+# offline-ok
+"""运行：python exercises/03_graph_retrieval/test_ex03.py
+问题：核对“关系图检索：沿边走两步”的标准库参考实现。
+预计耗时：约 20 分钟。
+"""
 
 from collections import defaultdict, deque
 
@@ -20,7 +24,7 @@ class RelationGraph:
             node, depth = queue.popleft()
             if depth == hops:
                 continue
-            for neighbor in self.edges[node]:
+            for neighbor in self.edges.get(node, ()):
                 if neighbor not in seen:
                     seen.add(neighbor)
                     queue.append((neighbor, depth + 1))

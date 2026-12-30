@@ -1,3 +1,9 @@
+# offline-ok
+"""运行：python exercises/02_time_decay/test_ex02.py
+问题：验证半衰期衰减和参数校验。
+预计耗时：少于 1 秒。
+"""
+
 from __future__ import annotations
 
 import sys
