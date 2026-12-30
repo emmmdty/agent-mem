@@ -41,7 +41,7 @@ D 说“不要保存糖度了”。A 消失了，库里还有一行 D，存着�
 
 ## 出处与延伸
 
-[第 6 章](../../docs/chapter6/第六章%20agentic%20memory%20与自组织.md) · [四种动作](../../minimem/agentic.py) · [第 6 章的另一组模拟输入](../../docs/chapter6/code/01_extract_update.py) · [糖度复算](scripts/check_examples.py)
+[第 6 章](../../docs/chapter6/第六章%20agentic%20memory%20与自组织.md) · [四种动作](../../minimem/agentic.py) · [第 6 章的另一组模拟输入](../../docs/chapter6/code/01_extract_update.py) · [糖度复算](scripts/check_examples.py) · 📄 Mem0 论文（[arXiv:2504.19413](https://arxiv.org/abs/2504.19413)，2026-12-30 访问）
 
 ## 发布顺序
 

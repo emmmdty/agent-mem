@@ -41,7 +41,7 @@
 
 ## 出处与延伸
 
-[第 10 章](../../docs/chapter10/第十章%20评测、安全与工程落地.md) · [拒答判定](../../minimem/eval/dataset.py) · [召回率的空集约定](../../minimem/eval/metrics.py) · [评测实现](../../minimem/eval/harness.py) · [离线复算](scripts/check_examples.py)
+[第 10 章](../../docs/chapter10/第十章%20评测、安全与工程落地.md) · [拒答判定](../../minimem/eval/dataset.py) · [召回率的空集约定](../../minimem/eval/metrics.py) · [评测实现](../../minimem/eval/harness.py) · [离线复算](scripts/check_examples.py) · 📄 LongMemEval（[arXiv:2410.10813](https://arxiv.org/abs/2410.10813)，2026-12-30 访问）
 
 ## 发布顺序
 

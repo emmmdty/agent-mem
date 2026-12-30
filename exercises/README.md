@@ -53,6 +53,6 @@ python3 -m pytest exercises tests/test_exercises_library.py tests/test_exercises
 | 11 技能与反思 | [16 技能记忆](../xiaohongshu/agent-memory-series/16-skill-memory.md)、[17 反思触发](../xiaohongshu/agent-memory-series/17-reflection-trigger.md) | — |
 | 12 安全回归 | [22 记忆投毒](../xiaohongshu/agent-memory-series/22-memory-poisoning.md) | — |
 
-公众号目录目前只有一篇基础长文，新增长文时再把对应链接补到这一表，不把不存在的稿件写成已发布。
+公众号 / GitHub 长文现已有 16 篇（见 [wechat/README.md](../wechat/README.md)），覆盖全书主题与发布清单；后续新增长文时再把对应链接补到这一表。
 
 每题 README 先用一个小问题说明动机，starter 只留必要接口，答案末尾指向 `minimem/` 的完整实现。

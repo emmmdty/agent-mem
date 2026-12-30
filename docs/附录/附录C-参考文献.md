@@ -11,7 +11,7 @@
 
 ## 怎么用这份清单
 
-如果你只有一个周末，读**必读清单的前 4 篇**（标 ⭐）。它们分别给你：一套分类框架、一个长上下文的边界认知、一个检索机制、一个评测的怀疑视角。
+如果你只有一个周末，先读 **第 1、5、10、36 篇**：它们分别给你一套分类框架、一个长上下文的边界认知、一个检索机制（RRF）、一个长时记忆评测的怀疑视角。
 
 如果你要做研究，按主题分组通读，并注意每篇后面标注的「它解决了什么、没解决什么」。
 
@@ -126,7 +126,7 @@
 
 22. Chhikara, P., et al. _Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory_. arXiv:2504.19413, ECAI 2025. —— extract-update 流水线。
 
-> ⚠️ 对照第 20、22 条时，区分 Zep 的架构论文与厂商评测。[第 10 章](/chapter10/第十章%20评测、安全与工程落地.md) 10.4 节用的是 📄 [Mem0 论文表 2](https://arxiv.org/pdf/2504.19413#page=11)里的 Zep 行和 🏢 [Zep 厂商更正](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/)里的 LoCoMo 结果。两份报告的实验条件有争议，本书未独立复现。访问于 2026-12-30。
+> ⚠️ 对照第 20、22 条时，区分 Zep 的架构论文与厂商评测。[第 10 章](../chapter10/第十章%20评测、安全与工程落地.md) 10.4 节用的是 📄 [Mem0 论文表 2](https://arxiv.org/pdf/2504.19413#page=11)里的 Zep 行和 🏢 [Zep 厂商更正](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/)里的 LoCoMo 结果。两份报告的实验条件有争议，本书未独立复现。访问于 2026-12-30。
 
 ---
 
@@ -244,7 +244,7 @@
 
 ## 十三、非论文来源
 
-🕐 以下内容变动频繁，标注为「截至 2026-07」。
+🕐 以下内容变动频繁，标注为「截至 2026-12」。
 
 - **Anthropic**. _Effective Context Engineering for AI Agents_（2025-09）—— 主张 just-in-time 加载与轻量持久化。
 - **Anthropic**. Claude memory tool（2025-09-29 beta，`memory_20250818`）与 context editing（`clear_tool_uses_20250919`）。🏢 官方自述的 token 节省数字见第 7、10 章的可信度讨论。

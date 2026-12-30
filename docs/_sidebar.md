@@ -38,6 +38,8 @@
 
 - **项目**
   - [离线练习总览](https://github.com/emmmdty/agent-mem/blob/main/exercises/README.md)
+  - [小红书图卡系列](https://github.com/emmmdty/agent-mem/blob/main/xiaohongshu/README.md)
+  - [公众号 / GitHub 长文](https://github.com/emmmdty/agent-mem/blob/main/wechat/README.md)
   - [调研笔记](https://github.com/emmmdty/agent-mem/blob/main/research/2026-12-agent-memory-landscape.md)
   - [开发路线图](https://github.com/emmmdty/agent-mem/blob/main/ROADMAP.md)
   - [参与贡献](https://github.com/emmmdty/agent-mem/blob/main/CONTRIBUTING.md)
