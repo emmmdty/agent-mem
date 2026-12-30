@@ -27,7 +27,7 @@
 2. For the design you picked: how many tokens, milliseconds, and dollars does one write and one retrieval cost?
 3. If someone poisons your memory store, what happens — and how would your tests catch it?
 
-The book is built around **MiniMem**, a memory system written from scratch across the chapters: from a naive conversation buffer to vector retrieval, an entity graph, bi-temporal facts, self-organizing notes, layered paging, a skill library, and an evaluation harness. Every chapter adds one module behind one stable interface.
+The book is built around **MiniMem**, a memory system written from scratch across the chapters: from a naive conversation buffer to vector retrieval, an entity graph, bi-temporal facts, self-organizing notes, layered paging, a skill library, and an evaluation harness. Chapters 1–8 implement the same `MemoryStore` interface. Chapter 9 explores model editing separately, and chapter 10 evaluates the stores.
 
 ## What you get
 
@@ -63,10 +63,10 @@ Representation              Operation                 Substrate
 | 6 | Agentic & self-organizing memory | `AgenticMemory` | CPU + API |
 | 7 | OS-style layered memory & scheduling | `LayeredMemory` | CPU + API |
 | 8 | Experience & skill memory | `SkillMemory` | CPU + API |
-| 9 | Parametric memory & continual learning | (comparison only) | **GPU** |
+| 9 | Parametric memory & continual learning | (comparison only) | CPU demo, GPU for model editing |
 | 10 | Evaluation, security, and deployment | `EvalHarness` | CPU + API |
 
-Every experiment except the chapter 9 model-editing study runs on CPU; chapters marked "CPU + API" work with any OpenAI-compatible endpoint, and include offline mock/rule paths so the main line runs without an API key. Of the eight MiniMem implementations, five core stores share the uniform `ALL_STORES` contract tests and the other three have chapter-specific tests.
+Every chapter offers an offline CPU experiment. Chapters marked "CPU + API" can optionally use an OpenAI-compatible endpoint. The chapter 9 model-editing experiments require a separate GPU environment. Of the eight MiniMem implementations, five core stores share the uniform `ALL_STORES` contract tests and the other three have chapter-specific tests.
 
 ## Quick start
 
@@ -76,12 +76,13 @@ Requires Python 3.10+. Recommended: [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/emmmdty/agent-mem.git
 cd agent-mem
 
-uv sync --all-extras
-uv run python docs/chapter1/code/01_goldfish_agent.py   # first offline experiment
-python exercises/run_all.py                            # run all 12 reference exercises
+uv sync --extra graph --extra dev
+export AGENT_MEM_EMBED_MODEL=fake
+uv run --no-sync python docs/chapter1/code/01_goldfish_agent.py   # first offline experiment
+uv run --no-sync python exercises/run_all.py           # run all 12 reference exercises
 ```
 
-No uv? `python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"` works too.
+No uv? `python -m venv .venv && source .venv/bin/activate && pip install -e ".[graph,dev]"` works too.
 
 Open any file in [`docs/interactive/`](./docs/interactive/retrieval.html) directly in a browser for the interactive lessons — no build step, no network.
 

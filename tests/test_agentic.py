@@ -115,7 +115,7 @@ class TestDecisions:
         assert s.decisions[-1].action == "ADD"
         assert len(s.all(user_id=USER)) == 2
 
-    def test_可关闭update省一半调用(self):
+    def test_关闭update后每条只调用一次(self):
         s = make_store(enable_update=False)
         s.add_many(["第一条", "第二条", "第三条"], user_id=USER)
         assert s.llm.call_count == 3, "关掉决策后每条只调一次"

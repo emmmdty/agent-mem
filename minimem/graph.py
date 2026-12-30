@@ -1,6 +1,6 @@
 """``GraphMemory``：当记忆之间有关系。
 
-第 3 章的向量检索在多跳查询上只有 50% 的召回率。原因很直接：
+第 3 章的哈希向量检索在两道多跳题上的平均召回率为 50%。
 它把每条记忆当成孤立的点，而多跳问题要求你**顺着关系走**。
 
 「我负责的那个项目带来了什么效果？」需要两步：
@@ -19,7 +19,7 @@ PPR 的关键性质是**多跳传播**：种子的分数会流到一跳邻居，
 
 **代价必须说清楚**（本章正文会量化）：
 
-- 写入时每条记忆要抽一次实体（规则版免费，LLM 版每条一次调用）
+- 写入时先抽三元组，结果为空时还要抽实体。查询时也要抽取种子。
 - 图会随记忆增长，PPR 每次要在整张图上迭代
 - **实体消解**是脏活：同一个实体的不同写法会变成不同节点，图就断了
 - 规则抽取的召回有限——它抽不到「毛毛」这种没有标志的专有名词
@@ -55,7 +55,7 @@ class GraphMemory(MemoryStore):
 
     Args:
         extractor: 实体抽取器。默认规则版（零成本、离线）。
-            换成 ``LLMExtractor`` 召回更好，但每条记忆一次 LLM 调用。
+            换成 ``LLMExtractor`` 会增加调用，召回变化见第 4 章实验三。
         embedder: 句向量模型，用于 ``dense`` / ``hybrid`` 模式。
         mode: ``"ppr"`` 纯图检索、``"dense"`` 纯向量、``"hybrid"`` 两路 RRF 融合。
             默认 hybrid——**纯图检索有个致命弱点**：查询里抽不出实体时它什么也返回不了，
@@ -64,10 +64,8 @@ class GraphMemory(MemoryStore):
             0.85 是 PageRank 的经典取值。
         max_iter: 幂迭代上限。
         ppr_floor_ratio: PPR 候选的相对门槛——分数低于本通道 top1 的这个比例时丢弃。
-            **这是第 3 章那个 RRF 陷阱的复现**：PPR 会给图上每个连通节点一个非零分，
-            哪怕小到 1e-8。这些噪声候选在 RRF 里享有和真结果同等的名次权重，
-            会把真正相关的第 2、3 名挤出去。第 4 章实验二把这个现象测出来了。
-            默认 0.01 —— PPR 分数按跳数指数衰减，所以阈值比 BM25 的 0.5 小得多。
+            第 4 章实验二中，门槛从 0 调到默认的 0.01 时，六题的排名列表改变，
+            各题召回不变。调到 0.21 时，q10 漏掉了 m07。
 
     Note:
         图按用户隔离——每个 ``user_id`` 一张独立的图。这既是隐私要求，
@@ -126,9 +124,7 @@ class GraphMemory(MemoryStore):
         mem_node = (MEM, item.id)
         graph.add_node(mem_node, kind=MEM)
 
-        # 只抽一次。早期版本这里既调 extract_triples 又调 extract，
-        # 用 LLM 抽取器时等于每条记忆付两次钱——实测 30 条记忆发了 84 次请求。
-        # 这类重复调用在成本表出来之前完全看不出来。
+        # 有三元组时复用两端的实体，只有空结果才单独抽取实体。
         triples = self.extractor.extract_triples(item.content)
         entities = {t.subject for t in triples} | {t.object for t in triples}
         if not entities:
@@ -258,8 +254,7 @@ class GraphMemory(MemoryStore):
         if not mem_scores:
             return [], []
 
-        # 门槛：PPR 给图上每个连通节点都会分到一点分数，哪怕小到 1e-8。
-        # 不滤掉的话，这些噪声会以「第 3 名」的身份进入 RRF，挤掉真结果。
+        # 迭代残差也可能进入 RRF。门槛太高又会滤掉弱证据。
         floor = mem_scores[0][1] * self.ppr_floor_ratio
         kept = [(m, s) for m, s in mem_scores[:cand_k] if s >= floor]
         return [m for m, _ in kept], [s for _, s in kept]
@@ -288,10 +283,12 @@ class GraphMemory(MemoryStore):
         if graph is None:
             return "（图是空的）"
 
-        seeds = [(ENT, e.name) for e in self.extractor.extract(query) if (ENT, e.name) in graph]
+        entities = [e.name for e in self.extractor.extract(query)]
+        seeds = [(ENT, name) for name in entities if (ENT, name) in graph]
         lines = [f"查询：{query}", f"抽到的种子实体：{[s[1] for s in seeds] or '（无）'}"]
         if not seeds:
-            lines.append("→ 抽不出实体，PPR 无从下手。这正是需要 hybrid 兜底的原因。")
+            reason = f"抽到 {entities}，但图中没有同名节点" if entities else "抽不出实体"
+            lines.append(f"→ {reason}，PPR 没有起点。hybrid 此时只用向量结果。")
             return "\n".join(lines)
 
         scores = nx.pagerank(

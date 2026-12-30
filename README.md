@@ -33,7 +33,7 @@
 2. 你选的方案，**写一条、查一次**分别花多少 token、多少毫秒、多少钱？
 3. 别人往记忆库里投一条毒，会发生什么？你怎么测出来？
 
-全书十章，每一章新增一个模块，共用同一套接口（`MemoryStore`）：对话缓冲 → 滑动窗口 → 向量 / BM25 检索 → 图记忆 → 双时间轴 → agentic 自组织 → OS 式分层 → 技能库 → 参数化记忆 → 评测与安全。
+前八章沿用 `MemoryStore` 接口，依次实现对话缓冲、滑动窗口、向量 / BM25 检索、图记忆、双时间轴、自组织记忆、分层调度和技能库。第 9 章单独比较参数化记忆，第 10 章用 `EvalHarness` 评测各方案并检查安全边界。
 
 ## 你可以得到什么
 
@@ -73,14 +73,14 @@
 | [第 6 章](./docs/chapter6/第六章%20agentic%20memory%20与自组织.md) | agentic memory 与自组织 | `AgenticMemory` | CPU + API |
 | [第 7 章](./docs/chapter7/第七章%20OS%20式分层记忆与调度.md) | OS 式分层记忆与调度 | `LayeredMemory` | CPU + API |
 | [第 8 章](./docs/chapter8/第八章%20经验与技能记忆.md) | 经验与技能记忆 | `SkillMemory` | CPU + API |
-| [第 9 章](./docs/chapter9/第九章%20参数化记忆与持续学习.md) | 参数化记忆与持续学习 | 权重编辑对照实验（不入主线） | 需 GPU |
+| [第 9 章](./docs/chapter9/第九章%20参数化记忆与持续学习.md) | 参数化记忆与持续学习 | 权重编辑对照实验（不入主线） | CPU 演示，模型编辑需 GPU |
 | [第 10 章](./docs/chapter10/第十章%20评测、安全与工程落地.md) | 评测、安全与工程落地 | `EvalHarness` | CPU + API |
 | [附录 A](./docs/附录/附录A-数据集与API清单.md) | 数据集与 API 清单 | — | — |
 | [附录 B](./docs/附录/附录B-选型对比表.md) | 选型对比表 | — | — |
 | [附录 C](./docs/附录/附录C-参考文献.md) | 参考文献（必读 / 选读 / 待核实） | — | — |
 | [附录 D](./docs/附录/附录D-术语表.md) | 术语表（中英对照） | — | — |
 
-> 除第 9 章的模型编辑实验外，所有实验都可以在 **纯 CPU** 下跑通；标「CPU + API」的章节 Optional 接入任意 OpenAI 兼容接口，没有 API Key 时可用内置 mock 或离线规则完成主干实验。MiniMem 共八种记忆实现：五种核心存储纳入统一的契约测试（`ALL_STORES`），其余三种在对应章节有专项测试。
+> 十章都有 **CPU 离线实验**。标「CPU + API」的章节可选接入 OpenAI 兼容接口，主线使用模拟调用或离线规则。第 9 章真实模型编辑需另配 GPU 环境。MiniMem 共八种记忆实现：五种核心存储纳入统一的契约测试（`ALL_STORES`），其余三种在对应章节有专项测试。
 
 ## 每章怎么写
 
@@ -102,12 +102,13 @@
 git clone https://github.com/emmmdty/agent-mem.git
 cd agent-mem
 
-uv sync --all-extras              # 装齐全书依赖（只需核心：uv sync）
-uv run python docs/chapter1/code/01_goldfish_agent.py   # 第一个离线实验：无记忆 → 全历史 → 检索
-python exercises/run_all.py       # 12 道练习的参考解与断言一次跑通
+uv sync --extra graph --extra dev  # 离线实验和测试所需依赖
+export AGENT_MEM_EMBED_MODEL=fake
+uv run --no-sync python docs/chapter1/code/01_goldfish_agent.py   # 第一个离线实验：无记忆 → 全历史 → 检索
+uv run --no-sync python exercises/run_all.py  # 12 道练习的参考解与断言一次跑通
 ```
 
-不想装 uv？`python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"` 也可以。各章依赖也按需拆分（`uv sync --extra vector`、`graph`、`llm`、`eval`）。
+不想装 uv？`python -m venv .venv && source .venv/bin/activate && pip install -e ".[graph,dev]"` 也可以。各章依赖也按需拆分（`uv sync --extra vector`、`graph`、`llm`、`eval`）。
 
 **互动教室没有构建步骤**：直接用浏览器打开 `docs/interactive/` 下的任意 HTML 文件即可（无需联网）。
 

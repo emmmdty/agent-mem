@@ -161,8 +161,23 @@ class TestPPRSearch:
         assert "种子" in out
         assert "抽不出实体" in store.explain("完全没有实体的问句", user_id=USER)
 
+    def test_explain区分抽到实体但图中无匹配(self, store):
+        store.add("XR-2049", user_id=USER)
+        out = store.explain("XR-2050", user_id=USER)
+        assert "xr-2050" in out and "没有同名节点" in out
+        assert "抽不出实体" not in out
+
 
 class TestMutation:
+    def test_改写共享关系逐次撤回旧边(self, store):
+        _, first, second, _ = store.add_many(
+            ["XR-2049", "XR-2049 FeatBase", "XR-2049 FeatBase", "FeatBase"], user_id=USER
+        )
+        store.update(first, {"content": "XR-2050"}, user_id=USER)
+        assert "FeatBase" in [h.content for h in store.search("XR-2049", user_id=USER)]
+        store.update(second, {"content": "XR-2050"}, user_id=USER)
+        assert [h.content for h in store.search("XR-2049", user_id=USER)] == ["XR-2049"]
+
     def test_更新内容会重建边(self, store):
         mid = store.add("我在星辰银行工作。", user_id=USER)
         store.update(mid, {"content": "我在长风科技工作。"}, user_id=USER)

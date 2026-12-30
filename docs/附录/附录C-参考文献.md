@@ -102,7 +102,7 @@
 
 18. [HippoRAG 2](https://arxiv.org/pdf/2502.14802) 用问题匹配三元组，检查关系筛选如何影响后续检索。
 
-19. Page, L., Brin, S., et al. _The PageRank Citation Ranking: Bringing Order to the Web_. Stanford InfoLab Technical Report 1999-66, 1998. —— PPR 的源头。
+19. Page, L., Brin, S., et al. _The PageRank Citation Ranking: Bringing Order to the Web_. Stanford InfoLab Technical Report 1999-66. —— PPR 的源头。
 
 ---
 
@@ -150,19 +150,18 @@
 
 ⭐ **25. Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., Bernstein, M. S. _Generative Agents: Interactive Simulacra of Human Behavior_. UIST 2023, DOI: 10.1145/3586183.3606763.**
 
-> 说明：本条与 26、27 的 📄 数字转述自论文正文，具体表/小节编号请核对原文；本书未复现这些实验。
+> 说明：第 25–27 条的原文或作者项目页访问于 2026-12-30。本书未复现论文实验。
 
 > **为什么必读**：recency / relevance / importance 三项打分与 reflection 的出处，被后续大量工作沿用。
-> 📄 论文报告去掉 reflection 后，agent 在 48 模拟小时内退化为重复的、无上下文的响应。
-> ⚠️ 但请注意第 8 章的实测：**三项打分是为「模拟有连续生活的 agent」设计的**，
-> 照搬到问答系统会伤害多跳能力。
+> 📄 [论文摘要](https://arxiv.org/abs/2304.03442)报告，观察、规划和反思均有助于提升智能体行为的可信度。
+> 第 8 章实验一单独比较是否加入重要性打分。哈希组总召回从 32.6% 升到 50.7%，两道多跳题的召回都保持在 0%。
 > 首次出现：第 1 章 1.7 节。
 
 ### 选读
 
-26. Shinn, N., et al. [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366). arXiv:2303.11366, NeurIPS 2023. —— 📄 报告 HumanEval 的 pass@1 从 0.80 提升到 0.91。核心思想：**把失败的教训写进记忆**。
+26. Shinn, N., et al. [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366). arXiv:2303.11366, NeurIPS 2023. —— 📄 [论文表 1](https://arxiv.org/pdf/2303.11366#page=7)中 HumanEval（Python）的 pass@1 分别为 80.1%（GPT-4 基线）和 91.0%（Reflexion）。核心思想：**把失败的教训写进记忆**。
 
-27. Wang, G., et al. [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291). arXiv:2305.16291 (2023). —— 技能库存**可执行代码**。📄 报告去掉技能库后 tech-tree 里程碑速度损失约 15.3×。⚠️ **这是 Minecraft 环境的结果（动作空间明确、成功可自动验证），不可外推。**
+27. Wang, G., et al. [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291). arXiv:2305.16291 (2023). —— 技能库存**可执行代码**。📄 [作者项目页](https://voyager.minedojo.org/)按提示迭代次数比较解锁木制阶段的速度，完整系统达到基线的 15.3 倍。这个对照无法单独估计技能库的贡献。⚠️ **这是 Minecraft 环境的结果（动作空间明确、成功可自动验证），不可外推。**
 
 28. Wang, Z., et al. [Agent Workflow Memory](https://arxiv.org/abs/2409.07429). arXiv:2409.07429 (2024). —— 带 trigger 与参数槽的 workflow，本书第 8 章走的路线。
 
