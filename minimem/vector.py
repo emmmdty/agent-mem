@@ -256,6 +256,9 @@ class VectorMemory(MemoryStore):
                 idx.mark_dirty()
                 self._owner.pop(memory_id, None)
                 self._vectors.pop(memory_id, None)
+                if not idx.items:
+                    # 空桶不保留旧矩阵/旧 BM25/脏标记，避免删除最后一条后仍引用旧索引对象
+                    self._index.pop(user_id, None)
                 return
         raise MemoryNotFoundError(memory_id)
 

@@ -191,3 +191,13 @@ class TestVectorMemory:
     def test_top_k_indices的k大于长度(self):
         scores = np.array([0.1, 0.9])
         assert len(VectorMemory._top_k_indices(scores, 10)) == 2
+
+
+def test_删除最后一条会清掉空桶索引():
+    s = VectorMemory(embedder=FakeEmbedder(), mode="hybrid", meter=Meter())
+    mid = s.add(MemoryItem("项目甲"), user_id="u1")
+    s.search("项目", user_id="u1")
+    assert "u1" in s._index
+    s.delete(mid, user_id="u1")
+    assert "u1" not in s._index
+    assert s.search("项目", user_id="u1") == []

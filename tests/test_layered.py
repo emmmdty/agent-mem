@@ -210,3 +210,10 @@ class TestHeatNumerics:
         s = LayeredMemory(core_budget=100_000, embedder=FakeEmbedder(), meter=Meter())
         mid = s.add(entry_old, user_id=USER)
         assert s._locate(mid, USER).heat(datetime.now(timezone.utc)) > 0
+
+
+def test_换页统计按用户隔离():
+    s = LayeredMemory(core_budget=120, recall_capacity=5, embedder=FakeEmbedder(), meter=Meter())
+    s.add_many(list(FILLER), user_id="alice")
+    assert s.stats(user_id="alice")["换页次数"] > 0
+    assert s.stats(user_id="bob")["换页次数"] == 0

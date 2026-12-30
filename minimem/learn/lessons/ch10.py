@@ -35,7 +35,7 @@ LESSON = Lesson(
         ),
         Run(
             script="docs/chapter10/code/01_harness.py",
-            why="全书的收口实验：四种实现，七列可比的数字。",
+            why="全书的收口实验：四种实现，九列可比的数字。",
             look_for="最后那组「返回空比例」，以及「召回」和「ctx token」两列的关系。",
             minutes=1,
         ),

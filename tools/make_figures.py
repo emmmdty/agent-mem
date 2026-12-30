@@ -246,77 +246,64 @@ def fig_hybrid_compare(theme):
 
 
 # ---------------------------------------------------------------------------
-# F7.2　摘要退化曲线
-# 数据抄自：第 7 章 7.4 的实验二输出
+# F7.2　摘要上限与退化
+# 数据抄自：第 7 章 7.4 节实验二实测（固定组 vs 递减组）
 # ---------------------------------------------------------------------------
 SUMMARY_ROUNDS = ["原文", "第 1 次", "第 2 次", "第 3 次", "第 4 次", "第 5 次"]
-SUMMARY_TOKENS = [125, 45, 45, 45, 34, 25]
-SUMMARY_COVERAGE = [100, 62, 62, 62, 38, 25]
+SUMMARY_FIXED = [100, 62.5, 62.5, 62.5, 62.5, 62.5]
+SUMMARY_SHRINK = [100, 62.5, 62.5, 62.5, 37.5, 25.0]
 
 
 def fig_summary_decay(theme):
     fig, ax = new_fig(theme, figsize=(7.6, 4.0))
-    xs = range(len(SUMMARY_ROUNDS))
-
+    xs = list(range(len(SUMMARY_ROUNDS)))
     ax.plot(
-        xs, SUMMARY_COVERAGE, marker="o", color=theme.warn, linewidth=2.6, label="关键点覆盖率 (%)"
+        xs,
+        SUMMARY_FIXED,
+        marker="o",
+        color=theme.accent,
+        linewidth=2.4,
+        label="固定上限（每轮 ≤78 字符）",
+    )
+    ax.plot(
+        xs,
+        SUMMARY_SHRINK,
+        marker="s",
+        color=theme.warn,
+        linewidth=2.4,
+        linestyle="--",
+        label="递减上限（每轮 −12，末轮 30 字符）",
     )
     ax.set_ylim(0, 112)
-    ax.set_ylabel("关键点覆盖率 (%)", color=theme.fg, fontsize=10)
-    ax.set_xticks(list(xs))
+    ax.set_ylabel("关键信息命中（8 项中的百分比）", color=theme.fg, fontsize=10)
+    ax.set_xticks(xs)
     ax.set_xticklabels(SUMMARY_ROUNDS)
-    for x, y in zip(xs, SUMMARY_COVERAGE, strict=True):
+    for x, y in zip(xs, SUMMARY_FIXED, strict=True):
         ax.annotate(
-            f"{y}%",
+            "5/8" if y < 100 else "8/8",
             (x, y),
             textcoords="offset points",
             xytext=(0, 9),
             ha="center",
+            color=theme.accent,
+            fontsize=8.5,
+        )
+    for x, y in zip(xs[3:], SUMMARY_SHRINK[3:], strict=True):
+        ax.annotate(
+            "3/8" if y == 37.5 else "2/8",
+            (x, y),
+            textcoords="offset points",
+            xytext=(0, -15),
+            ha="center",
             color=theme.warn,
             fontsize=8.5,
         )
-
-    ax2 = ax.twinx()
-    ax2.set_facecolor("none")
-    for side in ("top", "right", "left"):
-        ax2.spines[side].set_visible(False)
-    ax2.tick_params(colors=theme.muted, labelsize=9)
-    ax2.plot(
-        xs,
-        SUMMARY_TOKENS,
-        marker="s",
-        color=theme.muted,
-        linewidth=1.6,
-        linestyle="--",
-        label="token 数",
-    )
-    ax2.set_ylabel("token 数", color=theme.fg, fontsize=10)
-    ax2.set_ylim(0, 140)
-
-    ax.set_title("摘要退化是单调的，而且不可见", color=theme.fg, fontsize=12, pad=12)
-    # 标注放右上空白区，避开 62% 那三个数据点标签
-    ax.annotate(
-        "「XR-2049」被截成「XR-2」\n看起来正确、实际错误的值",
-        xy=(5, 25),
-        xytext=(3.15, 97),
-        color=theme.warn,
-        fontsize=8.5,
-        ha="left",
-        va="top",
-        arrowprops=dict(
-            arrowstyle="->", color=theme.warn, linewidth=1.2, connectionstyle="arc3,rad=0.18"
-        ),
-    )
-
-    lines = ax.get_lines() + ax2.get_lines()
-    labels = [str(ln.get_label()) for ln in lines]
-    leg = ax.legend(lines, labels, frameon=False, fontsize=9, loc="lower left")
-    for text in leg.get_texts():
-        text.set_color(theme.fg)
+    ax.set_title("固定上限不退化，上限缩水才掉", color=theme.fg, fontsize=12, pad=12)
+    ax.legend(frameon=False, fontsize=9, loc="lower left")
     fig.text(
         0.5,
-        -0.06,
-        "数据：第 7 章 7.4 节实验二实测（规则式摘要）。LLM 摘要退化更慢，但方向相同。",
+        -0.05,
+        "数据：第 7 章 7.4 节实验二。每轮固定上限从原文重做可回到 5/8；拿上一轮摘要继续做才会累积损失。",
         ha="center",
         color=theme.muted,
         fontsize=7.5,

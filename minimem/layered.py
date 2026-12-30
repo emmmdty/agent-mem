@@ -138,6 +138,7 @@ class LayeredMemory(MemoryStore):
         self._owner: dict[str, str] = {}
         self._vectors: dict[str, Any] = {}
         self.evictions: list[tuple[str, Layer, Layer, str]] = []
+        self._evictions_by_user: dict[str, int] = {}
 
     @property
     def embedder(self) -> Embedder:
@@ -202,6 +203,7 @@ class LayeredMemory(MemoryStore):
                 self.evictions.append(
                     (entry.item.id, "core", "recall", f"热度 {entry.heat(now):.3f} 最低")
                 )
+                self._evictions_by_user[user_id] = self._evictions_by_user.get(user_id, 0) + 1
 
         recall = [e for e in entries.values() if e.layer == "recall"]
         if len(recall) > self.recall_capacity:
@@ -209,11 +211,12 @@ class LayeredMemory(MemoryStore):
                 : len(recall) - self.recall_capacity
             ]
             for entry in overflow:
-                self._archive(entry)
+                self._archive(entry, user_id=user_id)
 
-    def _archive(self, entry: _Entry) -> None:
+    def _archive(self, entry: _Entry, *, user_id: str) -> None:
         entry.layer = "archival"
         self.evictions.append((entry.item.id, "recall", "archival", "recall 层已满"))
+        self._evictions_by_user[user_id] = self._evictions_by_user.get(user_id, 0) + 1
         if not self.archival_summarize:
             return
 
@@ -252,6 +255,7 @@ class LayeredMemory(MemoryStore):
         entry.last_access = self._now()
         if old != "core":
             self.evictions.append((memory_id, old, "core", "显式回捞"))
+            self._evictions_by_user[user_id] = self._evictions_by_user.get(user_id, 0) + 1
         self._rebalance(user_id=user_id)
 
     # ------------------------------------------------------------------
@@ -318,7 +322,7 @@ class LayeredMemory(MemoryStore):
             **by_layer,
             "core token": core_tokens,
             "core 预算": self.core_budget,
-            "换页次数": len(self.evictions),
+            "换页次数": self._evictions_by_user.get(user_id, 0),
             "被摘要过的": sum(1 for e in entries if e.summarized_times),
         }
 
