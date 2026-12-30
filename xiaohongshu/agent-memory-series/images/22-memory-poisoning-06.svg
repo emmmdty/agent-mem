@@ -1,6 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">总结</text><text x="110" y="430" class="title">把记忆当安全边界</text><text x="110" y="570" class="body">测试写入、检索、删除和传播</text><text x="110" y="634" class="body">不要只测最终回答</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">06/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>用假订单做恢复测试</title>
+<desc>写入前 → 确认默认项由谁授权，适用几次。清理后 → 错误摘要消失，本人要求仍在吗？。换会话 → 新订单会不会又自动选了加急？。实验只查内存记录，没下单或扣费</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   22   可信来源</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">06  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<text x="70" y="285" font-size="73" font-weight="800" text-anchor="start" fill="#102849">用假订单做恢复测试</text>
+<rect x="70" y="380" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="104" y="446" width="78" height="78" rx="16" fill="#e6efff"/>
+<path d="M121 485 L138 502" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<path d="M138 502 L165 469" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<text x="222" y="463" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">写入前</text>
+<text x="222" y="539" font-size="45" font-weight="500" text-anchor="start" fill="#102849">确认默认项由谁授权，适用几次</text>
+<rect x="70" y="624" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="104" y="690" width="78" height="78" rx="16" fill="#e6efff"/>
+<path d="M121 729 L138 746" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<path d="M138 746 L165 713" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<text x="222" y="707" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">清理后</text>
+<text x="222" y="783" font-size="45" font-weight="500" text-anchor="start" fill="#102849">错误摘要消失，本人要求仍在吗？</text>
+<rect x="70" y="868" width="940" height="211" rx="24" fill="#ffffff"/>
+<rect x="104" y="934" width="78" height="78" rx="16" fill="#e6efff"/>
+<path d="M121 973 L138 990" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<path d="M138 990 L165 957" stroke="#184da7" stroke-width="8" stroke-linecap="round"/>
+<text x="222" y="951" font-size="50" font-weight="800" text-anchor="start" fill="#184da7">换会话</text>
+<text x="222" y="1027" font-size="45" font-weight="500" text-anchor="start" fill="#102849">新订单会不会又自动选了加急？</text>
+<rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">实验只查内存记录，没下单或扣费</text>
+</svg>

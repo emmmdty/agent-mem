@@ -1,6 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">04</text><text x="110" y="430" class="title">最后做系统</text><text x="110" y="570" class="body">上下文预算</text><text x="110" y="634" class="body">时间一致性</text><text x="110" y="698" class="body">隔离、删除、审计</text><text x="110" y="762" class="body">成本和延迟</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">05/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>第 10 章，回面馆做三次检查</title>
+<desc>测试 换说法，默认 牛肉面，关掉加分 空。测试 换账号，默认 空，关掉加分 空。测试 撤回后，默认 牛肉面，关掉加分 空。关掉写入顺序加分，牛肉面也消失了</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   24   路线</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">05  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="285" font-size="69" font-weight="800" text-anchor="start" fill="#102849">第 10 章，回面馆做三次检查</text>
+<rect x="70" y="366" width="940" height="174" rx="18" fill="#102849"/>
+<text x="228" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">测试</text>
+<text x="540" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">默认</text>
+<text x="852" y="472" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff">关掉加分</text>
+<rect x="70" y="556" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">换说法</text>
+<text x="540" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">牛肉面</text>
+<text x="852" y="662" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
+<rect x="70" y="746" width="940" height="174" rx="18" fill="#ffffff"/>
+<text x="228" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">换账号</text>
+<text x="540" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
+<text x="852" y="852" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
+<rect x="70" y="936" width="940" height="174" rx="18" fill="#e6efff"/>
+<text x="228" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#184da7">撤回后</text>
+<text x="540" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">牛肉面</text>
+<text x="852" y="1042" font-size="60" font-weight="700" text-anchor="middle" fill="#102849">空</text>
+<rect x="70" y="1177" width="940" height="177" rx="27" fill="#102849"/>
+<text x="540" y="1282" font-size="46" font-weight="700" text-anchor="middle" fill="#ffffff">关掉写入顺序加分，牛肉面也消失了</text>
+</svg>

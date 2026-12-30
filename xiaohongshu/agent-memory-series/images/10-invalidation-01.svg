@@ -1,6 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
-<rect width="1080" height="1440" fill="#fbf8f1"/><rect x="36" y="36" width="1008" height="1368" rx="36" fill="none" stroke="#14181f" stroke-width="4"/>
-<path d="M760 280 L900 170 L970 250 L830 360 Z" fill="#3f7ef0"/><circle cx="880" cy="400" r="30" fill="#e87567"/><path d="M790 450 C850 390 915 500 965 430" fill="none" stroke="#3f7ef0" stroke-width="12" stroke-linecap="round"/>
-<text x="110" y="145" class="label">AGENT-MEM · 图解连载</text><text x="110" y="235" class="index">封面</text><text x="110" y="430" class="title">失效不是删除</text><text x="110" y="570" class="body">旧事实曾经正确，历史查询仍需要它</text>
-<line x1="110" y1="1215" x2="970" y2="1215" stroke="#d7d9df" stroke-width="3"/><text x="110" y="1285" class="foot">从零开始学 Agent 记忆</text><text x="900" y="1285" class="foot" text-anchor="end">01/06</text>
-<style>.label {font:600 28px sans-serif;letter-spacing:2px;fill:#687386;} .index {font:700 54px sans-serif;fill:#3f7ef0;} .title {font:800 62px sans-serif;fill:#14181f;} .body {font:400 38px sans-serif;fill:#14181f;} .foot {font:500 26px sans-serif;fill:#687386;}</style></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Noto Sans CJK SC,Source Han Sans SC,Microsoft YaHei,sans-serif" xml:lang="zh-CN" role="img">
+<title>查不到了，数据还在吗？</title>
+<desc>删原句。看失效。查事实表。实跑一次，数一数还剩几条派生事实</desc>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#faf9f5"/>
+<rect x="70" y="68" width="20" height="43" rx="6" fill="#3f7ef0"/>
+<text x="110" y="104" font-size="36" font-weight="700" text-anchor="start" fill="#102849">记忆图解   /   10   删除</text>
+<text x="1008" y="104" font-size="34" font-weight="600" text-anchor="end" fill="#465d78">01  /  06</text>
+<rect x="72" y="140" width="146" height="7" rx="3" fill="#3f7ef0"/>
+<rect x="230" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="388" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="546" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="704" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<rect x="862" y="140" width="146" height="7" rx="3" fill="#cedaec"/>
+<text x="70" y="330" font-size="104" font-weight="900" text-anchor="start" fill="#102849">查不到了，</text>
+<text x="70" y="470" font-size="104" font-weight="900" text-anchor="start" fill="#184da7">数据还在吗？</text>
+<text x="73" y="585" font-size="49" font-weight="500" text-anchor="start" fill="#465d78">实跑一次，数一数还剩几条派生事实</text>
+<rect x="70" y="695" width="940" height="513" rx="40" fill="#102849"/>
+<path d="M215 917 L865 917" stroke="#99beff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="225" cy="917" r="102" fill="#243f66"/>
+<rect x="179" y="859" width="92" height="116" rx="9" fill="#ffffff"/>
+<path d="M202 893 L249 893" stroke="#102849" stroke-width="7" stroke-linecap="round"/>
+<path d="M202 917 L249 917" stroke="#102849" stroke-width="7" stroke-linecap="round"/>
+<path d="M202 941 L235 941" stroke="#102849" stroke-width="7" stroke-linecap="round"/>
+<text x="225" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">删原句</text>
+<path d="M364 899 L386 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M364 935 L386 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="540" cy="917" r="102" fill="#3f7ef0"/>
+<circle cx="540" cy="917" r="57" fill="#ffffff"/>
+<path d="M540 917 L540 882" stroke="#102849" stroke-width="10" stroke-linecap="round"/>
+<path d="M540 917 L566 930" stroke="#102849" stroke-width="10" stroke-linecap="round"/>
+<text x="540" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">看失效</text>
+<path d="M679 899 L701 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M679 935 L701 917" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="855" cy="917" r="102" fill="#243f66"/>
+<circle cx="843" cy="906" r="44" fill="#ffffff"/>
+<circle cx="843" cy="906" r="34" fill="#102849"/>
+<path d="M876 939 L911 974" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+<text x="855" y="1112" font-size="50" font-weight="700" text-anchor="middle" fill="#ffffff">查事实表</text>
+<text x="72" y="1330" font-size="38" font-weight="700" text-anchor="start" fill="#102849">从零开始学 Agent 记忆</text>
+<text x="1008" y="1330" font-size="36" font-weight="700" text-anchor="end" fill="#184da7">←  向左滑动</text>
+</svg>
