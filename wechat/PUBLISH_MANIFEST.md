@@ -1,13 +1,13 @@
 # 微信公众号 / GitHub 发布候选清单
 
-- 内容快照：`1bc41af0828b3925a522431fd9393abd197e9c23`（生成本清单前的 Git 提交）
-- 生成时间：2026-12-30 05:13 CST
+- 内容快照：本次最终交付提交（`git log -1 -- wechat`；正文与资源哈希如本表）
+- 生成时间：2026-12-30 08:36 CST（最终交付复核）
 - 用途：上传前核对正文、图像和复用图卡是否仍来自同一份本地快照。
 - 说明：公众号后台上传、真实手机编辑器预览和评论反馈不在本清单的自动验收范围内。
 
 | 文件 | SHA-256 | 尺寸 |
 | --- | --- | --- |
-| `wechat/01-agent-memory-basics.md` | `4d73159659d0e44c53a871ab805acccef08b2583b6169f7d3fe54541e92f2135` |  |
+| `wechat/01-agent-memory-basics.md` | `4ba89b19c3ada56f38a852d6909c3a0293a908da1a2179cca06119417b674c7f` |  |
 | `wechat/02-retrieval.md` | `a5e29c5020b5fb3854f8cbcaa9b6713d999293267e9e5433cb670645b3ed0154` |  |
 | `wechat/03-temporal.md` | `0aa881c6c264e023a92e35659c9b685fe1415996cafb4fdf9f7ccbda4fc450c6` |  |
 | `wechat/04-lifecycle.md` | `49ffe1ecb3898cd577a81380f44bbf9737e3ae1778c84867b2741359e73135ab` |  |
@@ -19,7 +19,7 @@
 | `wechat/10-evaluation-security.md` | `69bf2104bce2d4594829c409b994d7157db3997b1d7cef207c84a7477737b612` |  |
 | `wechat/11-framework-ecosystem.md` | `b66ea39973249d6f864c40af9dfa8738dfa83afafe06d57687e8c0d5cf47a220` |  |
 | `wechat/12-benchmark-audit.md` | `987ff8d00773e1426bc710b545db562751369a02db8c9943f7977758bf98a73f` |  |
-| `wechat/13-memory-poisoning.md` | `ce6f24c060662afea27c52c595e08653c2e5a1e6641f26536d465147b1f16445` |  |
+| `wechat/13-memory-poisoning.md` | `d60844276943b7315834ccbc5eece7949a87a7a0768a24a7d6b24431c5e3b72c` |  |
 | `wechat/14-engineering-cost.md` | `2881575952f0a255cafd81bd544aa3c7301dad128cdd8f21449eefdba4d60355` |  |
 | `wechat/15-learning-path.md` | `86ef26d83865d12cc7cb6ff7576cb4fa3784bd0af3390b28041afba8cfbadf64` |  |
 | `wechat/16-publishing-checklist.md` | `bef934b36e1ab5de2b57bab7213b451fd42ac4bcda6809fabf3ffdcd58e1c84a` |  |
@@ -38,8 +38,8 @@
 | `wechat/images/16-publishing-checklist.png` | `acff4b28847662e46e3aec7b068e1a9c6b783f8f8938e1ed2526e0eeb2335be5` | 1600×900 |
 | `wechat/images/16-publishing-checklist.svg` | `4dd5e85bd1b9814fb3a47cd507e141e6b3c10bfc6a57c82171ad447992aa6321` |  |
 | `wechat/images/README.md` | `a18e7440808a89f77daf8c149cc1b2623d9075de37b62e37cb73404eeeec4d45` |  |
-| `xiaohongshu/agent-memory-series/images/01-why-memory-01-cover.svg` | `e50e9675e56a11727d83eddb08abd2176bf182822e91d3ecaadf38ae37571b4c` |  |
-| `xiaohongshu/agent-memory-series/images/03-time-04.svg` | `b1d1731b2d69f2bb86cea40f607172ea36ceb9afb8081063d520f505db83989f` |  |
+| `xiaohongshu/agent-memory-series/images/01-why-memory-01-cover.svg` | `792008e219dcc8e963405ae89f1c6eed8993f4e5899654b998ba10b6cd6d238e` |  |
+| `xiaohongshu/agent-memory-series/images/03-time-04.svg` | `7c348c21d67cfeceee93641f8b2e6f259e964cadcc8a7050b0cf0aaa6c7abe5f` |  |
 
 ## 复核命令
 
